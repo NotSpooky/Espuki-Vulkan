@@ -39,6 +39,7 @@ The machine that builds a program needs the headers and the loader of Vulkan (`l
 | `structs.espuki` | The structs, and the sums of the structs that can extend each one. |
 | `commands.espuki` | The commands. |
 | `problems.espuki` | The answers of the commands, and `T from _`, which throws the problem of a command that failed. |
+| `devices.espuki` | What most programs need: an instance with the messages of the validation layer, the cards as values to choose from, a device with its queue, and buffers, images, shader modules and barriers. |
 | `memory.espuki` | The bytes of structs. Only the other files use it. |
 
 ## From the names of C to the ones of Espuki
@@ -107,4 +108,5 @@ scripts/generate.sh <espuki> <vk.xml>
 
 `tests/run.sh <espuki>` needs clang and the headers of Vulkan, and no graphics card. It compares every constant, size and
 place of a member with the headers. It also gives a sample of every struct to C code, which compares each member, and
-reads the samples that C code writes.
+reads the samples that C code writes. A program for `devices.espuki` runs with `tests/stand_in.c`, a stand-in for the Vulkan
+library that checks what it receives and draws nothing.
