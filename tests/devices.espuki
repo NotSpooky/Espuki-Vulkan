@@ -1,0 +1,138 @@
+# Uses devices.espuki from the instance to the bytes of an image, with a real driver or with tests/stand_in.c. It
+# stops with an exception when something is not as it must be, and prints a line at the end.
+#
+#   clang -shared -fPIC -o libvulkan.so tests/stand_in.c
+#   LIBRARY_PATH=. espuki build tests/devices.espuki devices && LD_LIBRARY_PATH=. ./devices
+import "c".
+
+import "../commands.espuki".
+
+import "../devices.espuki".
+
+import "../problems.espuki".
+
+import "../structs.espuki".
+
+import "../types.espuki".
+
+shell {check Boolean $holds that U8String $claim} Nothing {holds match [$true {}, $false {throw (false claim claim)}]}.
+
+core {false claim U8String $claim} U8String {"This does not hold: " joined with claim}.
+
+core {trial} ApplicationInfo {
+  ApplicationInfo [
+    $applicationName "Test of devices.espuki",
+    $applicationVersion 1,
+    $engineName (nothing),
+    $engineVersion 0,
+    $apiVersion (api version13)
+  ]
+}.
+
+core {instance choice with ValidationWatcher $watcher} InstanceChoice {
+  InstanceChoice [$application (trial), $layers [], $extensions [], $watcher watcher]
+}.
+
+core {wished features} (List of StructureType) {[structure type physical device vulkan13 features]}.
+
+core {wished properties} (List of StructureType) {[structure type physical device vulkan13 properties]}.
+
+core {is new enough GraphicsCard $card} Boolean {
+  (physical device vulkan13 features among (card $extendedFeatures)) match [$none {false}, $some {(_ $synchronization2) and (_ $dynamicRendering)}]
+}.
+
+# A queue for graphics of the first card that can be used.
+core {device choice among (List of GraphicsCard) $cards} DeviceChoice? {
+  (first of cards where {is new enough _}) match [
+    $none {nothing},
+    $some {
+      _ → card.
+      (first of (card $families) where {((_ $properties) $queueFlags) contains (queue graphics)}) match [
+        $none {nothing},
+        $some {
+          _ → family.
+          (no physical device vulkan13 features) with [$synchronization2 (true)] → features.
+          DeviceChoice [
+            $card card,
+            $family (family $index),
+            $extensions [],
+            $features [DeviceCreateInfoExtension [$physicalDeviceVulkan13Features features]]
+          ]
+        }
+      ]
+    }
+  ]
+}.
+
+core {pool info for OpenDevice $device} CommandPoolCreateInfo {CommandPoolCreateInfo [$flags [], $queueFamilyIndex (device $family)]}.
+
+core {readback} MemoryUse {MemoryUse [$readback (nothing)]}.
+
+core {upload} MemoryUse {MemoryUse [$upload (nothing)]}.
+
+# One byte after another, from 0 to 255 for an image of 8 by 8.
+core {pattern} (List of (natural8)) {((NaturalNumber of 0) until 256) map {((natural8) of _)!}}.
+
+core {before the copy} WorkScope {WorkScope [$stages [], $accesses []]}.
+
+core {the copy} WorkScope {
+  WorkScope [
+    $stages [pipeline stage2 copy],
+    $accesses [access2 transfer read, access2 transfer write]
+  ]
+}.
+
+core {the program} WorkScope {
+  WorkScope [$stages [pipeline stage2 host], $accesses [access2 host read]]
+}.
+
+core {whole image} (List of BufferImageCopy) {[copy of 8 by 8]}.
+
+core {usage of the image} (List of ImageUsageFlag) {[image usage sampled, image usage transfer dst, image usage transfer src]}.
+
+core {none at all NaturalNumber $count} Boolean {count equals 0}.
+
+core {bytes (List of (natural8)) $bytes are the pattern} Boolean {bytes equals (pattern)}.
+
+
+shell {main} Nothing {
+  validation watcher with {print (line of _)} → watcher.
+  OpenInstance from (opened instance (instance choice with watcher)) → instance.
+  errors seen by watcher → errorsAtStart.
+  try {
+    graphics cards of instance for (nothing) with features (wished features) and properties (wished properties) → cards.
+    (device choice among cards) match [$none {throw "No graphics card has Vulkan 1.3."}, $some {_}] → choice.
+    opened device choice → device.
+    try {
+      CommandPool from (create command pool (device $handle) create info (pool info for device)) → pool.
+      buffer of 256 bytes for [buffer usage transfer src] as (upload) called "the pattern" on device → source.
+      buffer of 256 bytes for [buffer usage transfer dst] as (readback) called "the copy" on device → copy.
+      image of 8 by 8 in (format r8g8b8a8 unorm) for (usage of the image) called "the image" on device → image.
+      write (natural8) (pattern) to source.
+      run once from pool on device {
+        _ → commands.
+        image $handle → handle.
+        record change of handle from (image layout undefined) to (image layout transfer dst optimal) in commands from (before the copy) to (the copy).
+        cmd copy buffer to image commands src buffer (source $handle) dst image handle dst image layout (image layout transfer dst optimal) regions (whole image).
+        record change of handle from (image layout transfer dst optimal) to (image layout transfer src optimal) in commands from (the copy) to (the copy).
+        cmd copy image to buffer commands src image handle src image layout (image layout transfer src optimal) dst buffer (copy $handle) regions (whole image).
+        record memory barrier in commands from (the copy) to (the program).
+      }.
+      (List of (natural8)) given by (first 256 bytes of copy) → bytes.
+      check (bytes bytes are the pattern) that "an image gives back the bytes that went into it".
+      destroy image image on device.
+      destroy buffer copy on device.
+      destroy buffer source on device.
+      destroy command pool (device $handle) command pool pool.
+      wait until device is idle.
+    } finally {close device device}
+  } finally {close instance instance}.
+  check (none at all (new errors (errors seen by watcher) after errorsAtStart)) that "the validation layer has no complaints".
+  print (last line).
+}.
+
+core {new errors NaturalNumber $now after NaturalNumber $before} NaturalNumber {(now minus before)!}.
+
+core {last line} TerminalText {TerminalText of "The trial of devices.espuki passed.\n"}.
+
+core {line of ValidationMessage $message} TerminalText {TerminalText of (["Validation: ", message $text, "\n"] separated by "")}.
