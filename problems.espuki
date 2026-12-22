@@ -130,7 +130,7 @@ shell {
   write (natural8) (headers of expected items of size bytes headed type) to items.
   filled fill at count and items unless first or nothing in expected → result.
   item count at count → found.
-  value from (written (room for found of size bytes) bytes at items) → written.
+  value from (written (bytes in found of size bytes) bytes at items) → written.
   free (pointer to items).
   free (pointer to count).
   (result is incomplete) match [

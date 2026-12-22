@@ -263,6 +263,9 @@ core {items in Written $written of NaturalNumber $size bytes} NaturalNumber {(le
 
 core {room for NaturalNumber $count of NaturalNumber $size bytes} NaturalNumber {(maximum of [(count times size)!, 16])!}.
 
+# How many bytes some items take, without the ones that an allocation of `room for _ of _ bytes` adds.
+core {bytes in NaturalNumber $count of NaturalNumber $size bytes} NaturalNumber {(count times size)!}.
+
 core {natural8 in Written $written at NaturalNumber $offset} (natural8) {(written $bytes) at offset}.
 
 core {natural32 in Written $written at NaturalNumber $offset} (natural32) {(written $naturals) at (offset divided by 4)}.

@@ -727,6 +727,8 @@ sub command_text {
   my $after = "  value from (written (" . ($size =~ /^\d+$/ ? "NaturalNumber of $size" : $size) . ") bytes at output) → answered.\n  free (pointer to output).\n$release";
   $after =~ s/written \(\(bytes in a CAddress\)\)/written (bytes in a CAddress)/;
   $after =~ s/written \((\w+)\) bytes/written $1 bytes/;
+  # An allocation has more room than a short list needs.
+  $after =~ s/written \(room for /written (bytes in /;
   if ($can_fail) {
     my $several = @successes > 1;
     my $value = $several ? "(answer with $gives)" : $gives;

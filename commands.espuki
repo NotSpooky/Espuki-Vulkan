@@ -850,7 +850,7 @@ input {
     null pointer,
     output
   ] giving Result → result.
-  value from (written (room for (size of createInfos) of 8 bytes) bytes at output) → answered.
+  value from (written (bytes in (size of createInfos) of 8 bytes) bytes at output) → answered.
   free (pointer to output).
   free createInfosPlace.
   create graphics pipelines answer from result and answered
@@ -882,7 +882,7 @@ input {
     null pointer,
     output
   ] giving Result → result.
-  value from (written (room for (size of createInfos) of 8 bytes) bytes at output) → answered.
+  value from (written (bytes in (size of createInfos) of 8 bytes) bytes at output) → answered.
   free (pointer to output).
   free createInfosPlace.
   create compute pipelines answer from result and answered
@@ -1025,7 +1025,7 @@ input {
   memory with (blocks of allocateInfo) → allocateInfoPlace.
   value from (new memory of (room for (size of (allocateInfo $setLayouts)) of 8 bytes) bytes) → output.
   call "vkAllocateDescriptorSets" of (vulkan) with [device, allocateInfoPlace, output] giving Result → result.
-  value from (written (room for (size of (allocateInfo $setLayouts)) of 8 bytes) bytes at output) → answered.
+  value from (written (bytes in (size of (allocateInfo $setLayouts)) of 8 bytes) bytes at output) → answered.
   free (pointer to output).
   free allocateInfoPlace.
   allocate descriptor sets answer from result and answered
@@ -1174,7 +1174,7 @@ input {
   memory with (blocks of allocateInfo) → allocateInfoPlace.
   value from (new memory of (room for (size of (allocateInfo $commandBufferCount)) of 8 bytes) bytes) → output.
   call "vkAllocateCommandBuffers" of (vulkan) with [device, allocateInfoPlace, output] giving Result → result.
-  value from (written (room for (size of (allocateInfo $commandBufferCount)) of 8 bytes) bytes at output) → answered.
+  value from (written (bytes in (size of (allocateInfo $commandBufferCount)) of 8 bytes) bytes at output) → answered.
   free (pointer to output).
   free allocateInfoPlace.
   allocate command buffers answer from result and answered
