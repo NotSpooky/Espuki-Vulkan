@@ -1,0 +1,427 @@
+# Written by scripts/generate.pl from the registry of Vulkan. Change the generator and not this file.
+# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh
+# builds tests/samples.c as the library that it calls.
+import "c".
+import "../memory.espuki".
+import "../problems.espuki".
+import "../structs.espuki".
+import "../types.espuki".
+
+core {samples} CLibrary {CLibrary [$name "samples", $headers ["samples.h"]]}.
+core {report on U8String $name with (integer32) $line} TerminalText {
+  (line equals 0) match [$true {TerminalText of (["passed ", name] separated by "")}, $false {TerminalText of (["FAILED ", name, " at line ", U8String of (Integer of line)] separated by "")}]
+}.
+core {report on U8String $name with Boolean $agrees} TerminalText {
+  agrees match [$true {TerminalText of (["passed ", name] separated by "")}, $false {TerminalText of (["FAILED ", name] separated by "")}]
+}.
+
+core {written queue family properties agrees Written $written} Boolean {
+  (queue family properties in written at 0) equals (QueueFamilyProperties [$queueFlags ([(queue compute), (queue transfer)]), $queueCount (2), $timestampValidBits (3), $minImageTransferGranularity (Extent3D [$width (5), $height (6), $depth (7)])])
+}.
+shell {check written queue family properties} Boolean {
+  value from (new memory of (queue family properties size) bytes) → place.
+  call "write_VkQueueFamilyProperties" of (samples) with [place].
+  value from (written (queue family properties size) bytes at place) → written.
+  free (pointer to place).
+  written queue family properties agrees written
+}.
+
+core {given mapped memory range} (List of (List of CValue)) {
+  [encoded (MappedMemoryRange [$memory (DeviceMemory of (CAddress of (NaturalNumber of 16))), $offset (2000000000), $size (3000000000)])]
+}.
+input {comparison of mapped memory range} (Validated of (integer32)) {
+  memory with (given mapped memory range) → place.
+  call "compare_VkMappedMemoryRange" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given sparse image memory bind info} (List of (List of CValue)) {
+  [encoded (SparseImageMemoryBindInfo [$image (Image of (CAddress of (NaturalNumber of 16))), $binds ([(SparseImageMemoryBind [$subresource (ImageSubresource [$aspectMask ([(image aspect plane0), (image aspect plane1)]), $mipLevel (5), $arrayLayer (6)]), $offset (Offset3D [$x (-8), $y (-9), $z (-10)]), $extent (Extent3D [$width (12), $height (13), $depth (14)]), $memory ((DeviceMemory?) [$some (DeviceMemory of (CAddress of (NaturalNumber of 240)))]), $memoryOffset (16000000000), $flags ([(sparse memory bind metadata)])]), (SparseImageMemoryBind [$subresource (ImageSubresource [$aspectMask ([(image aspect color), (image aspect plane2)]), $mipLevel (21), $arrayLayer (22)]), $offset (Offset3D [$x (-24), $y (-25), $z (-26)]), $extent (Extent3D [$width (28), $height (29), $depth (30)]), $memory ((DeviceMemory?) [$some (DeviceMemory of (CAddress of (NaturalNumber of 496)))]), $memoryOffset (32000000000), $flags ([(sparse memory bind metadata)])])])])]
+}.
+input {comparison of sparse image memory bind info} (Validated of (integer32)) {
+  memory with (given sparse image memory bind info) → place.
+  call "compare_VkSparseImageMemoryBindInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given component mapping} (List of (List of CValue)) {
+  [encoded (ComponentMapping [$r (component swizzle zero), $g (component swizzle one), $b (component swizzle r), $a (component swizzle g)])]
+}.
+input {comparison of component mapping} (Validated of (integer32)) {
+  memory with (given component mapping) → place.
+  call "compare_VkComponentMapping" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given pipeline vertex input state create info} (List of (List of CValue)) {
+  [encoded (PipelineVertexInputStateCreateInfo [$vertexBindingDescriptions ([(VertexInputBindingDescription [$binding (2), $stride (3), $inputRate (vertex input rate vertex)]), (VertexInputBindingDescription [$binding (6), $stride (7), $inputRate (vertex input rate vertex)])]), $vertexAttributeDescriptions ([(VertexInputAttributeDescription [$location (10), $binding (11), $format (format r8 sscaled), $offset (13)]), (VertexInputAttributeDescription [$location (15), $binding (16), $format (format r8g8 snorm), $offset (18)])])])]
+}.
+input {comparison of pipeline vertex input state create info} (Validated of (integer32)) {
+  memory with (given pipeline vertex input state create info) → place.
+  call "compare_VkPipelineVertexInputStateCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given stencil op state} (List of (List of CValue)) {
+  [encoded (StencilOpState [$failOp (stencil op zero), $passOp (stencil op replace), $depthFailOp (stencil op increment and clamp), $compareOp (compare op greater), $compareMask (5), $writeMask (6), $reference (7)])]
+}.
+input {comparison of stencil op state} (Validated of (integer32)) {
+  memory with (given stencil op state) → place.
+  call "compare_VkStencilOpState" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given descriptor set layout binding} (List of (List of CValue)) {
+  [encoded (DescriptorSetLayoutBinding [$binding (1), $descriptorType (descriptor type sampled image), $descriptorCount (2), $stageFlags ([(shader stage geometry), (shader stage fragment)]), $immutableSamplers ([(Sampler of (CAddress of (NaturalNumber of 64))), (Sampler of (CAddress of (NaturalNumber of 80)))])])]
+}.
+input {comparison of descriptor set layout binding} (Validated of (integer32)) {
+  memory with (given descriptor set layout binding) → place.
+  call "compare_VkDescriptorSetLayoutBinding" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given attachment description} (List of (List of CValue)) {
+  [encoded (AttachmentDescription [$flags ([(attachment description may alias)]), $format (format r4g4b4a4 unorm pack16), $samples (sample count8), $loadOp (attachment load op clear), $storeOp (attachment store op none), $stencilLoadOp (attachment load op load), $stencilStoreOp (attachment store op dont care), $initialLayout (image layout preinitialized), $finalLayout (image layout depth read only stencil attachment optimal)])]
+}.
+input {comparison of attachment description} (Validated of (integer32)) {
+  memory with (given attachment description) → place.
+  call "compare_VkAttachmentDescription" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given image subresource layers} (List of (List of CValue)) {
+  [encoded (ImageSubresourceLayers [$aspectMask ([(image aspect depth), (image aspect stencil)]), $mipLevel (2), $baseArrayLayer (3), $layerCount (4)])]
+}.
+input {comparison of image subresource layers} (Validated of (integer32)) {
+  memory with (given image subresource layers) → place.
+  call "compare_VkImageSubresourceLayers" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given image memory barrier} (List of (List of CValue)) {
+  [encoded (ImageMemoryBarrier [$srcAccessMask ([(access index read), (access vertex attribute read)]), $dstAccessMask ([(access vertex attribute read), (access uniform read)]), $oldLayout (image layout depth stencil attachment optimal), $newLayout (image layout depth stencil read only optimal), $srcQueueFamilyIndex (5), $dstQueueFamilyIndex (6), $image (Image of (CAddress of (NaturalNumber of 112))), $subresourceRange (ImageSubresourceRange [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $baseMipLevel (10), $levelCount (11), $baseArrayLayer (12), $layerCount (13)])])]
+}.
+input {comparison of image memory barrier} (Validated of (integer32)) {
+  memory with (given image memory barrier) → place.
+  call "compare_VkImageMemoryBarrier" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given physical device features2} (List of (List of CValue)) {
+  [encoded (PhysicalDeviceFeatures2 [$extensions ([(PhysicalDeviceFeatures2Extension [$physicalDevice16BitStorageFeatures (PhysicalDevice16BitStorageFeatures [$storageBuffer16BitAccess (true), $uniformAndStorageBuffer16BitAccess (false), $storagePushConstant16 (true), $storageInputOutput16 (false)])]), (PhysicalDeviceFeatures2Extension [$physicalDeviceMultiviewFeatures (PhysicalDeviceMultiviewFeatures [$multiview (true), $multiviewGeometryShader (false), $multiviewTessellationShader (true)])])]), $features (PhysicalDeviceFeatures [$robustBufferAccess (true), $fullDrawIndexUint32 (false), $imageCubeArray (true), $independentBlend (false), $geometryShader (true), $tessellationShader (false), $sampleRateShading (true), $dualSrcBlend (false), $logicOp (true), $multiDrawIndirect (false), $drawIndirectFirstInstance (true), $depthClamp (false), $depthBiasClamp (true), $fillModeNonSolid (false), $depthBounds (true), $wideLines (false), $largePoints (true), $alphaToOne (false), $multiViewport (true), $samplerAnisotropy (false), $textureCompressionETC2 (true), $textureCompressionAstcLdr (false), $textureCompressionBC (true), $occlusionQueryPrecise (false), $pipelineStatisticsQuery (true), $vertexPipelineStoresAndAtomics (false), $fragmentStoresAndAtomics (true), $shaderTessellationAndGeometryPointSize (false), $shaderImageGatherExtended (true), $shaderStorageImageExtendedFormats (false), $shaderStorageImageMultisample (true), $shaderStorageImageReadWithoutFormat (false), $shaderStorageImageWriteWithoutFormat (true), $shaderUniformBufferArrayDynamicIndexing (false), $shaderSampledImageArrayDynamicIndexing (true), $shaderStorageBufferArrayDynamicIndexing (false), $shaderStorageImageArrayDynamicIndexing (true), $shaderClipDistance (false), $shaderCullDistance (true), $shaderFloat64 (false), $shaderInt64 (true), $shaderInt16 (false), $shaderResourceResidency (true), $shaderResourceMinLod (false), $sparseBinding (true), $sparseResidencyBuffer (false), $sparseResidencyImage2D (true), $sparseResidencyImage3D (false), $sparseResidency2Samples (true), $sparseResidency4Samples (false), $sparseResidency8Samples (true), $sparseResidency16Samples (false), $sparseResidencyAliased (true), $variableMultisampleRate (false), $inheritedQueries (true)])])]
+}.
+input {comparison of physical device features2} (Validated of (integer32)) {
+  memory with (given physical device features2) → place.
+  call "compare_VkPhysicalDeviceFeatures2" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device features2 agrees Written $written} Boolean {
+  (physical device features2 in written at 0) equals (PhysicalDeviceFeatures2 [$extensions ([]), $features (PhysicalDeviceFeatures [$robustBufferAccess (false), $fullDrawIndexUint32 (true), $imageCubeArray (false), $independentBlend (true), $geometryShader (false), $tessellationShader (true), $sampleRateShading (false), $dualSrcBlend (true), $logicOp (false), $multiDrawIndirect (true), $drawIndirectFirstInstance (false), $depthClamp (true), $depthBiasClamp (false), $fillModeNonSolid (true), $depthBounds (false), $wideLines (true), $largePoints (false), $alphaToOne (true), $multiViewport (false), $samplerAnisotropy (true), $textureCompressionETC2 (false), $textureCompressionAstcLdr (true), $textureCompressionBC (false), $occlusionQueryPrecise (true), $pipelineStatisticsQuery (false), $vertexPipelineStoresAndAtomics (true), $fragmentStoresAndAtomics (false), $shaderTessellationAndGeometryPointSize (true), $shaderImageGatherExtended (false), $shaderStorageImageExtendedFormats (true), $shaderStorageImageMultisample (false), $shaderStorageImageReadWithoutFormat (true), $shaderStorageImageWriteWithoutFormat (false), $shaderUniformBufferArrayDynamicIndexing (true), $shaderSampledImageArrayDynamicIndexing (false), $shaderStorageBufferArrayDynamicIndexing (true), $shaderStorageImageArrayDynamicIndexing (false), $shaderClipDistance (true), $shaderCullDistance (false), $shaderFloat64 (true), $shaderInt64 (false), $shaderInt16 (true), $shaderResourceResidency (false), $shaderResourceMinLod (true), $sparseBinding (false), $sparseResidencyBuffer (true), $sparseResidencyImage2D (false), $sparseResidencyImage3D (true), $sparseResidency2Samples (false), $sparseResidency4Samples (true), $sparseResidency8Samples (false), $sparseResidency16Samples (true), $sparseResidencyAliased (false), $variableMultisampleRate (true), $inheritedQueries (false)])])
+}.
+shell {check written physical device features2} Boolean {
+  value from (new memory of (physical device features2 size) bytes) → place.
+  call "write_VkPhysicalDeviceFeatures2" of (samples) with [place].
+  value from (written (physical device features2 size) bytes at place) → written.
+  free (pointer to place).
+  written physical device features2 agrees written
+}.
+
+core {given sampler ycbcr conversion create info} (List of (List of CValue)) {
+  [encoded (SamplerYcbcrConversionCreateInfo [$format (format r4g4 unorm pack8), $ycbcrModel (sampler ycbcr model conversion ycbcr709), $ycbcrRange (sampler ycbcr range itu narrow), $components (ComponentMapping [$r (component swizzle b), $g (component swizzle a), $b (component swizzle identity), $a (component swizzle zero)]), $xChromaOffset (chroma location midpoint), $yChromaOffset (chroma location cosited even), $chromaFilter (filter linear), $forceExplicitReconstruction (false)])]
+}.
+input {comparison of sampler ycbcr conversion create info} (Validated of (integer32)) {
+  memory with (given sampler ycbcr conversion create info) → place.
+  call "compare_VkSamplerYcbcrConversionCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written descriptor set layout support agrees Written $written} Boolean {
+  (descriptor set layout support in written at 0) equals (DescriptorSetLayoutSupport [$extensions ([]), $supported (true)])
+}.
+shell {check written descriptor set layout support} Boolean {
+  value from (new memory of (descriptor set layout support size) bytes) → place.
+  call "write_VkDescriptorSetLayoutSupport" of (samples) with [place].
+  value from (written (descriptor set layout support size) bytes at place) → written.
+  free (pointer to place).
+  written descriptor set layout support agrees written
+}.
+
+core {given device memory opaque capture address info} (List of (List of CValue)) {
+  [encoded (DeviceMemoryOpaqueCaptureAddressInfo [$memory (DeviceMemory of (CAddress of (NaturalNumber of 16)))])]
+}.
+input {comparison of device memory opaque capture address info} (Validated of (integer32)) {
+  memory with (given device memory opaque capture address info) → place.
+  call "compare_VkDeviceMemoryOpaqueCaptureAddressInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given copy buffer info2} (List of (List of CValue)) {
+  [encoded (CopyBufferInfo2 [$srcBuffer (Buffer of (CAddress of (NaturalNumber of 16))), $dstBuffer (Buffer of (CAddress of (NaturalNumber of 32))), $regions ([(BufferCopy2 [$srcOffset (4000000000), $dstOffset (5000000000), $size (6000000000)]), (BufferCopy2 [$srcOffset (8000000000), $dstOffset (9000000000), $size (10000000000)])])])]
+}.
+input {comparison of copy buffer info2} (Validated of (integer32)) {
+  memory with (given copy buffer info2) → place.
+  call "compare_VkCopyBufferInfo2" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given rendering attachment info} (List of (List of CValue)) {
+  [encoded (RenderingAttachmentInfo [$imageView ((ImageView?) [$some (ImageView of (CAddress of (NaturalNumber of 16)))]), $imageLayout (image layout color attachment optimal), $resolveMode ((ResolveModeFlag?) [$some (resolve mode min)]), $resolveImageView ((ImageView?) [$some (ImageView of (CAddress of (NaturalNumber of 64)))]), $resolveImageLayout (image layout shader read only optimal), $loadOp (attachment load op load), $storeOp (attachment store op dont care), $clearValue (ClearValue [$depthStencil (ClearDepthStencilValue [$depth (11.5), $stencil (12)])])])]
+}.
+input {comparison of rendering attachment info} (Validated of (integer32)) {
+  memory with (given rendering attachment info) → place.
+  call "compare_VkRenderingAttachmentInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given xy color} (List of (List of CValue)) {
+  [encoded (XYColor [$x (1.5), $y (2.5)])]
+}.
+input {comparison of xy color} (Validated of (integer32)) {
+  memory with (given xy color) → place.
+  call "compare_VkXYColorEXT" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given physical device16 bit storage features} (List of (List of CValue)) {
+  [encoded (PhysicalDevice16BitStorageFeatures [$storageBuffer16BitAccess (true), $uniformAndStorageBuffer16BitAccess (false), $storagePushConstant16 (true), $storageInputOutput16 (false)])]
+}.
+input {comparison of physical device16 bit storage features} (Validated of (integer32)) {
+  memory with (given physical device16 bit storage features) → place.
+  call "compare_VkPhysicalDevice16BitStorageFeatures" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device16 bit storage features agrees Written $written} Boolean {
+  (physical device16 bit storage features in written at 0) equals (PhysicalDevice16BitStorageFeatures [$storageBuffer16BitAccess (true), $uniformAndStorageBuffer16BitAccess (false), $storagePushConstant16 (true), $storageInputOutput16 (false)])
+}.
+shell {check written physical device16 bit storage features} Boolean {
+  value from (new memory of (physical device16 bit storage features size) bytes) → place.
+  call "write_VkPhysicalDevice16BitStorageFeatures" of (samples) with [place].
+  value from (written (physical device16 bit storage features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device16 bit storage features agrees written
+}.
+
+core {given device group device create info} (List of (List of CValue)) {
+  [encoded (DeviceGroupDeviceCreateInfo [$physicalDevices ([(PhysicalDevice of (CAddress of (NaturalNumber of 16))), (PhysicalDevice of (CAddress of (NaturalNumber of 32)))])])]
+}.
+input {comparison of device group device create info} (Validated of (integer32)) {
+  memory with (given device group device create info) → place.
+  call "compare_VkDeviceGroupDeviceCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given physical device protected memory features} (List of (List of CValue)) {
+  [encoded (PhysicalDeviceProtectedMemoryFeatures [$protectedMemory (true)])]
+}.
+input {comparison of physical device protected memory features} (Validated of (integer32)) {
+  memory with (given physical device protected memory features) → place.
+  call "compare_VkPhysicalDeviceProtectedMemoryFeatures" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device protected memory features agrees Written $written} Boolean {
+  (physical device protected memory features in written at 0) equals (PhysicalDeviceProtectedMemoryFeatures [$protectedMemory (true)])
+}.
+shell {check written physical device protected memory features} Boolean {
+  value from (new memory of (physical device protected memory features size) bytes) → place.
+  call "write_VkPhysicalDeviceProtectedMemoryFeatures" of (samples) with [place].
+  value from (written (physical device protected memory features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device protected memory features agrees written
+}.
+
+core {written physical device id properties agrees Written $written} Boolean {
+  (physical device id properties in written at 0) equals (PhysicalDeviceIDProperties [$deviceUUID ([(1), (2), (3), (4), (5), (6), (7), (8), (9), (10), (11), (12), (13), (14), (15), (16)]), $driverUUID ([(17), (18), (19), (20), (21), (22), (23), (24), (25), (26), (27), (28), (29), (30), (31), (32)]), $deviceLUID ([(33), (34), (35), (36), (37), (38), (39), (40)]), $deviceNodeMask (41), $deviceLUIDValid (false)])
+}.
+shell {check written physical device id properties} Boolean {
+  value from (new memory of (physical device id properties size) bytes) → place.
+  call "write_VkPhysicalDeviceIDProperties" of (samples) with [place].
+  value from (written (physical device id properties size) bytes at place) → written.
+  free (pointer to place).
+  written physical device id properties agrees written
+}.
+
+core {given physical device vulkan12 features} (List of (List of CValue)) {
+  [encoded (PhysicalDeviceVulkan12Features [$samplerMirrorClampToEdge (true), $drawIndirectCount (false), $storageBuffer8BitAccess (true), $uniformAndStorageBuffer8BitAccess (false), $storagePushConstant8 (true), $shaderBufferInt64Atomics (false), $shaderSharedInt64Atomics (true), $shaderFloat16 (false), $shaderInt8 (true), $descriptorIndexing (false), $shaderInputAttachmentArrayDynamicIndexing (true), $shaderUniformTexelBufferArrayDynamicIndexing (false), $shaderStorageTexelBufferArrayDynamicIndexing (true), $shaderUniformBufferArrayNonUniformIndexing (false), $shaderSampledImageArrayNonUniformIndexing (true), $shaderStorageBufferArrayNonUniformIndexing (false), $shaderStorageImageArrayNonUniformIndexing (true), $shaderInputAttachmentArrayNonUniformIndexing (false), $shaderUniformTexelBufferArrayNonUniformIndexing (true), $shaderStorageTexelBufferArrayNonUniformIndexing (false), $descriptorBindingUniformBufferUpdateAfterBind (true), $descriptorBindingSampledImageUpdateAfterBind (false), $descriptorBindingStorageImageUpdateAfterBind (true), $descriptorBindingStorageBufferUpdateAfterBind (false), $descriptorBindingUniformTexelBufferUpdateAfterBind (true), $descriptorBindingStorageTexelBufferUpdateAfterBind (false), $descriptorBindingUpdateUnusedWhilePending (true), $descriptorBindingPartiallyBound (false), $descriptorBindingVariableDescriptorCount (true), $runtimeDescriptorArray (false), $samplerFilterMinmax (true), $scalarBlockLayout (false), $imagelessFramebuffer (true), $uniformBufferStandardLayout (false), $shaderSubgroupExtendedTypes (true), $separateDepthStencilLayouts (false), $hostQueryReset (true), $timelineSemaphore (false), $bufferDeviceAddress (true), $bufferDeviceAddressCaptureReplay (false), $bufferDeviceAddressMultiDevice (true), $vulkanMemoryModel (false), $vulkanMemoryModelDeviceScope (true), $vulkanMemoryModelAvailabilityVisibilityChains (false), $shaderOutputViewportIndex (true), $shaderOutputLayer (false), $subgroupBroadcastDynamicId (true)])]
+}.
+input {comparison of physical device vulkan12 features} (Validated of (integer32)) {
+  memory with (given physical device vulkan12 features) → place.
+  call "compare_VkPhysicalDeviceVulkan12Features" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device vulkan12 features agrees Written $written} Boolean {
+  (physical device vulkan12 features in written at 0) equals (PhysicalDeviceVulkan12Features [$samplerMirrorClampToEdge (true), $drawIndirectCount (false), $storageBuffer8BitAccess (true), $uniformAndStorageBuffer8BitAccess (false), $storagePushConstant8 (true), $shaderBufferInt64Atomics (false), $shaderSharedInt64Atomics (true), $shaderFloat16 (false), $shaderInt8 (true), $descriptorIndexing (false), $shaderInputAttachmentArrayDynamicIndexing (true), $shaderUniformTexelBufferArrayDynamicIndexing (false), $shaderStorageTexelBufferArrayDynamicIndexing (true), $shaderUniformBufferArrayNonUniformIndexing (false), $shaderSampledImageArrayNonUniformIndexing (true), $shaderStorageBufferArrayNonUniformIndexing (false), $shaderStorageImageArrayNonUniformIndexing (true), $shaderInputAttachmentArrayNonUniformIndexing (false), $shaderUniformTexelBufferArrayNonUniformIndexing (true), $shaderStorageTexelBufferArrayNonUniformIndexing (false), $descriptorBindingUniformBufferUpdateAfterBind (true), $descriptorBindingSampledImageUpdateAfterBind (false), $descriptorBindingStorageImageUpdateAfterBind (true), $descriptorBindingStorageBufferUpdateAfterBind (false), $descriptorBindingUniformTexelBufferUpdateAfterBind (true), $descriptorBindingStorageTexelBufferUpdateAfterBind (false), $descriptorBindingUpdateUnusedWhilePending (true), $descriptorBindingPartiallyBound (false), $descriptorBindingVariableDescriptorCount (true), $runtimeDescriptorArray (false), $samplerFilterMinmax (true), $scalarBlockLayout (false), $imagelessFramebuffer (true), $uniformBufferStandardLayout (false), $shaderSubgroupExtendedTypes (true), $separateDepthStencilLayouts (false), $hostQueryReset (true), $timelineSemaphore (false), $bufferDeviceAddress (true), $bufferDeviceAddressCaptureReplay (false), $bufferDeviceAddressMultiDevice (true), $vulkanMemoryModel (false), $vulkanMemoryModelDeviceScope (true), $vulkanMemoryModelAvailabilityVisibilityChains (false), $shaderOutputViewportIndex (true), $shaderOutputLayer (false), $subgroupBroadcastDynamicId (true)])
+}.
+shell {check written physical device vulkan12 features} Boolean {
+  value from (new memory of (physical device vulkan12 features size) bytes) → place.
+  call "write_VkPhysicalDeviceVulkan12Features" of (samples) with [place].
+  value from (written (physical device vulkan12 features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device vulkan12 features agrees written
+}.
+
+core {given physical device descriptor indexing features} (List of (List of CValue)) {
+  [encoded (PhysicalDeviceDescriptorIndexingFeatures [$shaderInputAttachmentArrayDynamicIndexing (true), $shaderUniformTexelBufferArrayDynamicIndexing (false), $shaderStorageTexelBufferArrayDynamicIndexing (true), $shaderUniformBufferArrayNonUniformIndexing (false), $shaderSampledImageArrayNonUniformIndexing (true), $shaderStorageBufferArrayNonUniformIndexing (false), $shaderStorageImageArrayNonUniformIndexing (true), $shaderInputAttachmentArrayNonUniformIndexing (false), $shaderUniformTexelBufferArrayNonUniformIndexing (true), $shaderStorageTexelBufferArrayNonUniformIndexing (false), $descriptorBindingUniformBufferUpdateAfterBind (true), $descriptorBindingSampledImageUpdateAfterBind (false), $descriptorBindingStorageImageUpdateAfterBind (true), $descriptorBindingStorageBufferUpdateAfterBind (false), $descriptorBindingUniformTexelBufferUpdateAfterBind (true), $descriptorBindingStorageTexelBufferUpdateAfterBind (false), $descriptorBindingUpdateUnusedWhilePending (true), $descriptorBindingPartiallyBound (false), $descriptorBindingVariableDescriptorCount (true), $runtimeDescriptorArray (false)])]
+}.
+input {comparison of physical device descriptor indexing features} (Validated of (integer32)) {
+  memory with (given physical device descriptor indexing features) → place.
+  call "compare_VkPhysicalDeviceDescriptorIndexingFeatures" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device descriptor indexing features agrees Written $written} Boolean {
+  (physical device descriptor indexing features in written at 0) equals (PhysicalDeviceDescriptorIndexingFeatures [$shaderInputAttachmentArrayDynamicIndexing (true), $shaderUniformTexelBufferArrayDynamicIndexing (false), $shaderStorageTexelBufferArrayDynamicIndexing (true), $shaderUniformBufferArrayNonUniformIndexing (false), $shaderSampledImageArrayNonUniformIndexing (true), $shaderStorageBufferArrayNonUniformIndexing (false), $shaderStorageImageArrayNonUniformIndexing (true), $shaderInputAttachmentArrayNonUniformIndexing (false), $shaderUniformTexelBufferArrayNonUniformIndexing (true), $shaderStorageTexelBufferArrayNonUniformIndexing (false), $descriptorBindingUniformBufferUpdateAfterBind (true), $descriptorBindingSampledImageUpdateAfterBind (false), $descriptorBindingStorageImageUpdateAfterBind (true), $descriptorBindingStorageBufferUpdateAfterBind (false), $descriptorBindingUniformTexelBufferUpdateAfterBind (true), $descriptorBindingStorageTexelBufferUpdateAfterBind (false), $descriptorBindingUpdateUnusedWhilePending (true), $descriptorBindingPartiallyBound (false), $descriptorBindingVariableDescriptorCount (true), $runtimeDescriptorArray (false)])
+}.
+shell {check written physical device descriptor indexing features} Boolean {
+  value from (new memory of (physical device descriptor indexing features size) bytes) → place.
+  call "write_VkPhysicalDeviceDescriptorIndexingFeatures" of (samples) with [place].
+  value from (written (physical device descriptor indexing features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device descriptor indexing features agrees written
+}.
+
+core {given physical device imageless framebuffer features} (List of (List of CValue)) {
+  [encoded (PhysicalDeviceImagelessFramebufferFeatures [$imagelessFramebuffer (true)])]
+}.
+input {comparison of physical device imageless framebuffer features} (Validated of (integer32)) {
+  memory with (given physical device imageless framebuffer features) → place.
+  call "compare_VkPhysicalDeviceImagelessFramebufferFeatures" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device imageless framebuffer features agrees Written $written} Boolean {
+  (physical device imageless framebuffer features in written at 0) equals (PhysicalDeviceImagelessFramebufferFeatures [$imagelessFramebuffer (true)])
+}.
+shell {check written physical device imageless framebuffer features} Boolean {
+  value from (new memory of (physical device imageless framebuffer features size) bytes) → place.
+  call "write_VkPhysicalDeviceImagelessFramebufferFeatures" of (samples) with [place].
+  value from (written (physical device imageless framebuffer features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device imageless framebuffer features agrees written
+}.
+
+core {given physical device timeline semaphore features} (List of (List of CValue)) {
+  [encoded (PhysicalDeviceTimelineSemaphoreFeatures [$timelineSemaphore (true)])]
+}.
+input {comparison of physical device timeline semaphore features} (Validated of (integer32)) {
+  memory with (given physical device timeline semaphore features) → place.
+  call "compare_VkPhysicalDeviceTimelineSemaphoreFeatures" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device timeline semaphore features agrees Written $written} Boolean {
+  (physical device timeline semaphore features in written at 0) equals (PhysicalDeviceTimelineSemaphoreFeatures [$timelineSemaphore (true)])
+}.
+shell {check written physical device timeline semaphore features} Boolean {
+  value from (new memory of (physical device timeline semaphore features size) bytes) → place.
+  call "write_VkPhysicalDeviceTimelineSemaphoreFeatures" of (samples) with [place].
+  value from (written (physical device timeline semaphore features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device timeline semaphore features agrees written
+}.
+
+core {given physical device shader terminate invocation features} (List of (List of CValue)) {
+  [encoded (PhysicalDeviceShaderTerminateInvocationFeatures [$shaderTerminateInvocation (true)])]
+}.
+input {comparison of physical device shader terminate invocation features} (Validated of (integer32)) {
+  memory with (given physical device shader terminate invocation features) → place.
+  call "compare_VkPhysicalDeviceShaderTerminateInvocationFeatures" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device shader terminate invocation features agrees Written $written} Boolean {
+  (physical device shader terminate invocation features in written at 0) equals (PhysicalDeviceShaderTerminateInvocationFeatures [$shaderTerminateInvocation (true)])
+}.
+shell {check written physical device shader terminate invocation features} Boolean {
+  value from (new memory of (physical device shader terminate invocation features size) bytes) → place.
+  call "write_VkPhysicalDeviceShaderTerminateInvocationFeatures" of (samples) with [place].
+  value from (written (physical device shader terminate invocation features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device shader terminate invocation features agrees written
+}.
+
+core {given pipeline shader stage required subgroup size create info} (List of (List of CValue)) {
+  [encoded (PipelineShaderStageRequiredSubgroupSizeCreateInfo [$requiredSubgroupSize (1)])]
+}.
+input {comparison of pipeline shader stage required subgroup size create info} (Validated of (integer32)) {
+  memory with (given pipeline shader stage required subgroup size create info) → place.
+  call "compare_VkPipelineShaderStageRequiredSubgroupSizeCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device shader integer dot product properties agrees Written $written} Boolean {
+  (physical device shader integer dot product properties in written at 0) equals (PhysicalDeviceShaderIntegerDotProductProperties [$integerDotProduct8BitUnsignedAccelerated (true), $integerDotProduct8BitSignedAccelerated (false), $integerDotProduct8BitMixedSignednessAccelerated (true), $integerDotProduct4x8BitPackedUnsignedAccelerated (false), $integerDotProduct4x8BitPackedSignedAccelerated (true), $integerDotProduct4x8BitPackedMixedSignednessAccelerated (false), $integerDotProduct16BitUnsignedAccelerated (true), $integerDotProduct16BitSignedAccelerated (false), $integerDotProduct16BitMixedSignednessAccelerated (true), $integerDotProduct32BitUnsignedAccelerated (false), $integerDotProduct32BitSignedAccelerated (true), $integerDotProduct32BitMixedSignednessAccelerated (false), $integerDotProduct64BitUnsignedAccelerated (true), $integerDotProduct64BitSignedAccelerated (false), $integerDotProduct64BitMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating8BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating8BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated (false), $integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated (true), $integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated (false), $integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating16BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating16BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated (false), $integerDotProductAccumulatingSaturating32BitUnsignedAccelerated (true), $integerDotProductAccumulatingSaturating32BitSignedAccelerated (false), $integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating64BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating64BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated (false)])
+}.
+shell {check written physical device shader integer dot product properties} Boolean {
+  value from (new memory of (physical device shader integer dot product properties size) bytes) → place.
+  call "write_VkPhysicalDeviceShaderIntegerDotProductProperties" of (samples) with [place].
+  value from (written (physical device shader integer dot product properties size) bytes at place) → written.
+  free (pointer to place).
+  written physical device shader integer dot product properties agrees written
+}.
+
+shell {main} Nothing {
+  print (report on "VkQueueFamilyProperties from C" with (check written queue family properties)).
+  print (report on "VkMappedMemoryRange in C" with (value from (comparison of mapped memory range))).
+  print (report on "VkSparseImageMemoryBindInfo in C" with (value from (comparison of sparse image memory bind info))).
+  print (report on "VkComponentMapping in C" with (value from (comparison of component mapping))).
+  print (report on "VkPipelineVertexInputStateCreateInfo in C" with (value from (comparison of pipeline vertex input state create info))).
+  print (report on "VkStencilOpState in C" with (value from (comparison of stencil op state))).
+  print (report on "VkDescriptorSetLayoutBinding in C" with (value from (comparison of descriptor set layout binding))).
+  print (report on "VkAttachmentDescription in C" with (value from (comparison of attachment description))).
+  print (report on "VkImageSubresourceLayers in C" with (value from (comparison of image subresource layers))).
+  print (report on "VkImageMemoryBarrier in C" with (value from (comparison of image memory barrier))).
+  print (report on "VkPhysicalDeviceFeatures2 in C" with (value from (comparison of physical device features2))).
+  print (report on "VkPhysicalDeviceFeatures2 from C" with (check written physical device features2)).
+  print (report on "VkSamplerYcbcrConversionCreateInfo in C" with (value from (comparison of sampler ycbcr conversion create info))).
+  print (report on "VkDescriptorSetLayoutSupport from C" with (check written descriptor set layout support)).
+  print (report on "VkDeviceMemoryOpaqueCaptureAddressInfo in C" with (value from (comparison of device memory opaque capture address info))).
+  print (report on "VkCopyBufferInfo2 in C" with (value from (comparison of copy buffer info2))).
+  print (report on "VkRenderingAttachmentInfo in C" with (value from (comparison of rendering attachment info))).
+  print (report on "VkXYColorEXT in C" with (value from (comparison of xy color))).
+  print (report on "VkPhysicalDevice16BitStorageFeatures in C" with (value from (comparison of physical device16 bit storage features))).
+  print (report on "VkPhysicalDevice16BitStorageFeatures from C" with (check written physical device16 bit storage features)).
+  print (report on "VkDeviceGroupDeviceCreateInfo in C" with (value from (comparison of device group device create info))).
+  print (report on "VkPhysicalDeviceProtectedMemoryFeatures in C" with (value from (comparison of physical device protected memory features))).
+  print (report on "VkPhysicalDeviceProtectedMemoryFeatures from C" with (check written physical device protected memory features)).
+  print (report on "VkPhysicalDeviceIDProperties from C" with (check written physical device id properties)).
+  print (report on "VkPhysicalDeviceVulkan12Features in C" with (value from (comparison of physical device vulkan12 features))).
+  print (report on "VkPhysicalDeviceVulkan12Features from C" with (check written physical device vulkan12 features)).
+  print (report on "VkPhysicalDeviceDescriptorIndexingFeatures in C" with (value from (comparison of physical device descriptor indexing features))).
+  print (report on "VkPhysicalDeviceDescriptorIndexingFeatures from C" with (check written physical device descriptor indexing features)).
+  print (report on "VkPhysicalDeviceImagelessFramebufferFeatures in C" with (value from (comparison of physical device imageless framebuffer features))).
+  print (report on "VkPhysicalDeviceImagelessFramebufferFeatures from C" with (check written physical device imageless framebuffer features)).
+  print (report on "VkPhysicalDeviceTimelineSemaphoreFeatures in C" with (value from (comparison of physical device timeline semaphore features))).
+  print (report on "VkPhysicalDeviceTimelineSemaphoreFeatures from C" with (check written physical device timeline semaphore features)).
+  print (report on "VkPhysicalDeviceShaderTerminateInvocationFeatures in C" with (value from (comparison of physical device shader terminate invocation features))).
+  print (report on "VkPhysicalDeviceShaderTerminateInvocationFeatures from C" with (check written physical device shader terminate invocation features)).
+  print (report on "VkPipelineShaderStageRequiredSubgroupSizeCreateInfo in C" with (value from (comparison of pipeline shader stage required subgroup size create info))).
+  print (report on "VkPhysicalDeviceShaderIntegerDotProductProperties from C" with (check written physical device shader integer dot product properties)).
+}.

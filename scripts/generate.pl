@@ -901,36 +901,45 @@ sub sample_member {
   my $may_miss = $some && ($category =~ /^(?:handle|funcpointer)$/ || $category eq 'enum' && $enums{$type}{bits});
   return sample_scalar($type, $place, $gotten, $may_miss);
 }
-my ($samples_c, $samples_h, $samples_espuki, @tests) = ('', '', '');
+# Each program has its part of the structs, so that they build at the same time.
+my $parts = 10;
+my ($samples_c, $samples_h, @samples, @tests) = ('', '', ('') x $parts);
+my $turn = 0;
 for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fields} } } @structs) {
   my ($name, $espuki) = ($struct->{name}, type_name($struct->{name}));
   my $words = words_of_name($espuki);
+  my $part = $turn++ % $parts;
   if ($given{$name}) {
     ($counter, @sampled) = (0);
-    $samples_espuki .= "\ncore {given $words} (List of (List of CValue)) {\n  [encoded (" . sample_struct($struct, '(*given)', 0, 1) . ")]\n}.\n"
+    $samples[$part] .= "\ncore {given $words} (List of (List of CValue)) {\n  [encoded (" . sample_struct($struct, '(*given)', 0, 1) . ")]\n}.\n"
       . "input {comparison of $words} (Validated of (integer32)) {\n  memory with (given $words) → place.\n  call \"compare_$name\" of (samples) with [place] giving (integer32) → line.\n  free place.\n  sound line\n}.\n";
     $samples_h .= "int compare_$name(const $name *given);\n";
     $samples_c .= "int compare_$name(const $name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  CHECK(' . (($kind // '') eq 'text' ? "!strcmp($place, $value)" : "$place == " . (($kind // '') && $kind ne 'text' ? "($kind)$value" : $value)) . ");\n" } @sampled) . "  return 0;\n}\n";
-    push @tests, "  print (report on \"$name in C\" with (value from (comparison of $words))).";
+    push @{ $tests[$part] }, "  print (report on \"$name in C\" with (value from (comparison of $words))).";
   }
   if ($gotten{$name}) {
     ($counter, @sampled) = (0);
     my $code = sample_struct($struct, '(*given)', 1, 1);
-    $samples_espuki .= "\ncore {written $words agrees Written \$written} Boolean {\n  ($words in written at 0) equals ($code)\n}.\n"
+    $samples[$part] .= "\ncore {written $words agrees Written \$written} Boolean {\n  ($words in written at 0) equals ($code)\n}.\n"
       . "shell {check written $words} Boolean {\n  value from (new memory of ($words size) bytes) → place.\n  call \"write_$name\" of (samples) with [place].\n  value from (written ($words size) bytes at place) → written.\n  free (pointer to place).\n  written $words agrees written\n}.\n";
     $samples_h .= "void write_$name($name *given);\n";
     $samples_c .= "void write_$name($name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  ' . (($kind // '') eq 'text' ? "strcpy($place, $value)" : "$place = " . ($kind ? "($kind)$value" : $value)) . ";\n" } @sampled) . "}\n";
-    push @tests, "  print (report on \"$name from C\" with (check written $words)).";
+    push @{ $tests[$part] }, "  print (report on \"$name from C\" with (check written $words)).";
   }
+}
+
+sub sample_program {
+  my ($part) = @_;
+  return $header . "# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh\n# builds tests/samples.c as the library that it calls.\nimport \"c\".\nimport \"../memory.espuki\".\nimport \"../problems.espuki\".\nimport \"../structs.espuki\".\nimport \"../types.espuki\".\n\ncore {samples} CLibrary {CLibrary [\$name \"samples\", \$headers [\"samples.h\"]]}.\n"
+    . "core {report on U8String \$name with (integer32) \$line} TerminalText {\n  (line equals 0) match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name, \" at line \", U8String of (Integer of line)] separated by \"\")}]\n}.\ncore {report on U8String \$name with Boolean \$agrees} TerminalText {\n  agrees match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name] separated by \"\")}]\n}.\n"
+    . "$samples[$part]\nshell {main} Nothing {\n" . join("\n", @{ $tests[$part] }) . "\n}.\n";
 }
 
 # ---- files ----
 my $c_header = "// Written by scripts/generate.pl.";
 my %files = ('tests/samples.h' => "$c_header Functions that compare the structs that Espuki gives, and write the ones that it reads.\n#include <vulkan/vulkan.h>\n$samples_h",
   'tests/samples.c' => "$c_header Each comparison gives 0 or the line of the first member that differs.\n#include <stddef.h>\n#include <string.h>\n#include \"samples.h\"\n#define CHECK(holds) do { if (!(holds)) return __LINE__; } while (0)\n$samples_c",
-  'tests/samples.espuki' => $header . "# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh\n# builds tests/samples.c as the library that it calls.\nimport \"c\".\nimport \"../memory.espuki\".\nimport \"../problems.espuki\".\nimport \"../structs.espuki\".\nimport \"../types.espuki\".\n\ncore {samples} CLibrary {CLibrary [\$name \"samples\", \$headers [\"samples.h\"]]}.\n"
-    . "core {report on U8String \$name with (integer32) \$line} TerminalText {\n  (line equals 0) match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name, \" at line \", U8String of (Integer of line)] separated by \"\")}]\n}.\ncore {report on U8String \$name with Boolean \$agrees} TerminalText {\n  agrees match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name] separated by \"\")}]\n}.\n"
-    . "$samples_espuki\nshell {main} Nothing {\n" . join("\n", @tests) . "\n}.\n",
+  map({ ("tests/samples_$_.espuki" => sample_program($_)) } 0 .. $parts - 1),
   'types.espuki' => $types_text, 'structs.espuki' => $structs_text, 'commands.espuki' => $commands_text,
   'tests/layout.c' => "// Written by scripts/generate.pl. clang accepts it only when the headers of Vulkan agree with the numbers, the sizes and\n// the places that the library uses.\n#include <stddef.h>\n#include <vulkan/vulkan.h>\n" . join('', map { my $check = $_; my $text = $check =~ s/"/\\"/gr; "_Static_assert($check, \"$text\");\n" } @checks));
 for my $name (sort keys %files) {

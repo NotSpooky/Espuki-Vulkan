@@ -1,0 +1,356 @@
+# Written by scripts/generate.pl from the registry of Vulkan. Change the generator and not this file.
+# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh
+# builds tests/samples.c as the library that it calls.
+import "c".
+import "../memory.espuki".
+import "../problems.espuki".
+import "../structs.espuki".
+import "../types.espuki".
+
+core {samples} CLibrary {CLibrary [$name "samples", $headers ["samples.h"]]}.
+core {report on U8String $name with (integer32) $line} TerminalText {
+  (line equals 0) match [$true {TerminalText of (["passed ", name] separated by "")}, $false {TerminalText of (["FAILED ", name, " at line ", U8String of (Integer of line)] separated by "")}]
+}.
+core {report on U8String $name with Boolean $agrees} TerminalText {
+  agrees match [$true {TerminalText of (["passed ", name] separated by "")}, $false {TerminalText of (["FAILED ", name] separated by "")}]
+}.
+
+core {given instance create info} (List of (List of CValue)) {
+  [encoded (InstanceCreateInfo [$extensions ([(InstanceCreateInfoExtension [$debugUtilsMessengerCreateInfo (DebugUtilsMessengerCreateInfo [$messageSeverity ([(debug utils message severity info), (debug utils message severity warning)]), $messageType ([(debug utils message type general), (debug utils message type performance)]), $userCallback (DebugUtilsMessengerCallback of (CAddress of (NaturalNumber of 48))), $userData ((CAddress?) [$some (CAddress of (NaturalNumber of 64))])])])]), $applicationInfo (ApplicationInfo? [$some (ApplicationInfo [$applicationName ("text 6"), $applicationVersion (7), $engineName ("text 8"), $engineVersion (9), $apiVersion (10)])]), $enabledLayerNames (["text 11", "text 12"]), $enabledExtensionNames (["text 13", "text 14"])])]
+}.
+input {comparison of instance create info} (Validated of (integer32)) {
+  memory with (given instance create info) → place.
+  call "compare_VkInstanceCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written memory heap agrees Written $written} Boolean {
+  (memory heap in written at 0) equals (MemoryHeap [$size (1000000000), $flags ([(memory heap device local), (memory heap multi instance)])])
+}.
+shell {check written memory heap} Boolean {
+  value from (new memory of (memory heap size) bytes) → place.
+  call "write_VkMemoryHeap" of (samples) with [place].
+  value from (written (memory heap size) bytes at place) → written.
+  free (pointer to place).
+  written memory heap agrees written
+}.
+
+core {written sparse image format properties agrees Written $written} Boolean {
+  (sparse image format properties in written at 0) equals (SparseImageFormatProperties [$aspectMask ([(image aspect depth), (image aspect stencil)]), $imageGranularity (Extent3D [$width (3), $height (4), $depth (5)]), $flags ([(sparse image format single miptail), (sparse image format aligned mip size)])])
+}.
+shell {check written sparse image format properties} Boolean {
+  value from (new memory of (sparse image format properties size) bytes) → place.
+  call "write_VkSparseImageFormatProperties" of (samples) with [place].
+  value from (written (sparse image format properties size) bytes at place) → written.
+  free (pointer to place).
+  written sparse image format properties agrees written
+}.
+
+core {given fence create info} (List of (List of CValue)) {
+  [encoded (FenceCreateInfo [$extensions ([(FenceCreateInfoExtension [$exportFenceCreateInfo (ExportFenceCreateInfo [$handleTypes ([(external fence handle type opaque win32), (external fence handle type opaque win32 kmt)])])])]), $flags ([(fence create signaled)])])]
+}.
+input {comparison of fence create info} (Validated of (integer32)) {
+  memory with (given fence create info) → place.
+  call "compare_VkFenceCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given image view create info} (List of (List of CValue)) {
+  [encoded (ImageViewCreateInfo [$extensions ([(ImageViewCreateInfoExtension [$imageViewUsageCreateInfo (ImageViewUsageCreateInfo [$usage ([(image usage transfer dst), (image usage sampled)])])]), (ImageViewCreateInfoExtension [$samplerYcbcrConversionInfo (SamplerYcbcrConversionInfo [$conversion (SamplerYcbcrConversion of (CAddress of (NaturalNumber of 32)))])])]), $image (Image of (CAddress of (NaturalNumber of 48))), $viewType (image view type1d array), $format (format b5g6r5 unorm pack16), $components (ComponentMapping [$r (component swizzle identity), $g (component swizzle zero), $b (component swizzle one), $a (component swizzle r)]), $subresourceRange (ImageSubresourceRange [$aspectMask ([(image aspect plane1), (image aspect plane2)]), $baseMipLevel (13), $levelCount (14), $baseArrayLayer (15), $layerCount (16)])])]
+}.
+input {comparison of image view create info} (Validated of (integer32)) {
+  memory with (given image view create info) → place.
+  call "compare_VkImageViewCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given pipeline tessellation state create info} (List of (List of CValue)) {
+  [encoded (PipelineTessellationStateCreateInfo [$extensions ([(PipelineTessellationStateCreateInfoExtension [$pipelineTessellationDomainOriginStateCreateInfo (PipelineTessellationDomainOriginStateCreateInfo [$domainOrigin (tessellation domain origin lower left)])])]), $patchControlPoints (2)])]
+}.
+input {comparison of pipeline tessellation state create info} (Validated of (integer32)) {
+  memory with (given pipeline tessellation state create info) → place.
+  call "compare_VkPipelineTessellationStateCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given pipeline color blend attachment state} (List of (List of CValue)) {
+  [encoded (PipelineColorBlendAttachmentState [$blendEnable (true), $srcColorBlendFactor (blend factor src color), $dstColorBlendFactor (blend factor one minus src color), $colorBlendOp (blend op max), $srcAlphaBlendFactor (blend factor one minus dst color), $dstAlphaBlendFactor (blend factor src alpha), $alphaBlendOp (blend op reverse subtract), $colorWriteMask ([(color component r), (color component g)])])]
+}.
+input {comparison of pipeline color blend attachment state} (Validated of (integer32)) {
+  memory with (given pipeline color blend attachment state) → place.
+  call "compare_VkPipelineColorBlendAttachmentState" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given descriptor pool size} (List of (List of CValue)) {
+  [encoded (DescriptorPoolSize [$type (descriptor type combined image sampler), $descriptorCount (2)])]
+}.
+input {comparison of descriptor pool size} (Validated of (integer32)) {
+  memory with (given descriptor pool size) → place.
+  call "compare_VkDescriptorPoolSize" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given subpass description} (List of (List of CValue)) {
+  [encoded (SubpassDescription [$pipelineBindPoint (pipeline bind point compute), $inputAttachments ([(AttachmentReference [$attachment (3), $layout (image layout depth stencil read only optimal)]), (AttachmentReference [$attachment (6), $layout (image layout transfer dst optimal)])]), $colorAttachments ([(AttachmentReference [$attachment (9), $layout (image layout depth attachment stencil read only optimal)]), (AttachmentReference [$attachment (12), $layout (image layout stencil attachment optimal)])]), $resolveAttachments ([(AttachmentReference [$attachment (15), $layout (image layout attachment optimal)]), (AttachmentReference [$attachment (18), $layout (image layout general)])]), $depthStencilAttachment (AttachmentReference? [$some (AttachmentReference [$attachment (21), $layout (image layout depth stencil read only optimal)])]), $preserveAttachments ([(23), (24)])])]
+}.
+input {comparison of subpass description} (Validated of (integer32)) {
+  memory with (given subpass description) → place.
+  call "compare_VkSubpassDescription" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given image blit} (List of (List of CValue)) {
+  [encoded (ImageBlit [$srcSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (3), $baseArrayLayer (4), $layerCount (5)]), $srcOffsets ([(Offset3D [$x (-7), $y (-8), $z (-9)]), (Offset3D [$x (-11), $y (-12), $z (-13)])]), $dstSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect depth), (image aspect stencil)]), $mipLevel (16), $baseArrayLayer (17), $layerCount (18)]), $dstOffsets ([(Offset3D [$x (-20), $y (-21), $z (-22)]), (Offset3D [$x (-24), $y (-25), $z (-26)])])])]
+}.
+input {comparison of image blit} (Validated of (integer32)) {
+  memory with (given image blit) → place.
+  call "compare_VkImageBlit" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given bind buffer memory info} (List of (List of CValue)) {
+  [encoded (BindBufferMemoryInfo [$extensions ([(BindBufferMemoryInfoExtension [$bindBufferMemoryDeviceGroupInfo (BindBufferMemoryDeviceGroupInfo [$deviceIndices ([(1), (2)])])])]), $buffer (Buffer of (CAddress of (NaturalNumber of 48))), $memory (DeviceMemory of (CAddress of (NaturalNumber of 64))), $memoryOffset (5000000000)])]
+}.
+input {comparison of bind buffer memory info} (Validated of (integer32)) {
+  memory with (given bind buffer memory info) → place.
+  call "compare_VkBindBufferMemoryInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written format properties2 agrees Written $written} Boolean {
+  (format properties2 in written at 0) equals (FormatProperties2 [$extensions ([]), $formatProperties (FormatProperties [$linearTilingFeatures ([(format feature storage image atomic), (format feature uniform texel buffer)]), $optimalTilingFeatures ([(format feature uniform texel buffer), (format feature storage texel buffer)]), $bufferFeatures ([(format feature storage texel buffer), (format feature storage texel buffer atomic)])])])
+}.
+shell {check written format properties2} Boolean {
+  value from (new memory of (format properties2 size) bytes) → place.
+  call "write_VkFormatProperties2" of (samples) with [place].
+  value from (written (format properties2 size) bytes at place) → written.
+  free (pointer to place).
+  written format properties2 agrees written
+}.
+
+core {given descriptor update template create info} (List of (List of CValue)) {
+  [encoded (DescriptorUpdateTemplateCreateInfo [$descriptorUpdateEntries ([(DescriptorUpdateTemplateEntry [$dstBinding (2), $dstArrayElement (3), $descriptorCount (4), $descriptorType (descriptor type storage texel buffer), $offset (6000000000), $stride (7000000000)]), (DescriptorUpdateTemplateEntry [$dstBinding (9), $dstArrayElement (10), $descriptorCount (11), $descriptorType (descriptor type sampler), $offset (13000000000), $stride (14000000000)])]), $templateType (descriptor update template type descriptor set), $descriptorSetLayout ((DescriptorSetLayout?) [$some (DescriptorSetLayout of (CAddress of (NaturalNumber of 256)))]), $pipelineBindPoint (pipeline bind point compute), $pipelineLayout ((PipelineLayout?) [$some (PipelineLayout of (CAddress of (NaturalNumber of 288)))]), $set (19)])]
+}.
+input {comparison of descriptor update template create info} (Validated of (integer32)) {
+  memory with (given descriptor update template create info) → place.
+  call "compare_VkDescriptorUpdateTemplateCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given attachment reference2} (List of (List of CValue)) {
+  [encoded (AttachmentReference2 [$extensions ([(AttachmentReference2Extension [$attachmentReferenceStencilLayout (AttachmentReferenceStencilLayout [$stencilLayout (image layout general)])])]), $attachment (2), $layout (image layout depth stencil attachment optimal), $aspectMask ([(image aspect plane0), (image aspect plane1)])])]
+}.
+input {comparison of attachment reference2} (Validated of (integer32)) {
+  memory with (given attachment reference2) → place.
+  call "compare_VkAttachmentReference2" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given memory barrier2} (List of (List of CValue)) {
+  [encoded (MemoryBarrier2 [$srcStageMask ([(pipeline stage2 draw indirect), (pipeline stage2 vertex input)]), $srcAccessMask ([(access2 vertex attribute read), (access2 uniform read)]), $dstStageMask ([(pipeline stage2 vertex shader), (pipeline stage2 tessellation control shader)]), $dstAccessMask ([(access2 input attachment read), (access2 shader read)])])]
+}.
+input {comparison of memory barrier2} (Validated of (integer32)) {
+  memory with (given memory barrier2) → place.
+  call "compare_VkMemoryBarrier2" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given copy image info2} (List of (List of CValue)) {
+  [encoded (CopyImageInfo2 [$srcImage (Image of (CAddress of (NaturalNumber of 16))), $srcImageLayout (image layout color attachment optimal), $dstImage (Image of (CAddress of (NaturalNumber of 48))), $dstImageLayout (image layout depth stencil read only optimal), $regions ([(ImageCopy2 [$srcSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect color), (image aspect depth)]), $mipLevel (8), $baseArrayLayer (9), $layerCount (10)]), $srcOffset (Offset3D [$x (-12), $y (-13), $z (-14)]), $dstSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (17), $baseArrayLayer (18), $layerCount (19)]), $dstOffset (Offset3D [$x (-21), $y (-22), $z (-23)]), $extent (Extent3D [$width (25), $height (26), $depth (27)])]), (ImageCopy2 [$srcSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (31), $baseArrayLayer (32), $layerCount (33)]), $srcOffset (Offset3D [$x (-35), $y (-36), $z (-37)]), $dstSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect plane0), (image aspect plane1)]), $mipLevel (40), $baseArrayLayer (41), $layerCount (42)]), $dstOffset (Offset3D [$x (-44), $y (-45), $z (-46)]), $extent (Extent3D [$width (48), $height (49), $depth (50)])])])])]
+}.
+input {comparison of copy image info2} (Validated of (integer32)) {
+  memory with (given copy image info2) → place.
+  call "compare_VkCopyImageInfo2" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given device buffer memory requirements} (List of (List of CValue)) {
+  [encoded (DeviceBufferMemoryRequirements [$createInfo (BufferCreateInfo [$extensions ([]), $flags ([(buffer create sparse aliased), (buffer create protected)]), $size (3000000000), $usage ([(buffer usage uniform buffer), (buffer usage storage buffer)]), $sharingMode (sharing mode concurrent), $queueFamilyIndices ([(6), (7)])])])]
+}.
+input {comparison of device buffer memory requirements} (Validated of (integer32)) {
+  memory with (given device buffer memory requirements) → place.
+  call "compare_VkDeviceBufferMemoryRequirements" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given debug utils object name info} (List of (List of CValue)) {
+  [encoded (DebugUtilsObjectNameInfo [$objectType (object type instance), $objectHandle (2000000000), $objectName ("text 3")])]
+}.
+input {comparison of debug utils object name info} (Validated of (integer32)) {
+  memory with (given debug utils object name info) → place.
+  call "compare_VkDebugUtilsObjectNameInfoEXT" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given memory dedicated allocate info} (List of (List of CValue)) {
+  [encoded (MemoryDedicatedAllocateInfo [$image ((Image?) [$some (Image of (CAddress of (NaturalNumber of 16)))]), $buffer ((Buffer?) [$some (Buffer of (CAddress of (NaturalNumber of 32)))])])]
+}.
+input {comparison of memory dedicated allocate info} (Validated of (integer32)) {
+  memory with (given memory dedicated allocate info) → place.
+  call "compare_VkMemoryDedicatedAllocateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given input attachment aspect reference} (List of (List of CValue)) {
+  [encoded (InputAttachmentAspectReference [$subpass (1), $inputAttachmentIndex (2), $aspectMask ([(image aspect metadata), (image aspect plane0)])])]
+}.
+input {comparison of input attachment aspect reference} (Validated of (integer32)) {
+  memory with (given input attachment aspect reference) → place.
+  call "compare_VkInputAttachmentAspectReference" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given protected submit info} (List of (List of CValue)) {
+  [encoded (ProtectedSubmitInfo [$protectedSubmit (true)])]
+}.
+input {comparison of protected submit info} (Validated of (integer32)) {
+  memory with (given protected submit info) → place.
+  call "compare_VkProtectedSubmitInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given external memory buffer create info} (List of (List of CValue)) {
+  [encoded (ExternalMemoryBufferCreateInfo [$handleTypes ([(external memory handle type opaque win32), (external memory handle type opaque win32 kmt)])])]
+}.
+input {comparison of external memory buffer create info} (Validated of (integer32)) {
+  memory with (given external memory buffer create info) → place.
+  call "compare_VkExternalMemoryBufferCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device vulkan12 properties agrees Written $written} Boolean {
+  (physical device vulkan12 properties in written at 0) equals (PhysicalDeviceVulkan12Properties [$driverID (driver id amd open source), $driverName ("text 2"), $driverInfo ("text 3"), $conformanceVersion (ConformanceVersion [$major (5), $minor (6), $subminor (7), $patch (8)]), $denormBehaviorIndependence (shader float controls independence32 bit only), $roundingModeIndependence (shader float controls independence all), $shaderSignedZeroInfNanPreserveFloat16 (true), $shaderSignedZeroInfNanPreserveFloat32 (false), $shaderSignedZeroInfNanPreserveFloat64 (true), $shaderDenormPreserveFloat16 (false), $shaderDenormPreserveFloat32 (true), $shaderDenormPreserveFloat64 (false), $shaderDenormFlushToZeroFloat16 (true), $shaderDenormFlushToZeroFloat32 (false), $shaderDenormFlushToZeroFloat64 (true), $shaderRoundingModeRTEFloat16 (false), $shaderRoundingModeRTEFloat32 (true), $shaderRoundingModeRTEFloat64 (false), $shaderRoundingModeRTZFloat16 (true), $shaderRoundingModeRTZFloat32 (false), $shaderRoundingModeRTZFloat64 (true), $maxUpdateAfterBindDescriptorsInAllPools (26), $shaderUniformBufferArrayNonUniformIndexingNative (true), $shaderSampledImageArrayNonUniformIndexingNative (false), $shaderStorageBufferArrayNonUniformIndexingNative (true), $shaderStorageImageArrayNonUniformIndexingNative (false), $shaderInputAttachmentArrayNonUniformIndexingNative (true), $robustBufferAccessUpdateAfterBind (false), $quadDivergentImplicitLod (true), $maxPerStageDescriptorUpdateAfterBindSamplers (34), $maxPerStageDescriptorUpdateAfterBindUniformBuffers (35), $maxPerStageDescriptorUpdateAfterBindStorageBuffers (36), $maxPerStageDescriptorUpdateAfterBindSampledImages (37), $maxPerStageDescriptorUpdateAfterBindStorageImages (38), $maxPerStageDescriptorUpdateAfterBindInputAttachments (39), $maxPerStageUpdateAfterBindResources (40), $maxDescriptorSetUpdateAfterBindSamplers (41), $maxDescriptorSetUpdateAfterBindUniformBuffers (42), $maxDescriptorSetUpdateAfterBindUniformBuffersDynamic (43), $maxDescriptorSetUpdateAfterBindStorageBuffers (44), $maxDescriptorSetUpdateAfterBindStorageBuffersDynamic (45), $maxDescriptorSetUpdateAfterBindSampledImages (46), $maxDescriptorSetUpdateAfterBindStorageImages (47), $maxDescriptorSetUpdateAfterBindInputAttachments (48), $supportedDepthResolveModes ([(resolve mode average), (resolve mode min)]), $supportedStencilResolveModes ([(resolve mode min), (resolve mode max)]), $independentResolveNone (true), $independentResolve (false), $filterMinmaxSingleComponentFormats (true), $filterMinmaxImageComponentMapping (false), $maxTimelineSemaphoreValueDifference (55000000000), $framebufferIntegerColorSampleCounts ([(sample count1), (sample count2)])])
+}.
+shell {check written physical device vulkan12 properties} Boolean {
+  value from (new memory of (physical device vulkan12 properties size) bytes) → place.
+  call "write_VkPhysicalDeviceVulkan12Properties" of (samples) with [place].
+  value from (written (physical device vulkan12 properties size) bytes at place) → written.
+  free (pointer to place).
+  written physical device vulkan12 properties agrees written
+}.
+
+core {given descriptor set variable descriptor count allocate info} (List of (List of CValue)) {
+  [encoded (DescriptorSetVariableDescriptorCountAllocateInfo [$descriptorCounts ([(1), (2)])])]
+}.
+input {comparison of descriptor set variable descriptor count allocate info} (Validated of (integer32)) {
+  memory with (given descriptor set variable descriptor count allocate info) → place.
+  call "compare_VkDescriptorSetVariableDescriptorCountAllocateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given framebuffer attachments create info} (List of (List of CValue)) {
+  [encoded (FramebufferAttachmentsCreateInfo [$attachmentImageInfos ([(FramebufferAttachmentImageInfo [$flags ([(image create sparse aliased), (image create mutable format)]), $usage ([(image usage storage), (image usage color attachment)]), $width (4), $height (5), $layerCount (6), $viewFormats ([(format b5g5r5a1 unorm pack16), (format a1r5g5b5 unorm pack16)])]), (FramebufferAttachmentImageInfo [$flags ([(image create disjoint), (image create protected)]), $usage ([(image usage storage), (image usage color attachment)]), $width (12), $height (13), $layerCount (14), $viewFormats ([(format r8 srgb), (format r8g8 unorm)])])])])]
+}.
+input {comparison of framebuffer attachments create info} (Validated of (integer32)) {
+  memory with (given framebuffer attachments create info) → place.
+  call "compare_VkFramebufferAttachmentsCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given semaphore type create info} (List of (List of CValue)) {
+  [encoded (SemaphoreTypeCreateInfo [$semaphoreType (semaphore type timeline), $initialValue (2000000000)])]
+}.
+input {comparison of semaphore type create info} (Validated of (integer32)) {
+  memory with (given semaphore type create info) → place.
+  call "compare_VkSemaphoreTypeCreateInfo" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {given physical device private data features} (List of (List of CValue)) {
+  [encoded (PhysicalDevicePrivateDataFeatures [$privateData (true)])]
+}.
+input {comparison of physical device private data features} (Validated of (integer32)) {
+  memory with (given physical device private data features) → place.
+  call "compare_VkPhysicalDevicePrivateDataFeatures" of (samples) with [place] giving (integer32) → line.
+  free place.
+  sound line
+}.
+
+core {written physical device private data features agrees Written $written} Boolean {
+  (physical device private data features in written at 0) equals (PhysicalDevicePrivateDataFeatures [$privateData (true)])
+}.
+shell {check written physical device private data features} Boolean {
+  value from (new memory of (physical device private data features size) bytes) → place.
+  call "write_VkPhysicalDevicePrivateDataFeatures" of (samples) with [place].
+  value from (written (physical device private data features size) bytes at place) → written.
+  free (pointer to place).
+  written physical device private data features agrees written
+}.
+
+core {written physical device inline uniform block properties agrees Written $written} Boolean {
+  (physical device inline uniform block properties in written at 0) equals (PhysicalDeviceInlineUniformBlockProperties [$maxInlineUniformBlockSize (1), $maxPerStageDescriptorInlineUniformBlocks (2), $maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks (3), $maxDescriptorSetInlineUniformBlocks (4), $maxDescriptorSetUpdateAfterBindInlineUniformBlocks (5)])
+}.
+shell {check written physical device inline uniform block properties} Boolean {
+  value from (new memory of (physical device inline uniform block properties size) bytes) → place.
+  call "write_VkPhysicalDeviceInlineUniformBlockProperties" of (samples) with [place].
+  value from (written (physical device inline uniform block properties size) bytes at place) → written.
+  free (pointer to place).
+  written physical device inline uniform block properties agrees written
+}.
+
+core {written format properties3 agrees Written $written} Boolean {
+  (format properties3 in written at 0) equals (FormatProperties3 [$linearTilingFeatures ([(format feature2 storage image), (format feature2 storage image atomic)]), $optimalTilingFeatures ([(format feature2 storage image atomic), (format feature2 uniform texel buffer)]), $bufferFeatures ([(format feature2 uniform texel buffer), (format feature2 storage texel buffer)])])
+}.
+shell {check written format properties3} Boolean {
+  value from (new memory of (format properties3 size) bytes) → place.
+  call "write_VkFormatProperties3" of (samples) with [place].
+  value from (written (format properties3 size) bytes at place) → written.
+  free (pointer to place).
+  written format properties3 agrees written
+}.
+
+shell {main} Nothing {
+  print (report on "VkInstanceCreateInfo in C" with (value from (comparison of instance create info))).
+  print (report on "VkMemoryHeap from C" with (check written memory heap)).
+  print (report on "VkSparseImageFormatProperties from C" with (check written sparse image format properties)).
+  print (report on "VkFenceCreateInfo in C" with (value from (comparison of fence create info))).
+  print (report on "VkImageViewCreateInfo in C" with (value from (comparison of image view create info))).
+  print (report on "VkPipelineTessellationStateCreateInfo in C" with (value from (comparison of pipeline tessellation state create info))).
+  print (report on "VkPipelineColorBlendAttachmentState in C" with (value from (comparison of pipeline color blend attachment state))).
+  print (report on "VkDescriptorPoolSize in C" with (value from (comparison of descriptor pool size))).
+  print (report on "VkSubpassDescription in C" with (value from (comparison of subpass description))).
+  print (report on "VkImageBlit in C" with (value from (comparison of image blit))).
+  print (report on "VkBindBufferMemoryInfo in C" with (value from (comparison of bind buffer memory info))).
+  print (report on "VkFormatProperties2 from C" with (check written format properties2)).
+  print (report on "VkDescriptorUpdateTemplateCreateInfo in C" with (value from (comparison of descriptor update template create info))).
+  print (report on "VkAttachmentReference2 in C" with (value from (comparison of attachment reference2))).
+  print (report on "VkMemoryBarrier2 in C" with (value from (comparison of memory barrier2))).
+  print (report on "VkCopyImageInfo2 in C" with (value from (comparison of copy image info2))).
+  print (report on "VkDeviceBufferMemoryRequirements in C" with (value from (comparison of device buffer memory requirements))).
+  print (report on "VkDebugUtilsObjectNameInfoEXT in C" with (value from (comparison of debug utils object name info))).
+  print (report on "VkMemoryDedicatedAllocateInfo in C" with (value from (comparison of memory dedicated allocate info))).
+  print (report on "VkInputAttachmentAspectReference in C" with (value from (comparison of input attachment aspect reference))).
+  print (report on "VkProtectedSubmitInfo in C" with (value from (comparison of protected submit info))).
+  print (report on "VkExternalMemoryBufferCreateInfo in C" with (value from (comparison of external memory buffer create info))).
+  print (report on "VkPhysicalDeviceVulkan12Properties from C" with (check written physical device vulkan12 properties)).
+  print (report on "VkDescriptorSetVariableDescriptorCountAllocateInfo in C" with (value from (comparison of descriptor set variable descriptor count allocate info))).
+  print (report on "VkFramebufferAttachmentsCreateInfo in C" with (value from (comparison of framebuffer attachments create info))).
+  print (report on "VkSemaphoreTypeCreateInfo in C" with (value from (comparison of semaphore type create info))).
+  print (report on "VkPhysicalDevicePrivateDataFeatures in C" with (value from (comparison of physical device private data features))).
+  print (report on "VkPhysicalDevicePrivateDataFeatures from C" with (check written physical device private data features)).
+  print (report on "VkPhysicalDeviceInlineUniformBlockProperties from C" with (check written physical device inline uniform block properties)).
+  print (report on "VkFormatProperties3 from C" with (check written format properties3)).
+}.

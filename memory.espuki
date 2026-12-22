@@ -139,27 +139,24 @@ shell {free CAddress? $memory} Nothing {call "free" of (standard functions) with
 # The value of an input function, or an exception with why there is none.
 shell {value from (Validated of (Type $valueType)) $given} valueType {given match [$valid {_}, $invalid {throw (_ $message)}]}.
 
-# What a call wrote in memory: the same bytes as numbers without a sign, with a sign, and as numbers with decimals.
+# What a call wrote in memory: the same bytes as numbers without a sign, with one, and alone.
 Struct [
   $naturals (List of (natural32)),
   $integers (List of (integer32)),
-  $floats (List of CFloat),
   $bytes (List of (natural8))
 ] → Written.
 
 input {written NaturalNumber $size bytes at CAddress $place} (Validated of Written) {
   words in size bytes → words.
-  written numbers (read words of (natural32) at place) and (read words of (integer32) at place) and (read words of CFloat at place) and (read size of (natural8) at place)
+  written numbers (read words of (natural32) at place) and (read words of (integer32) at place) and (read size of (natural8) at place)
 }.
 
 core {words in NaturalNumber $size bytes} NaturalNumber {size divided by 4}.
 
 core {
-  written numbers (List of (natural32)) $naturals and (List of (integer32)) $integers and (List of CFloat) $floats and (List of (natural8)) $bytes
+  written numbers (List of (natural32)) $naturals and (List of (integer32)) $integers and (List of (natural8)) $bytes
 } (Validated of Written) {
-  (Validated of Written) [
-    $valid (Written [$naturals naturals, $integers integers, $floats floats, $bytes bytes])
-  ]
+  (Validated of Written) [$valid (Written [$naturals naturals, $integers integers, $bytes bytes])]
 }.
 
 # ---- values for a call ----
@@ -272,7 +269,41 @@ core {natural32 in Written $written at NaturalNumber $offset} (natural32) {(writ
 
 core {integer32 in Written $written at NaturalNumber $offset} (integer32) {(written $integers) at (offset divided by 4)}.
 
-core {float in Written $written at NaturalNumber $offset} Float64 {Float64 of ((written $floats) at (offset divided by 4))}.
+core {float in Written $written at NaturalNumber $offset} Float64 {
+  size of (natural32 in written at offset) → bits.
+  (bits less than 2147483648) match [
+    $true {magnitude of bits},
+    $false {(0.0 minus (magnitude of (bits minus 2147483648)!))!}
+  ]
+}.
+
+# The number that the bits of a `float` without its sign have (IEEE 754). An infinite one becomes the largest `float`,
+# since a driver can say with it that a limit does not exist.
+core {magnitude of NaturalNumber $bits} Float64 {
+  bits divided by 8388608 → exponent.
+  remainder of bits divided by 8388608 → fraction.
+  assert (not ((exponent equals 255) and (fraction greater than 0))) because "The driver gave a `float` that is not a number.".
+  (exponent equals 255) match [
+    $true {340282346638528859811704183484516925440.0},
+    $false {
+      (exponent equals 0) match [
+        $true {(exact Float64 of fraction) scaled by -149},
+        $false {
+          (exact Float64 of (fraction plus 8388608)!) scaled by ((Integer of exponent)! minus 150)!
+        }
+      ]
+    }
+  ]
+}.
+
+# A number times a power of two.
+core {Float64 $number scaled by Integer $power} Float64 {
+  (power less than 0) match [$true {0.5}, $false {2.0}] → factor.
+  ((NaturalNumber of 0) until (absolute value of power)) fold from number {
+    _ → step.
+    ((step $accumulated) times factor)!
+  }
+}.
 
 core {truth in Written $written at NaturalNumber $offset} Boolean {not ((natural32 in written at offset) equals 0)}.
 
