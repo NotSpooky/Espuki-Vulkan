@@ -1,0 +1,4091 @@
+# Written by scripts/generate.pl from the registry of Vulkan. Change the generator and not this file.
+# The handles, the enums and the flags of Vulkan. Each one is a type of its own, so a program that gives an image
+# layout where Vulkan wants a format does not compile. Values that this version of the registry does not know, which
+# a newer driver can give, keep their number.
+import "c".
+
+NaturalNumber → DeviceAddress.
+
+# ---- handles ----
+CAddress → Instance.
+
+CAddress → PhysicalDevice.
+
+CAddress → Device.
+
+CAddress → DeviceQueue.
+
+CAddress → Semaphore.
+
+CAddress → CommandBuffer.
+
+CAddress → Fence.
+
+CAddress → DeviceMemory.
+
+CAddress → Buffer.
+
+CAddress → Image.
+
+CAddress → Event.
+
+CAddress → QueryPool.
+
+CAddress → BufferView.
+
+CAddress → ImageView.
+
+CAddress → ShaderModule.
+
+CAddress → PipelineCache.
+
+CAddress → PipelineLayout.
+
+CAddress → RenderPass.
+
+CAddress → Pipeline.
+
+CAddress → DescriptorSetLayout.
+
+CAddress → Sampler.
+
+CAddress → DescriptorPool.
+
+CAddress → DescriptorSet.
+
+CAddress → Framebuffer.
+
+CAddress → CommandPool.
+
+CAddress → SamplerYcbcrConversion.
+
+CAddress → DescriptorUpdateTemplate.
+
+CAddress → PrivateDataSlot.
+
+CAddress → Surface.
+
+CAddress → Swapchain.
+
+CAddress → DebugUtilsMessengerCallback.
+
+CAddress → DebugUtilsMessenger.
+
+# ---- enums and flags ----
+
+# VkResult
+(integer32) → Result.
+
+core {result success} Result {Result of 0}.
+
+core {result not ready} Result {Result of 1}.
+
+core {result timeout} Result {Result of 2}.
+
+core {result event set} Result {Result of 3}.
+
+core {result event reset} Result {Result of 4}.
+
+core {result incomplete} Result {Result of 5}.
+
+core {result error out of host memory} Result {Result of -1}.
+
+core {result error out of device memory} Result {Result of -2}.
+
+core {result error initialization failed} Result {Result of -3}.
+
+core {result error device lost} Result {Result of -4}.
+
+core {result error memory map failed} Result {Result of -5}.
+
+core {result error layer not present} Result {Result of -6}.
+
+core {result error extension not present} Result {Result of -7}.
+
+core {result error feature not present} Result {Result of -8}.
+
+core {result error incompatible driver} Result {Result of -9}.
+
+core {result error too many objects} Result {Result of -10}.
+
+core {result error format not supported} Result {Result of -11}.
+
+core {result error fragmented pool} Result {Result of -12}.
+
+core {result error unknown} Result {Result of -13}.
+
+core {result error out of pool memory} Result {Result of -1000069000}.
+
+core {result error invalid external handle} Result {Result of -1000072003}.
+
+core {result error fragmentation} Result {Result of -1000161000}.
+
+core {result error invalid opaque capture address} Result {Result of -1000257000}.
+
+core {result pipeline compile required} Result {Result of 1000297000}.
+
+core {result error surface lost} Result {Result of -1000000000}.
+
+core {result error native window in use} Result {Result of -1000000001}.
+
+core {result suboptimal} Result {Result of 1000001003}.
+
+core {result error out of date} Result {Result of -1000001004}.
+
+core {name of Result $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SUCCESS"],
+    NamedNumber [$number 1, $name "VK_NOT_READY"],
+    NamedNumber [$number 2, $name "VK_TIMEOUT"],
+    NamedNumber [$number 3, $name "VK_EVENT_SET"],
+    NamedNumber [$number 4, $name "VK_EVENT_RESET"],
+    NamedNumber [$number 5, $name "VK_INCOMPLETE"],
+    NamedNumber [$number -1, $name "VK_ERROR_OUT_OF_HOST_MEMORY"],
+    NamedNumber [$number -2, $name "VK_ERROR_OUT_OF_DEVICE_MEMORY"],
+    NamedNumber [$number -3, $name "VK_ERROR_INITIALIZATION_FAILED"],
+    NamedNumber [$number -4, $name "VK_ERROR_DEVICE_LOST"],
+    NamedNumber [$number -5, $name "VK_ERROR_MEMORY_MAP_FAILED"],
+    NamedNumber [$number -6, $name "VK_ERROR_LAYER_NOT_PRESENT"],
+    NamedNumber [$number -7, $name "VK_ERROR_EXTENSION_NOT_PRESENT"],
+    NamedNumber [$number -8, $name "VK_ERROR_FEATURE_NOT_PRESENT"],
+    NamedNumber [$number -9, $name "VK_ERROR_INCOMPATIBLE_DRIVER"],
+    NamedNumber [$number -10, $name "VK_ERROR_TOO_MANY_OBJECTS"],
+    NamedNumber [$number -11, $name "VK_ERROR_FORMAT_NOT_SUPPORTED"],
+    NamedNumber [$number -12, $name "VK_ERROR_FRAGMENTED_POOL"],
+    NamedNumber [$number -13, $name "VK_ERROR_UNKNOWN"],
+    NamedNumber [$number -1000069000, $name "VK_ERROR_OUT_OF_POOL_MEMORY"],
+    NamedNumber [$number -1000072003, $name "VK_ERROR_INVALID_EXTERNAL_HANDLE"],
+    NamedNumber [$number -1000161000, $name "VK_ERROR_FRAGMENTATION"],
+    NamedNumber [$number -1000257000, $name "VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS"],
+    NamedNumber [$number 1000297000, $name "VK_PIPELINE_COMPILE_REQUIRED"],
+    NamedNumber [$number -1000000000, $name "VK_ERROR_SURFACE_LOST_KHR"],
+    NamedNumber [$number -1000000001, $name "VK_ERROR_NATIVE_WINDOW_IN_USE_KHR"],
+    NamedNumber [$number 1000001003, $name "VK_SUBOPTIMAL_KHR"],
+    NamedNumber [$number -1000001004, $name "VK_ERROR_OUT_OF_DATE_KHR"]
+  ]
+}.
+
+# VkStructureType
+(natural32) → StructureType.
+
+core {structure type application info} StructureType {StructureType of 0}.
+
+core {structure type instance create info} StructureType {StructureType of 1}.
+
+core {structure type device queue create info} StructureType {StructureType of 2}.
+
+core {structure type device create info} StructureType {StructureType of 3}.
+
+core {structure type submit info} StructureType {StructureType of 4}.
+
+core {structure type memory allocate info} StructureType {StructureType of 5}.
+
+core {structure type mapped memory range} StructureType {StructureType of 6}.
+
+core {structure type bind sparse info} StructureType {StructureType of 7}.
+
+core {structure type fence create info} StructureType {StructureType of 8}.
+
+core {structure type semaphore create info} StructureType {StructureType of 9}.
+
+core {structure type event create info} StructureType {StructureType of 10}.
+
+core {structure type query pool create info} StructureType {StructureType of 11}.
+
+core {structure type buffer create info} StructureType {StructureType of 12}.
+
+core {structure type buffer view create info} StructureType {StructureType of 13}.
+
+core {structure type image create info} StructureType {StructureType of 14}.
+
+core {structure type image view create info} StructureType {StructureType of 15}.
+
+core {structure type shader module create info} StructureType {StructureType of 16}.
+
+core {structure type pipeline cache create info} StructureType {StructureType of 17}.
+
+core {structure type pipeline shader stage create info} StructureType {StructureType of 18}.
+
+core {structure type pipeline vertex input state create info} StructureType {StructureType of 19}.
+
+core {structure type pipeline input assembly state create info} StructureType {StructureType of 20}.
+
+core {structure type pipeline tessellation state create info} StructureType {StructureType of 21}.
+
+core {structure type pipeline viewport state create info} StructureType {StructureType of 22}.
+
+core {structure type pipeline rasterization state create info} StructureType {StructureType of 23}.
+
+core {structure type pipeline multisample state create info} StructureType {StructureType of 24}.
+
+core {structure type pipeline depth stencil state create info} StructureType {StructureType of 25}.
+
+core {structure type pipeline color blend state create info} StructureType {StructureType of 26}.
+
+core {structure type pipeline dynamic state create info} StructureType {StructureType of 27}.
+
+core {structure type graphics pipeline create info} StructureType {StructureType of 28}.
+
+core {structure type compute pipeline create info} StructureType {StructureType of 29}.
+
+core {structure type pipeline layout create info} StructureType {StructureType of 30}.
+
+core {structure type sampler create info} StructureType {StructureType of 31}.
+
+core {structure type descriptor set layout create info} StructureType {StructureType of 32}.
+
+core {structure type descriptor pool create info} StructureType {StructureType of 33}.
+
+core {structure type descriptor set allocate info} StructureType {StructureType of 34}.
+
+core {structure type write descriptor set} StructureType {StructureType of 35}.
+
+core {structure type copy descriptor set} StructureType {StructureType of 36}.
+
+core {structure type framebuffer create info} StructureType {StructureType of 37}.
+
+core {structure type render pass create info} StructureType {StructureType of 38}.
+
+core {structure type command pool create info} StructureType {StructureType of 39}.
+
+core {structure type command buffer allocate info} StructureType {StructureType of 40}.
+
+core {structure type command buffer inheritance info} StructureType {StructureType of 41}.
+
+core {structure type command buffer begin info} StructureType {StructureType of 42}.
+
+core {structure type render pass begin info} StructureType {StructureType of 43}.
+
+core {structure type buffer memory barrier} StructureType {StructureType of 44}.
+
+core {structure type image memory barrier} StructureType {StructureType of 45}.
+
+core {structure type memory barrier} StructureType {StructureType of 46}.
+
+core {structure type loader instance create info} StructureType {StructureType of 47}.
+
+core {structure type loader device create info} StructureType {StructureType of 48}.
+
+core {structure type physical device subgroup properties} StructureType {StructureType of 1000094000}.
+
+core {structure type bind buffer memory info} StructureType {StructureType of 1000157000}.
+
+core {structure type bind image memory info} StructureType {StructureType of 1000157001}.
+
+core {structure type physical device16bit storage features} StructureType {StructureType of 1000083000}.
+
+core {structure type memory dedicated requirements} StructureType {StructureType of 1000127000}.
+
+core {structure type memory dedicated allocate info} StructureType {StructureType of 1000127001}.
+
+core {structure type memory allocate flags info} StructureType {StructureType of 1000060000}.
+
+core {structure type device group render pass begin info} StructureType {StructureType of 1000060003}.
+
+core {structure type device group command buffer begin info} StructureType {StructureType of 1000060004}.
+
+core {structure type device group submit info} StructureType {StructureType of 1000060005}.
+
+core {structure type device group bind sparse info} StructureType {StructureType of 1000060006}.
+
+core {structure type bind buffer memory device group info} StructureType {StructureType of 1000060013}.
+
+core {structure type bind image memory device group info} StructureType {StructureType of 1000060014}.
+
+core {structure type physical device group properties} StructureType {StructureType of 1000070000}.
+
+core {structure type device group device create info} StructureType {StructureType of 1000070001}.
+
+core {structure type buffer memory requirements info2} StructureType {StructureType of 1000146000}.
+
+core {structure type image memory requirements info2} StructureType {StructureType of 1000146001}.
+
+core {structure type image sparse memory requirements info2} StructureType {StructureType of 1000146002}.
+
+core {structure type memory requirements2} StructureType {StructureType of 1000146003}.
+
+core {structure type sparse image memory requirements2} StructureType {StructureType of 1000146004}.
+
+core {structure type physical device features2} StructureType {StructureType of 1000059000}.
+
+core {structure type physical device properties2} StructureType {StructureType of 1000059001}.
+
+core {structure type format properties2} StructureType {StructureType of 1000059002}.
+
+core {structure type image format properties2} StructureType {StructureType of 1000059003}.
+
+core {structure type physical device image format info2} StructureType {StructureType of 1000059004}.
+
+core {structure type queue family properties2} StructureType {StructureType of 1000059005}.
+
+core {structure type physical device memory properties2} StructureType {StructureType of 1000059006}.
+
+core {structure type sparse image format properties2} StructureType {StructureType of 1000059007}.
+
+core {structure type physical device sparse image format info2} StructureType {StructureType of 1000059008}.
+
+core {structure type physical device point clipping properties} StructureType {StructureType of 1000117000}.
+
+core {structure type render pass input attachment aspect create info} StructureType {StructureType of 1000117001}.
+
+core {structure type image view usage create info} StructureType {StructureType of 1000117002}.
+
+core {structure type pipeline tessellation domain origin state create info} StructureType {StructureType of 1000117003}.
+
+core {structure type render pass multiview create info} StructureType {StructureType of 1000053000}.
+
+core {structure type physical device multiview features} StructureType {StructureType of 1000053001}.
+
+core {structure type physical device multiview properties} StructureType {StructureType of 1000053002}.
+
+core {structure type physical device variable pointers features} StructureType {StructureType of 1000120000}.
+
+core {structure type protected submit info} StructureType {StructureType of 1000145000}.
+
+core {structure type physical device protected memory features} StructureType {StructureType of 1000145001}.
+
+core {structure type physical device protected memory properties} StructureType {StructureType of 1000145002}.
+
+core {structure type device queue info2} StructureType {StructureType of 1000145003}.
+
+core {structure type sampler ycbcr conversion create info} StructureType {StructureType of 1000156000}.
+
+core {structure type sampler ycbcr conversion info} StructureType {StructureType of 1000156001}.
+
+core {structure type bind image plane memory info} StructureType {StructureType of 1000156002}.
+
+core {structure type image plane memory requirements info} StructureType {StructureType of 1000156003}.
+
+core {structure type physical device sampler ycbcr conversion features} StructureType {StructureType of 1000156004}.
+
+core {structure type sampler ycbcr conversion image format properties} StructureType {StructureType of 1000156005}.
+
+core {structure type descriptor update template create info} StructureType {StructureType of 1000085000}.
+
+core {structure type physical device external image format info} StructureType {StructureType of 1000071000}.
+
+core {structure type external image format properties} StructureType {StructureType of 1000071001}.
+
+core {structure type physical device external buffer info} StructureType {StructureType of 1000071002}.
+
+core {structure type external buffer properties} StructureType {StructureType of 1000071003}.
+
+core {structure type physical device id properties} StructureType {StructureType of 1000071004}.
+
+core {structure type external memory buffer create info} StructureType {StructureType of 1000072000}.
+
+core {structure type external memory image create info} StructureType {StructureType of 1000072001}.
+
+core {structure type export memory allocate info} StructureType {StructureType of 1000072002}.
+
+core {structure type physical device external fence info} StructureType {StructureType of 1000112000}.
+
+core {structure type external fence properties} StructureType {StructureType of 1000112001}.
+
+core {structure type export fence create info} StructureType {StructureType of 1000113000}.
+
+core {structure type export semaphore create info} StructureType {StructureType of 1000077000}.
+
+core {structure type physical device external semaphore info} StructureType {StructureType of 1000076000}.
+
+core {structure type external semaphore properties} StructureType {StructureType of 1000076001}.
+
+core {structure type physical device maintenance3 properties} StructureType {StructureType of 1000168000}.
+
+core {structure type descriptor set layout support} StructureType {StructureType of 1000168001}.
+
+core {structure type physical device shader draw parameters features} StructureType {StructureType of 1000063000}.
+
+core {structure type physical device vulkan11 features} StructureType {StructureType of 49}.
+
+core {structure type physical device vulkan11 properties} StructureType {StructureType of 50}.
+
+core {structure type physical device vulkan12 features} StructureType {StructureType of 51}.
+
+core {structure type physical device vulkan12 properties} StructureType {StructureType of 52}.
+
+core {structure type image format list create info} StructureType {StructureType of 1000147000}.
+
+core {structure type attachment description2} StructureType {StructureType of 1000109000}.
+
+core {structure type attachment reference2} StructureType {StructureType of 1000109001}.
+
+core {structure type subpass description2} StructureType {StructureType of 1000109002}.
+
+core {structure type subpass dependency2} StructureType {StructureType of 1000109003}.
+
+core {structure type render pass create info2} StructureType {StructureType of 1000109004}.
+
+core {structure type subpass begin info} StructureType {StructureType of 1000109005}.
+
+core {structure type subpass end info} StructureType {StructureType of 1000109006}.
+
+core {structure type physical device8bit storage features} StructureType {StructureType of 1000177000}.
+
+core {structure type physical device driver properties} StructureType {StructureType of 1000196000}.
+
+core {structure type physical device shader atomic int64 features} StructureType {StructureType of 1000180000}.
+
+core {structure type physical device shader float16 int8 features} StructureType {StructureType of 1000082000}.
+
+core {structure type physical device float controls properties} StructureType {StructureType of 1000197000}.
+
+core {structure type descriptor set layout binding flags create info} StructureType {StructureType of 1000161000}.
+
+core {structure type physical device descriptor indexing features} StructureType {StructureType of 1000161001}.
+
+core {structure type physical device descriptor indexing properties} StructureType {StructureType of 1000161002}.
+
+core {structure type descriptor set variable descriptor count allocate info} StructureType {StructureType of 1000161003}.
+
+core {structure type descriptor set variable descriptor count layout support} StructureType {StructureType of 1000161004}.
+
+core {structure type physical device depth stencil resolve properties} StructureType {StructureType of 1000199000}.
+
+core {structure type subpass description depth stencil resolve} StructureType {StructureType of 1000199001}.
+
+core {structure type physical device scalar block layout features} StructureType {StructureType of 1000221000}.
+
+core {structure type image stencil usage create info} StructureType {StructureType of 1000246000}.
+
+core {structure type physical device sampler filter minmax properties} StructureType {StructureType of 1000130000}.
+
+core {structure type sampler reduction mode create info} StructureType {StructureType of 1000130001}.
+
+core {structure type physical device vulkan memory model features} StructureType {StructureType of 1000211000}.
+
+core {structure type physical device imageless framebuffer features} StructureType {StructureType of 1000108000}.
+
+core {structure type framebuffer attachments create info} StructureType {StructureType of 1000108001}.
+
+core {structure type framebuffer attachment image info} StructureType {StructureType of 1000108002}.
+
+core {structure type render pass attachment begin info} StructureType {StructureType of 1000108003}.
+
+core {structure type physical device uniform buffer standard layout features} StructureType {StructureType of 1000253000}.
+
+core {structure type physical device shader subgroup extended types features} StructureType {StructureType of 1000175000}.
+
+core {structure type physical device separate depth stencil layouts features} StructureType {StructureType of 1000241000}.
+
+core {structure type attachment reference stencil layout} StructureType {StructureType of 1000241001}.
+
+core {structure type attachment description stencil layout} StructureType {StructureType of 1000241002}.
+
+core {structure type physical device host query reset features} StructureType {StructureType of 1000261000}.
+
+core {structure type physical device timeline semaphore features} StructureType {StructureType of 1000207000}.
+
+core {structure type physical device timeline semaphore properties} StructureType {StructureType of 1000207001}.
+
+core {structure type semaphore type create info} StructureType {StructureType of 1000207002}.
+
+core {structure type timeline semaphore submit info} StructureType {StructureType of 1000207003}.
+
+core {structure type semaphore wait info} StructureType {StructureType of 1000207004}.
+
+core {structure type semaphore signal info} StructureType {StructureType of 1000207005}.
+
+core {structure type physical device buffer device address features} StructureType {StructureType of 1000257000}.
+
+core {structure type buffer device address info} StructureType {StructureType of 1000244001}.
+
+core {structure type buffer opaque capture address create info} StructureType {StructureType of 1000257002}.
+
+core {structure type memory opaque capture address allocate info} StructureType {StructureType of 1000257003}.
+
+core {structure type device memory opaque capture address info} StructureType {StructureType of 1000257004}.
+
+core {structure type physical device vulkan13 features} StructureType {StructureType of 53}.
+
+core {structure type physical device vulkan13 properties} StructureType {StructureType of 54}.
+
+core {structure type pipeline creation feedback create info} StructureType {StructureType of 1000192000}.
+
+core {structure type physical device shader terminate invocation features} StructureType {StructureType of 1000215000}.
+
+core {structure type physical device tool properties} StructureType {StructureType of 1000245000}.
+
+core {structure type physical device shader demote to helper invocation features} StructureType {StructureType of 1000276000}.
+
+core {structure type physical device private data features} StructureType {StructureType of 1000295000}.
+
+core {structure type device private data create info} StructureType {StructureType of 1000295001}.
+
+core {structure type private data slot create info} StructureType {StructureType of 1000295002}.
+
+core {structure type physical device pipeline creation cache control features} StructureType {StructureType of 1000297000}.
+
+core {structure type memory barrier2} StructureType {StructureType of 1000314000}.
+
+core {structure type buffer memory barrier2} StructureType {StructureType of 1000314001}.
+
+core {structure type image memory barrier2} StructureType {StructureType of 1000314002}.
+
+core {structure type dependency info} StructureType {StructureType of 1000314003}.
+
+core {structure type submit info2} StructureType {StructureType of 1000314004}.
+
+core {structure type semaphore submit info} StructureType {StructureType of 1000314005}.
+
+core {structure type command buffer submit info} StructureType {StructureType of 1000314006}.
+
+core {structure type physical device synchronization2 features} StructureType {StructureType of 1000314007}.
+
+core {structure type physical device zero initialize workgroup memory features} StructureType {StructureType of 1000325000}.
+
+core {structure type physical device image robustness features} StructureType {StructureType of 1000335000}.
+
+core {structure type copy buffer info2} StructureType {StructureType of 1000337000}.
+
+core {structure type copy image info2} StructureType {StructureType of 1000337001}.
+
+core {structure type copy buffer to image info2} StructureType {StructureType of 1000337002}.
+
+core {structure type copy image to buffer info2} StructureType {StructureType of 1000337003}.
+
+core {structure type blit image info2} StructureType {StructureType of 1000337004}.
+
+core {structure type resolve image info2} StructureType {StructureType of 1000337005}.
+
+core {structure type buffer copy2} StructureType {StructureType of 1000337006}.
+
+core {structure type image copy2} StructureType {StructureType of 1000337007}.
+
+core {structure type image blit2} StructureType {StructureType of 1000337008}.
+
+core {structure type buffer image copy2} StructureType {StructureType of 1000337009}.
+
+core {structure type image resolve2} StructureType {StructureType of 1000337010}.
+
+core {structure type physical device subgroup size control properties} StructureType {StructureType of 1000225000}.
+
+core {structure type pipeline shader stage required subgroup size create info} StructureType {StructureType of 1000225001}.
+
+core {structure type physical device subgroup size control features} StructureType {StructureType of 1000225002}.
+
+core {structure type physical device inline uniform block features} StructureType {StructureType of 1000138000}.
+
+core {structure type physical device inline uniform block properties} StructureType {StructureType of 1000138001}.
+
+core {structure type write descriptor set inline uniform block} StructureType {StructureType of 1000138002}.
+
+core {structure type descriptor pool inline uniform block create info} StructureType {StructureType of 1000138003}.
+
+core {structure type physical device texture compression astc hdr features} StructureType {StructureType of 1000066000}.
+
+core {structure type rendering info} StructureType {StructureType of 1000044000}.
+
+core {structure type rendering attachment info} StructureType {StructureType of 1000044001}.
+
+core {structure type pipeline rendering create info} StructureType {StructureType of 1000044002}.
+
+core {structure type physical device dynamic rendering features} StructureType {StructureType of 1000044003}.
+
+core {structure type command buffer inheritance rendering info} StructureType {StructureType of 1000044004}.
+
+core {structure type physical device shader integer dot product features} StructureType {StructureType of 1000280000}.
+
+core {structure type physical device shader integer dot product properties} StructureType {StructureType of 1000280001}.
+
+core {structure type physical device texel buffer alignment properties} StructureType {StructureType of 1000281001}.
+
+core {structure type format properties3} StructureType {StructureType of 1000360000}.
+
+core {structure type physical device maintenance4 features} StructureType {StructureType of 1000413000}.
+
+core {structure type physical device maintenance4 properties} StructureType {StructureType of 1000413001}.
+
+core {structure type device buffer memory requirements} StructureType {StructureType of 1000413002}.
+
+core {structure type device image memory requirements} StructureType {StructureType of 1000413003}.
+
+core {structure type swapchain create info} StructureType {StructureType of 1000001000}.
+
+core {structure type present info} StructureType {StructureType of 1000001001}.
+
+core {structure type device group present capabilities} StructureType {StructureType of 1000060007}.
+
+core {structure type image swapchain create info} StructureType {StructureType of 1000060008}.
+
+core {structure type bind image memory swapchain info} StructureType {StructureType of 1000060009}.
+
+core {structure type acquire next image info} StructureType {StructureType of 1000060010}.
+
+core {structure type device group present info} StructureType {StructureType of 1000060011}.
+
+core {structure type device group swapchain create info} StructureType {StructureType of 1000060012}.
+
+core {structure type hdr metadata} StructureType {StructureType of 1000105000}.
+
+core {structure type debug utils object name info} StructureType {StructureType of 1000128000}.
+
+core {structure type debug utils object tag info} StructureType {StructureType of 1000128001}.
+
+core {structure type debug utils label} StructureType {StructureType of 1000128002}.
+
+core {structure type debug utils messenger callback data} StructureType {StructureType of 1000128003}.
+
+core {structure type debug utils messenger create info} StructureType {StructureType of 1000128004}.
+
+core {structure type physical device shader atomic float features} StructureType {StructureType of 1000260000}.
+
+core {name of StructureType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_STRUCTURE_TYPE_APPLICATION_INFO"],
+    NamedNumber [$number 1, $name "VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO"],
+    NamedNumber [$number 2, $name "VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO"],
+    NamedNumber [$number 3, $name "VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO"],
+    NamedNumber [$number 4, $name "VK_STRUCTURE_TYPE_SUBMIT_INFO"],
+    NamedNumber [$number 5, $name "VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO"],
+    NamedNumber [$number 6, $name "VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE"],
+    NamedNumber [$number 7, $name "VK_STRUCTURE_TYPE_BIND_SPARSE_INFO"],
+    NamedNumber [$number 8, $name "VK_STRUCTURE_TYPE_FENCE_CREATE_INFO"],
+    NamedNumber [$number 9, $name "VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO"],
+    NamedNumber [$number 10, $name "VK_STRUCTURE_TYPE_EVENT_CREATE_INFO"],
+    NamedNumber [$number 11, $name "VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO"],
+    NamedNumber [$number 12, $name "VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO"],
+    NamedNumber [$number 13, $name "VK_STRUCTURE_TYPE_BUFFER_VIEW_CREATE_INFO"],
+    NamedNumber [$number 14, $name "VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO"],
+    NamedNumber [$number 15, $name "VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO"],
+    NamedNumber [$number 16, $name "VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO"],
+    NamedNumber [$number 17, $name "VK_STRUCTURE_TYPE_PIPELINE_CACHE_CREATE_INFO"],
+    NamedNumber [$number 18, $name "VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO"],
+    NamedNumber [$number 19, $name "VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO"],
+    NamedNumber [
+      $number 20,
+      $name "VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO"
+    ],
+    NamedNumber [$number 21, $name "VK_STRUCTURE_TYPE_PIPELINE_TESSELLATION_STATE_CREATE_INFO"],
+    NamedNumber [$number 22, $name "VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO"],
+    NamedNumber [$number 23, $name "VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO"],
+    NamedNumber [$number 24, $name "VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO"],
+    NamedNumber [$number 25, $name "VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO"],
+    NamedNumber [$number 26, $name "VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO"],
+    NamedNumber [$number 27, $name "VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO"],
+    NamedNumber [$number 28, $name "VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO"],
+    NamedNumber [$number 29, $name "VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO"],
+    NamedNumber [$number 30, $name "VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO"],
+    NamedNumber [$number 31, $name "VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO"],
+    NamedNumber [$number 32, $name "VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO"],
+    NamedNumber [$number 33, $name "VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO"],
+    NamedNumber [$number 34, $name "VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO"],
+    NamedNumber [$number 35, $name "VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET"],
+    NamedNumber [$number 36, $name "VK_STRUCTURE_TYPE_COPY_DESCRIPTOR_SET"],
+    NamedNumber [$number 37, $name "VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO"],
+    NamedNumber [$number 38, $name "VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO"],
+    NamedNumber [$number 39, $name "VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO"],
+    NamedNumber [$number 40, $name "VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO"],
+    NamedNumber [$number 41, $name "VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_INFO"],
+    NamedNumber [$number 42, $name "VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO"],
+    NamedNumber [$number 43, $name "VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO"],
+    NamedNumber [$number 44, $name "VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER"],
+    NamedNumber [$number 45, $name "VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER"],
+    NamedNumber [$number 46, $name "VK_STRUCTURE_TYPE_MEMORY_BARRIER"],
+    NamedNumber [$number 47, $name "VK_STRUCTURE_TYPE_LOADER_INSTANCE_CREATE_INFO"],
+    NamedNumber [$number 48, $name "VK_STRUCTURE_TYPE_LOADER_DEVICE_CREATE_INFO"],
+    NamedNumber [
+      $number 1000094000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES"
+    ],
+    NamedNumber [$number 1000157000, $name "VK_STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO"],
+    NamedNumber [$number 1000157001, $name "VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_INFO"],
+    NamedNumber [
+      $number 1000083000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES"
+    ],
+    NamedNumber [$number 1000127000, $name "VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS"],
+    NamedNumber [$number 1000127001, $name "VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO"],
+    NamedNumber [$number 1000060000, $name "VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO"],
+    NamedNumber [
+      $number 1000060003,
+      $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO"
+    ],
+    NamedNumber [
+      $number 1000060004,
+      $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO"
+    ],
+    NamedNumber [$number 1000060005, $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_SUBMIT_INFO"],
+    NamedNumber [$number 1000060006, $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_BIND_SPARSE_INFO"],
+    NamedNumber [
+      $number 1000060013,
+      $name "VK_STRUCTURE_TYPE_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO"
+    ],
+    NamedNumber [
+      $number 1000060014,
+      $name "VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO"
+    ],
+    NamedNumber [$number 1000070000, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES"],
+    NamedNumber [$number 1000070001, $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO"],
+    NamedNumber [
+      $number 1000146000,
+      $name "VK_STRUCTURE_TYPE_BUFFER_MEMORY_REQUIREMENTS_INFO_2"
+    ],
+    NamedNumber [$number 1000146001, $name "VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2"],
+    NamedNumber [
+      $number 1000146002,
+      $name "VK_STRUCTURE_TYPE_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2"
+    ],
+    NamedNumber [$number 1000146003, $name "VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2"],
+    NamedNumber [
+      $number 1000146004,
+      $name "VK_STRUCTURE_TYPE_SPARSE_IMAGE_MEMORY_REQUIREMENTS_2"
+    ],
+    NamedNumber [$number 1000059000, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2"],
+    NamedNumber [$number 1000059001, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2"],
+    NamedNumber [$number 1000059002, $name "VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_2"],
+    NamedNumber [$number 1000059003, $name "VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2"],
+    NamedNumber [
+      $number 1000059004,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2"
+    ],
+    NamedNumber [$number 1000059005, $name "VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2"],
+    NamedNumber [
+      $number 1000059006,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PROPERTIES_2"
+    ],
+    NamedNumber [$number 1000059007, $name "VK_STRUCTURE_TYPE_SPARSE_IMAGE_FORMAT_PROPERTIES_2"],
+    NamedNumber [
+      $number 1000059008,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2"
+    ],
+    NamedNumber [
+      $number 1000117000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000117001,
+      $name "VK_STRUCTURE_TYPE_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO"
+    ],
+    NamedNumber [$number 1000117002, $name "VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO"],
+    NamedNumber [
+      $number 1000117003,
+      $name "VK_STRUCTURE_TYPE_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000053000,
+      $name "VK_STRUCTURE_TYPE_RENDER_PASS_MULTIVIEW_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000053001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000053002,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000120000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES"
+    ],
+    NamedNumber [$number 1000145000, $name "VK_STRUCTURE_TYPE_PROTECTED_SUBMIT_INFO"],
+    NamedNumber [
+      $number 1000145001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000145002,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROTECTED_MEMORY_PROPERTIES"
+    ],
+    NamedNumber [$number 1000145003, $name "VK_STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2"],
+    NamedNumber [
+      $number 1000156000,
+      $name "VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_CREATE_INFO"
+    ],
+    NamedNumber [$number 1000156001, $name "VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_INFO"],
+    NamedNumber [$number 1000156002, $name "VK_STRUCTURE_TYPE_BIND_IMAGE_PLANE_MEMORY_INFO"],
+    NamedNumber [
+      $number 1000156003,
+      $name "VK_STRUCTURE_TYPE_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO"
+    ],
+    NamedNumber [
+      $number 1000156004,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000156005,
+      $name "VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000085000,
+      $name "VK_STRUCTURE_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000071000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO"
+    ],
+    NamedNumber [$number 1000071001, $name "VK_STRUCTURE_TYPE_EXTERNAL_IMAGE_FORMAT_PROPERTIES"],
+    NamedNumber [
+      $number 1000071002,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO"
+    ],
+    NamedNumber [$number 1000071003, $name "VK_STRUCTURE_TYPE_EXTERNAL_BUFFER_PROPERTIES"],
+    NamedNumber [$number 1000071004, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ID_PROPERTIES"],
+    NamedNumber [
+      $number 1000072000,
+      $name "VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000072001,
+      $name "VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO"
+    ],
+    NamedNumber [$number 1000072002, $name "VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO"],
+    NamedNumber [
+      $number 1000112000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO"
+    ],
+    NamedNumber [$number 1000112001, $name "VK_STRUCTURE_TYPE_EXTERNAL_FENCE_PROPERTIES"],
+    NamedNumber [$number 1000113000, $name "VK_STRUCTURE_TYPE_EXPORT_FENCE_CREATE_INFO"],
+    NamedNumber [$number 1000077000, $name "VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_CREATE_INFO"],
+    NamedNumber [
+      $number 1000076000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO"
+    ],
+    NamedNumber [$number 1000076001, $name "VK_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_PROPERTIES"],
+    NamedNumber [
+      $number 1000168000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES"
+    ],
+    NamedNumber [$number 1000168001, $name "VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_SUPPORT"],
+    NamedNumber [
+      $number 1000063000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES"
+    ],
+    NamedNumber [$number 49, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES"],
+    NamedNumber [$number 50, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_PROPERTIES"],
+    NamedNumber [$number 51, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES"],
+    NamedNumber [$number 52, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_PROPERTIES"],
+    NamedNumber [$number 1000147000, $name "VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO"],
+    NamedNumber [$number 1000109000, $name "VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_2"],
+    NamedNumber [$number 1000109001, $name "VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2"],
+    NamedNumber [$number 1000109002, $name "VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_2"],
+    NamedNumber [$number 1000109003, $name "VK_STRUCTURE_TYPE_SUBPASS_DEPENDENCY_2"],
+    NamedNumber [$number 1000109004, $name "VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO_2"],
+    NamedNumber [$number 1000109005, $name "VK_STRUCTURE_TYPE_SUBPASS_BEGIN_INFO"],
+    NamedNumber [$number 1000109006, $name "VK_STRUCTURE_TYPE_SUBPASS_END_INFO"],
+    NamedNumber [
+      $number 1000177000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000196000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000180000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000082000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000197000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000161000,
+      $name "VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000161001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000161002,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000161003,
+      $name "VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000161004,
+      $name "VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT"
+    ],
+    NamedNumber [
+      $number 1000199000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000199001,
+      $name "VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE"
+    ],
+    NamedNumber [
+      $number 1000221000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES"
+    ],
+    NamedNumber [$number 1000246000, $name "VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_CREATE_INFO"],
+    NamedNumber [
+      $number 1000130000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000130001,
+      $name "VK_STRUCTURE_TYPE_SAMPLER_REDUCTION_MODE_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000211000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000108000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000108001,
+      $name "VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000108002,
+      $name "VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO"
+    ],
+    NamedNumber [
+      $number 1000108003,
+      $name "VK_STRUCTURE_TYPE_RENDER_PASS_ATTACHMENT_BEGIN_INFO"
+    ],
+    NamedNumber [
+      $number 1000253000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000175000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000241000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000241001,
+      $name "VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_STENCIL_LAYOUT"
+    ],
+    NamedNumber [
+      $number 1000241002,
+      $name "VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT"
+    ],
+    NamedNumber [
+      $number 1000261000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000207000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000207001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES"
+    ],
+    NamedNumber [$number 1000207002, $name "VK_STRUCTURE_TYPE_SEMAPHORE_TYPE_CREATE_INFO"],
+    NamedNumber [$number 1000207003, $name "VK_STRUCTURE_TYPE_TIMELINE_SEMAPHORE_SUBMIT_INFO"],
+    NamedNumber [$number 1000207004, $name "VK_STRUCTURE_TYPE_SEMAPHORE_WAIT_INFO"],
+    NamedNumber [$number 1000207005, $name "VK_STRUCTURE_TYPE_SEMAPHORE_SIGNAL_INFO"],
+    NamedNumber [
+      $number 1000257000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES"
+    ],
+    NamedNumber [$number 1000244001, $name "VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO"],
+    NamedNumber [
+      $number 1000257002,
+      $name "VK_STRUCTURE_TYPE_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000257003,
+      $name "VK_STRUCTURE_TYPE_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000257004,
+      $name "VK_STRUCTURE_TYPE_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO"
+    ],
+    NamedNumber [$number 53, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES"],
+    NamedNumber [$number 54, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_PROPERTIES"],
+    NamedNumber [
+      $number 1000192000,
+      $name "VK_STRUCTURE_TYPE_PIPELINE_CREATION_FEEDBACK_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000215000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES"
+    ],
+    NamedNumber [$number 1000245000, $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TOOL_PROPERTIES"],
+    NamedNumber [
+      $number 1000276000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000295000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES"
+    ],
+    NamedNumber [$number 1000295001, $name "VK_STRUCTURE_TYPE_DEVICE_PRIVATE_DATA_CREATE_INFO"],
+    NamedNumber [$number 1000295002, $name "VK_STRUCTURE_TYPE_PRIVATE_DATA_SLOT_CREATE_INFO"],
+    NamedNumber [
+      $number 1000297000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES"
+    ],
+    NamedNumber [$number 1000314000, $name "VK_STRUCTURE_TYPE_MEMORY_BARRIER_2"],
+    NamedNumber [$number 1000314001, $name "VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER_2"],
+    NamedNumber [$number 1000314002, $name "VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2"],
+    NamedNumber [$number 1000314003, $name "VK_STRUCTURE_TYPE_DEPENDENCY_INFO"],
+    NamedNumber [$number 1000314004, $name "VK_STRUCTURE_TYPE_SUBMIT_INFO_2"],
+    NamedNumber [$number 1000314005, $name "VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO"],
+    NamedNumber [$number 1000314006, $name "VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO"],
+    NamedNumber [
+      $number 1000314007,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000325000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000335000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES"
+    ],
+    NamedNumber [$number 1000337000, $name "VK_STRUCTURE_TYPE_COPY_BUFFER_INFO_2"],
+    NamedNumber [$number 1000337001, $name "VK_STRUCTURE_TYPE_COPY_IMAGE_INFO_2"],
+    NamedNumber [$number 1000337002, $name "VK_STRUCTURE_TYPE_COPY_BUFFER_TO_IMAGE_INFO_2"],
+    NamedNumber [$number 1000337003, $name "VK_STRUCTURE_TYPE_COPY_IMAGE_TO_BUFFER_INFO_2"],
+    NamedNumber [$number 1000337004, $name "VK_STRUCTURE_TYPE_BLIT_IMAGE_INFO_2"],
+    NamedNumber [$number 1000337005, $name "VK_STRUCTURE_TYPE_RESOLVE_IMAGE_INFO_2"],
+    NamedNumber [$number 1000337006, $name "VK_STRUCTURE_TYPE_BUFFER_COPY_2"],
+    NamedNumber [$number 1000337007, $name "VK_STRUCTURE_TYPE_IMAGE_COPY_2"],
+    NamedNumber [$number 1000337008, $name "VK_STRUCTURE_TYPE_IMAGE_BLIT_2"],
+    NamedNumber [$number 1000337009, $name "VK_STRUCTURE_TYPE_BUFFER_IMAGE_COPY_2"],
+    NamedNumber [$number 1000337010, $name "VK_STRUCTURE_TYPE_IMAGE_RESOLVE_2"],
+    NamedNumber [
+      $number 1000225000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000225001,
+      $name "VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000225002,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000138000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000138001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000138002,
+      $name "VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK"
+    ],
+    NamedNumber [
+      $number 1000138003,
+      $name "VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO"
+    ],
+    NamedNumber [
+      $number 1000066000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES"
+    ],
+    NamedNumber [$number 1000044000, $name "VK_STRUCTURE_TYPE_RENDERING_INFO"],
+    NamedNumber [$number 1000044001, $name "VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO"],
+    NamedNumber [$number 1000044002, $name "VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO"],
+    NamedNumber [
+      $number 1000044003,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000044004,
+      $name "VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_RENDERING_INFO"
+    ],
+    NamedNumber [
+      $number 1000280000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000280001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000281001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES"
+    ],
+    NamedNumber [$number 1000360000, $name "VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_3"],
+    NamedNumber [
+      $number 1000413000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES"
+    ],
+    NamedNumber [
+      $number 1000413001,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES"
+    ],
+    NamedNumber [
+      $number 1000413002,
+      $name "VK_STRUCTURE_TYPE_DEVICE_BUFFER_MEMORY_REQUIREMENTS"
+    ],
+    NamedNumber [$number 1000413003, $name "VK_STRUCTURE_TYPE_DEVICE_IMAGE_MEMORY_REQUIREMENTS"],
+    NamedNumber [$number 1000001000, $name "VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR"],
+    NamedNumber [$number 1000001001, $name "VK_STRUCTURE_TYPE_PRESENT_INFO_KHR"],
+    NamedNumber [
+      $number 1000060007,
+      $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_PRESENT_CAPABILITIES_KHR"
+    ],
+    NamedNumber [$number 1000060008, $name "VK_STRUCTURE_TYPE_IMAGE_SWAPCHAIN_CREATE_INFO_KHR"],
+    NamedNumber [
+      $number 1000060009,
+      $name "VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_SWAPCHAIN_INFO_KHR"
+    ],
+    NamedNumber [$number 1000060010, $name "VK_STRUCTURE_TYPE_ACQUIRE_NEXT_IMAGE_INFO_KHR"],
+    NamedNumber [$number 1000060011, $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_PRESENT_INFO_KHR"],
+    NamedNumber [
+      $number 1000060012,
+      $name "VK_STRUCTURE_TYPE_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR"
+    ],
+    NamedNumber [$number 1000105000, $name "VK_STRUCTURE_TYPE_HDR_METADATA_EXT"],
+    NamedNumber [$number 1000128000, $name "VK_STRUCTURE_TYPE_DEBUG_UTILS_OBJECT_NAME_INFO_EXT"],
+    NamedNumber [$number 1000128001, $name "VK_STRUCTURE_TYPE_DEBUG_UTILS_OBJECT_TAG_INFO_EXT"],
+    NamedNumber [$number 1000128002, $name "VK_STRUCTURE_TYPE_DEBUG_UTILS_LABEL_EXT"],
+    NamedNumber [
+      $number 1000128003,
+      $name "VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CALLBACK_DATA_EXT"
+    ],
+    NamedNumber [
+      $number 1000128004,
+      $name "VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT"
+    ],
+    NamedNumber [
+      $number 1000260000,
+      $name "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_FEATURES_EXT"
+    ]
+  ]
+}.
+
+# VkFormat
+(natural32) → Format.
+
+core {format undefined} Format {Format of 0}.
+
+core {format r4g4 unorm pack8} Format {Format of 1}.
+
+core {format r4g4b4a4 unorm pack16} Format {Format of 2}.
+
+core {format b4g4r4a4 unorm pack16} Format {Format of 3}.
+
+core {format r5g6b5 unorm pack16} Format {Format of 4}.
+
+core {format b5g6r5 unorm pack16} Format {Format of 5}.
+
+core {format r5g5b5a1 unorm pack16} Format {Format of 6}.
+
+core {format b5g5r5a1 unorm pack16} Format {Format of 7}.
+
+core {format a1r5g5b5 unorm pack16} Format {Format of 8}.
+
+core {format r8 unorm} Format {Format of 9}.
+
+core {format r8 snorm} Format {Format of 10}.
+
+core {format r8 uscaled} Format {Format of 11}.
+
+core {format r8 sscaled} Format {Format of 12}.
+
+core {format r8 uint} Format {Format of 13}.
+
+core {format r8 sint} Format {Format of 14}.
+
+core {format r8 srgb} Format {Format of 15}.
+
+core {format r8g8 unorm} Format {Format of 16}.
+
+core {format r8g8 snorm} Format {Format of 17}.
+
+core {format r8g8 uscaled} Format {Format of 18}.
+
+core {format r8g8 sscaled} Format {Format of 19}.
+
+core {format r8g8 uint} Format {Format of 20}.
+
+core {format r8g8 sint} Format {Format of 21}.
+
+core {format r8g8 srgb} Format {Format of 22}.
+
+core {format r8g8b8 unorm} Format {Format of 23}.
+
+core {format r8g8b8 snorm} Format {Format of 24}.
+
+core {format r8g8b8 uscaled} Format {Format of 25}.
+
+core {format r8g8b8 sscaled} Format {Format of 26}.
+
+core {format r8g8b8 uint} Format {Format of 27}.
+
+core {format r8g8b8 sint} Format {Format of 28}.
+
+core {format r8g8b8 srgb} Format {Format of 29}.
+
+core {format b8g8r8 unorm} Format {Format of 30}.
+
+core {format b8g8r8 snorm} Format {Format of 31}.
+
+core {format b8g8r8 uscaled} Format {Format of 32}.
+
+core {format b8g8r8 sscaled} Format {Format of 33}.
+
+core {format b8g8r8 uint} Format {Format of 34}.
+
+core {format b8g8r8 sint} Format {Format of 35}.
+
+core {format b8g8r8 srgb} Format {Format of 36}.
+
+core {format r8g8b8a8 unorm} Format {Format of 37}.
+
+core {format r8g8b8a8 snorm} Format {Format of 38}.
+
+core {format r8g8b8a8 uscaled} Format {Format of 39}.
+
+core {format r8g8b8a8 sscaled} Format {Format of 40}.
+
+core {format r8g8b8a8 uint} Format {Format of 41}.
+
+core {format r8g8b8a8 sint} Format {Format of 42}.
+
+core {format r8g8b8a8 srgb} Format {Format of 43}.
+
+core {format b8g8r8a8 unorm} Format {Format of 44}.
+
+core {format b8g8r8a8 snorm} Format {Format of 45}.
+
+core {format b8g8r8a8 uscaled} Format {Format of 46}.
+
+core {format b8g8r8a8 sscaled} Format {Format of 47}.
+
+core {format b8g8r8a8 uint} Format {Format of 48}.
+
+core {format b8g8r8a8 sint} Format {Format of 49}.
+
+core {format b8g8r8a8 srgb} Format {Format of 50}.
+
+core {format a8b8g8r8 unorm pack32} Format {Format of 51}.
+
+core {format a8b8g8r8 snorm pack32} Format {Format of 52}.
+
+core {format a8b8g8r8 uscaled pack32} Format {Format of 53}.
+
+core {format a8b8g8r8 sscaled pack32} Format {Format of 54}.
+
+core {format a8b8g8r8 uint pack32} Format {Format of 55}.
+
+core {format a8b8g8r8 sint pack32} Format {Format of 56}.
+
+core {format a8b8g8r8 srgb pack32} Format {Format of 57}.
+
+core {format a2r10g10b10 unorm pack32} Format {Format of 58}.
+
+core {format a2r10g10b10 snorm pack32} Format {Format of 59}.
+
+core {format a2r10g10b10 uscaled pack32} Format {Format of 60}.
+
+core {format a2r10g10b10 sscaled pack32} Format {Format of 61}.
+
+core {format a2r10g10b10 uint pack32} Format {Format of 62}.
+
+core {format a2r10g10b10 sint pack32} Format {Format of 63}.
+
+core {format a2b10g10r10 unorm pack32} Format {Format of 64}.
+
+core {format a2b10g10r10 snorm pack32} Format {Format of 65}.
+
+core {format a2b10g10r10 uscaled pack32} Format {Format of 66}.
+
+core {format a2b10g10r10 sscaled pack32} Format {Format of 67}.
+
+core {format a2b10g10r10 uint pack32} Format {Format of 68}.
+
+core {format a2b10g10r10 sint pack32} Format {Format of 69}.
+
+core {format r16 unorm} Format {Format of 70}.
+
+core {format r16 snorm} Format {Format of 71}.
+
+core {format r16 uscaled} Format {Format of 72}.
+
+core {format r16 sscaled} Format {Format of 73}.
+
+core {format r16 uint} Format {Format of 74}.
+
+core {format r16 sint} Format {Format of 75}.
+
+core {format r16 sfloat} Format {Format of 76}.
+
+core {format r16g16 unorm} Format {Format of 77}.
+
+core {format r16g16 snorm} Format {Format of 78}.
+
+core {format r16g16 uscaled} Format {Format of 79}.
+
+core {format r16g16 sscaled} Format {Format of 80}.
+
+core {format r16g16 uint} Format {Format of 81}.
+
+core {format r16g16 sint} Format {Format of 82}.
+
+core {format r16g16 sfloat} Format {Format of 83}.
+
+core {format r16g16b16 unorm} Format {Format of 84}.
+
+core {format r16g16b16 snorm} Format {Format of 85}.
+
+core {format r16g16b16 uscaled} Format {Format of 86}.
+
+core {format r16g16b16 sscaled} Format {Format of 87}.
+
+core {format r16g16b16 uint} Format {Format of 88}.
+
+core {format r16g16b16 sint} Format {Format of 89}.
+
+core {format r16g16b16 sfloat} Format {Format of 90}.
+
+core {format r16g16b16a16 unorm} Format {Format of 91}.
+
+core {format r16g16b16a16 snorm} Format {Format of 92}.
+
+core {format r16g16b16a16 uscaled} Format {Format of 93}.
+
+core {format r16g16b16a16 sscaled} Format {Format of 94}.
+
+core {format r16g16b16a16 uint} Format {Format of 95}.
+
+core {format r16g16b16a16 sint} Format {Format of 96}.
+
+core {format r16g16b16a16 sfloat} Format {Format of 97}.
+
+core {format r32 uint} Format {Format of 98}.
+
+core {format r32 sint} Format {Format of 99}.
+
+core {format r32 sfloat} Format {Format of 100}.
+
+core {format r32g32 uint} Format {Format of 101}.
+
+core {format r32g32 sint} Format {Format of 102}.
+
+core {format r32g32 sfloat} Format {Format of 103}.
+
+core {format r32g32b32 uint} Format {Format of 104}.
+
+core {format r32g32b32 sint} Format {Format of 105}.
+
+core {format r32g32b32 sfloat} Format {Format of 106}.
+
+core {format r32g32b32a32 uint} Format {Format of 107}.
+
+core {format r32g32b32a32 sint} Format {Format of 108}.
+
+core {format r32g32b32a32 sfloat} Format {Format of 109}.
+
+core {format r64 uint} Format {Format of 110}.
+
+core {format r64 sint} Format {Format of 111}.
+
+core {format r64 sfloat} Format {Format of 112}.
+
+core {format r64g64 uint} Format {Format of 113}.
+
+core {format r64g64 sint} Format {Format of 114}.
+
+core {format r64g64 sfloat} Format {Format of 115}.
+
+core {format r64g64b64 uint} Format {Format of 116}.
+
+core {format r64g64b64 sint} Format {Format of 117}.
+
+core {format r64g64b64 sfloat} Format {Format of 118}.
+
+core {format r64g64b64a64 uint} Format {Format of 119}.
+
+core {format r64g64b64a64 sint} Format {Format of 120}.
+
+core {format r64g64b64a64 sfloat} Format {Format of 121}.
+
+core {format b10g11r11 ufloat pack32} Format {Format of 122}.
+
+core {format e5b9g9r9 ufloat pack32} Format {Format of 123}.
+
+core {format d16 unorm} Format {Format of 124}.
+
+core {format x8 d24 unorm pack32} Format {Format of 125}.
+
+core {format d32 sfloat} Format {Format of 126}.
+
+core {format s8 uint} Format {Format of 127}.
+
+core {format d16 unorm s8 uint} Format {Format of 128}.
+
+core {format d24 unorm s8 uint} Format {Format of 129}.
+
+core {format d32 sfloat s8 uint} Format {Format of 130}.
+
+core {format bc1 rgb unorm block} Format {Format of 131}.
+
+core {format bc1 rgb srgb block} Format {Format of 132}.
+
+core {format bc1 rgba unorm block} Format {Format of 133}.
+
+core {format bc1 rgba srgb block} Format {Format of 134}.
+
+core {format bc2 unorm block} Format {Format of 135}.
+
+core {format bc2 srgb block} Format {Format of 136}.
+
+core {format bc3 unorm block} Format {Format of 137}.
+
+core {format bc3 srgb block} Format {Format of 138}.
+
+core {format bc4 unorm block} Format {Format of 139}.
+
+core {format bc4 snorm block} Format {Format of 140}.
+
+core {format bc5 unorm block} Format {Format of 141}.
+
+core {format bc5 snorm block} Format {Format of 142}.
+
+core {format bc6h ufloat block} Format {Format of 143}.
+
+core {format bc6h sfloat block} Format {Format of 144}.
+
+core {format bc7 unorm block} Format {Format of 145}.
+
+core {format bc7 srgb block} Format {Format of 146}.
+
+core {format etc2 r8g8b8 unorm block} Format {Format of 147}.
+
+core {format etc2 r8g8b8 srgb block} Format {Format of 148}.
+
+core {format etc2 r8g8b8a1 unorm block} Format {Format of 149}.
+
+core {format etc2 r8g8b8a1 srgb block} Format {Format of 150}.
+
+core {format etc2 r8g8b8a8 unorm block} Format {Format of 151}.
+
+core {format etc2 r8g8b8a8 srgb block} Format {Format of 152}.
+
+core {format eac r11 unorm block} Format {Format of 153}.
+
+core {format eac r11 snorm block} Format {Format of 154}.
+
+core {format eac r11g11 unorm block} Format {Format of 155}.
+
+core {format eac r11g11 snorm block} Format {Format of 156}.
+
+core {format astc4x4 unorm block} Format {Format of 157}.
+
+core {format astc4x4 srgb block} Format {Format of 158}.
+
+core {format astc5x4 unorm block} Format {Format of 159}.
+
+core {format astc5x4 srgb block} Format {Format of 160}.
+
+core {format astc5x5 unorm block} Format {Format of 161}.
+
+core {format astc5x5 srgb block} Format {Format of 162}.
+
+core {format astc6x5 unorm block} Format {Format of 163}.
+
+core {format astc6x5 srgb block} Format {Format of 164}.
+
+core {format astc6x6 unorm block} Format {Format of 165}.
+
+core {format astc6x6 srgb block} Format {Format of 166}.
+
+core {format astc8x5 unorm block} Format {Format of 167}.
+
+core {format astc8x5 srgb block} Format {Format of 168}.
+
+core {format astc8x6 unorm block} Format {Format of 169}.
+
+core {format astc8x6 srgb block} Format {Format of 170}.
+
+core {format astc8x8 unorm block} Format {Format of 171}.
+
+core {format astc8x8 srgb block} Format {Format of 172}.
+
+core {format astc10x5 unorm block} Format {Format of 173}.
+
+core {format astc10x5 srgb block} Format {Format of 174}.
+
+core {format astc10x6 unorm block} Format {Format of 175}.
+
+core {format astc10x6 srgb block} Format {Format of 176}.
+
+core {format astc10x8 unorm block} Format {Format of 177}.
+
+core {format astc10x8 srgb block} Format {Format of 178}.
+
+core {format astc10x10 unorm block} Format {Format of 179}.
+
+core {format astc10x10 srgb block} Format {Format of 180}.
+
+core {format astc12x10 unorm block} Format {Format of 181}.
+
+core {format astc12x10 srgb block} Format {Format of 182}.
+
+core {format astc12x12 unorm block} Format {Format of 183}.
+
+core {format astc12x12 srgb block} Format {Format of 184}.
+
+core {format g8b8g8r8422 unorm} Format {Format of 1000156000}.
+
+core {format b8g8r8g8422 unorm} Format {Format of 1000156001}.
+
+core {format g8 b8 r83plane420 unorm} Format {Format of 1000156002}.
+
+core {format g8 b8r82plane420 unorm} Format {Format of 1000156003}.
+
+core {format g8 b8 r83plane422 unorm} Format {Format of 1000156004}.
+
+core {format g8 b8r82plane422 unorm} Format {Format of 1000156005}.
+
+core {format g8 b8 r83plane444 unorm} Format {Format of 1000156006}.
+
+core {format r10x6 unorm pack16} Format {Format of 1000156007}.
+
+core {format r10x6g10x6 unorm2pack16} Format {Format of 1000156008}.
+
+core {format r10x6g10x6b10x6a10x6 unorm4pack16} Format {Format of 1000156009}.
+
+core {format g10x6b10x6g10x6r10x6422 unorm4pack16} Format {Format of 1000156010}.
+
+core {format b10x6g10x6r10x6g10x6422 unorm4pack16} Format {Format of 1000156011}.
+
+core {format g10x6 b10x6 r10x63plane420 unorm3pack16} Format {Format of 1000156012}.
+
+core {format g10x6 b10x6r10x62plane420 unorm3pack16} Format {Format of 1000156013}.
+
+core {format g10x6 b10x6 r10x63plane422 unorm3pack16} Format {Format of 1000156014}.
+
+core {format g10x6 b10x6r10x62plane422 unorm3pack16} Format {Format of 1000156015}.
+
+core {format g10x6 b10x6 r10x63plane444 unorm3pack16} Format {Format of 1000156016}.
+
+core {format r12x4 unorm pack16} Format {Format of 1000156017}.
+
+core {format r12x4g12x4 unorm2pack16} Format {Format of 1000156018}.
+
+core {format r12x4g12x4b12x4a12x4 unorm4pack16} Format {Format of 1000156019}.
+
+core {format g12x4b12x4g12x4r12x4422 unorm4pack16} Format {Format of 1000156020}.
+
+core {format b12x4g12x4r12x4g12x4422 unorm4pack16} Format {Format of 1000156021}.
+
+core {format g12x4 b12x4 r12x43plane420 unorm3pack16} Format {Format of 1000156022}.
+
+core {format g12x4 b12x4r12x42plane420 unorm3pack16} Format {Format of 1000156023}.
+
+core {format g12x4 b12x4 r12x43plane422 unorm3pack16} Format {Format of 1000156024}.
+
+core {format g12x4 b12x4r12x42plane422 unorm3pack16} Format {Format of 1000156025}.
+
+core {format g12x4 b12x4 r12x43plane444 unorm3pack16} Format {Format of 1000156026}.
+
+core {format g16b16g16r16422 unorm} Format {Format of 1000156027}.
+
+core {format b16g16r16g16422 unorm} Format {Format of 1000156028}.
+
+core {format g16 b16 r163plane420 unorm} Format {Format of 1000156029}.
+
+core {format g16 b16r162plane420 unorm} Format {Format of 1000156030}.
+
+core {format g16 b16 r163plane422 unorm} Format {Format of 1000156031}.
+
+core {format g16 b16r162plane422 unorm} Format {Format of 1000156032}.
+
+core {format g16 b16 r163plane444 unorm} Format {Format of 1000156033}.
+
+core {format g8 b8r82plane444 unorm} Format {Format of 1000330000}.
+
+core {format g10x6 b10x6r10x62plane444 unorm3pack16} Format {Format of 1000330001}.
+
+core {format g12x4 b12x4r12x42plane444 unorm3pack16} Format {Format of 1000330002}.
+
+core {format g16 b16r162plane444 unorm} Format {Format of 1000330003}.
+
+core {format a4r4g4b4 unorm pack16} Format {Format of 1000340000}.
+
+core {format a4b4g4r4 unorm pack16} Format {Format of 1000340001}.
+
+core {format astc4x4 sfloat block} Format {Format of 1000066000}.
+
+core {format astc5x4 sfloat block} Format {Format of 1000066001}.
+
+core {format astc5x5 sfloat block} Format {Format of 1000066002}.
+
+core {format astc6x5 sfloat block} Format {Format of 1000066003}.
+
+core {format astc6x6 sfloat block} Format {Format of 1000066004}.
+
+core {format astc8x5 sfloat block} Format {Format of 1000066005}.
+
+core {format astc8x6 sfloat block} Format {Format of 1000066006}.
+
+core {format astc8x8 sfloat block} Format {Format of 1000066007}.
+
+core {format astc10x5 sfloat block} Format {Format of 1000066008}.
+
+core {format astc10x6 sfloat block} Format {Format of 1000066009}.
+
+core {format astc10x8 sfloat block} Format {Format of 1000066010}.
+
+core {format astc10x10 sfloat block} Format {Format of 1000066011}.
+
+core {format astc12x10 sfloat block} Format {Format of 1000066012}.
+
+core {format astc12x12 sfloat block} Format {Format of 1000066013}.
+
+core {name of Format $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_FORMAT_UNDEFINED"],
+    NamedNumber [$number 1, $name "VK_FORMAT_R4G4_UNORM_PACK8"],
+    NamedNumber [$number 2, $name "VK_FORMAT_R4G4B4A4_UNORM_PACK16"],
+    NamedNumber [$number 3, $name "VK_FORMAT_B4G4R4A4_UNORM_PACK16"],
+    NamedNumber [$number 4, $name "VK_FORMAT_R5G6B5_UNORM_PACK16"],
+    NamedNumber [$number 5, $name "VK_FORMAT_B5G6R5_UNORM_PACK16"],
+    NamedNumber [$number 6, $name "VK_FORMAT_R5G5B5A1_UNORM_PACK16"],
+    NamedNumber [$number 7, $name "VK_FORMAT_B5G5R5A1_UNORM_PACK16"],
+    NamedNumber [$number 8, $name "VK_FORMAT_A1R5G5B5_UNORM_PACK16"],
+    NamedNumber [$number 9, $name "VK_FORMAT_R8_UNORM"],
+    NamedNumber [$number 10, $name "VK_FORMAT_R8_SNORM"],
+    NamedNumber [$number 11, $name "VK_FORMAT_R8_USCALED"],
+    NamedNumber [$number 12, $name "VK_FORMAT_R8_SSCALED"],
+    NamedNumber [$number 13, $name "VK_FORMAT_R8_UINT"],
+    NamedNumber [$number 14, $name "VK_FORMAT_R8_SINT"],
+    NamedNumber [$number 15, $name "VK_FORMAT_R8_SRGB"],
+    NamedNumber [$number 16, $name "VK_FORMAT_R8G8_UNORM"],
+    NamedNumber [$number 17, $name "VK_FORMAT_R8G8_SNORM"],
+    NamedNumber [$number 18, $name "VK_FORMAT_R8G8_USCALED"],
+    NamedNumber [$number 19, $name "VK_FORMAT_R8G8_SSCALED"],
+    NamedNumber [$number 20, $name "VK_FORMAT_R8G8_UINT"],
+    NamedNumber [$number 21, $name "VK_FORMAT_R8G8_SINT"],
+    NamedNumber [$number 22, $name "VK_FORMAT_R8G8_SRGB"],
+    NamedNumber [$number 23, $name "VK_FORMAT_R8G8B8_UNORM"],
+    NamedNumber [$number 24, $name "VK_FORMAT_R8G8B8_SNORM"],
+    NamedNumber [$number 25, $name "VK_FORMAT_R8G8B8_USCALED"],
+    NamedNumber [$number 26, $name "VK_FORMAT_R8G8B8_SSCALED"],
+    NamedNumber [$number 27, $name "VK_FORMAT_R8G8B8_UINT"],
+    NamedNumber [$number 28, $name "VK_FORMAT_R8G8B8_SINT"],
+    NamedNumber [$number 29, $name "VK_FORMAT_R8G8B8_SRGB"],
+    NamedNumber [$number 30, $name "VK_FORMAT_B8G8R8_UNORM"],
+    NamedNumber [$number 31, $name "VK_FORMAT_B8G8R8_SNORM"],
+    NamedNumber [$number 32, $name "VK_FORMAT_B8G8R8_USCALED"],
+    NamedNumber [$number 33, $name "VK_FORMAT_B8G8R8_SSCALED"],
+    NamedNumber [$number 34, $name "VK_FORMAT_B8G8R8_UINT"],
+    NamedNumber [$number 35, $name "VK_FORMAT_B8G8R8_SINT"],
+    NamedNumber [$number 36, $name "VK_FORMAT_B8G8R8_SRGB"],
+    NamedNumber [$number 37, $name "VK_FORMAT_R8G8B8A8_UNORM"],
+    NamedNumber [$number 38, $name "VK_FORMAT_R8G8B8A8_SNORM"],
+    NamedNumber [$number 39, $name "VK_FORMAT_R8G8B8A8_USCALED"],
+    NamedNumber [$number 40, $name "VK_FORMAT_R8G8B8A8_SSCALED"],
+    NamedNumber [$number 41, $name "VK_FORMAT_R8G8B8A8_UINT"],
+    NamedNumber [$number 42, $name "VK_FORMAT_R8G8B8A8_SINT"],
+    NamedNumber [$number 43, $name "VK_FORMAT_R8G8B8A8_SRGB"],
+    NamedNumber [$number 44, $name "VK_FORMAT_B8G8R8A8_UNORM"],
+    NamedNumber [$number 45, $name "VK_FORMAT_B8G8R8A8_SNORM"],
+    NamedNumber [$number 46, $name "VK_FORMAT_B8G8R8A8_USCALED"],
+    NamedNumber [$number 47, $name "VK_FORMAT_B8G8R8A8_SSCALED"],
+    NamedNumber [$number 48, $name "VK_FORMAT_B8G8R8A8_UINT"],
+    NamedNumber [$number 49, $name "VK_FORMAT_B8G8R8A8_SINT"],
+    NamedNumber [$number 50, $name "VK_FORMAT_B8G8R8A8_SRGB"],
+    NamedNumber [$number 51, $name "VK_FORMAT_A8B8G8R8_UNORM_PACK32"],
+    NamedNumber [$number 52, $name "VK_FORMAT_A8B8G8R8_SNORM_PACK32"],
+    NamedNumber [$number 53, $name "VK_FORMAT_A8B8G8R8_USCALED_PACK32"],
+    NamedNumber [$number 54, $name "VK_FORMAT_A8B8G8R8_SSCALED_PACK32"],
+    NamedNumber [$number 55, $name "VK_FORMAT_A8B8G8R8_UINT_PACK32"],
+    NamedNumber [$number 56, $name "VK_FORMAT_A8B8G8R8_SINT_PACK32"],
+    NamedNumber [$number 57, $name "VK_FORMAT_A8B8G8R8_SRGB_PACK32"],
+    NamedNumber [$number 58, $name "VK_FORMAT_A2R10G10B10_UNORM_PACK32"],
+    NamedNumber [$number 59, $name "VK_FORMAT_A2R10G10B10_SNORM_PACK32"],
+    NamedNumber [$number 60, $name "VK_FORMAT_A2R10G10B10_USCALED_PACK32"],
+    NamedNumber [$number 61, $name "VK_FORMAT_A2R10G10B10_SSCALED_PACK32"],
+    NamedNumber [$number 62, $name "VK_FORMAT_A2R10G10B10_UINT_PACK32"],
+    NamedNumber [$number 63, $name "VK_FORMAT_A2R10G10B10_SINT_PACK32"],
+    NamedNumber [$number 64, $name "VK_FORMAT_A2B10G10R10_UNORM_PACK32"],
+    NamedNumber [$number 65, $name "VK_FORMAT_A2B10G10R10_SNORM_PACK32"],
+    NamedNumber [$number 66, $name "VK_FORMAT_A2B10G10R10_USCALED_PACK32"],
+    NamedNumber [$number 67, $name "VK_FORMAT_A2B10G10R10_SSCALED_PACK32"],
+    NamedNumber [$number 68, $name "VK_FORMAT_A2B10G10R10_UINT_PACK32"],
+    NamedNumber [$number 69, $name "VK_FORMAT_A2B10G10R10_SINT_PACK32"],
+    NamedNumber [$number 70, $name "VK_FORMAT_R16_UNORM"],
+    NamedNumber [$number 71, $name "VK_FORMAT_R16_SNORM"],
+    NamedNumber [$number 72, $name "VK_FORMAT_R16_USCALED"],
+    NamedNumber [$number 73, $name "VK_FORMAT_R16_SSCALED"],
+    NamedNumber [$number 74, $name "VK_FORMAT_R16_UINT"],
+    NamedNumber [$number 75, $name "VK_FORMAT_R16_SINT"],
+    NamedNumber [$number 76, $name "VK_FORMAT_R16_SFLOAT"],
+    NamedNumber [$number 77, $name "VK_FORMAT_R16G16_UNORM"],
+    NamedNumber [$number 78, $name "VK_FORMAT_R16G16_SNORM"],
+    NamedNumber [$number 79, $name "VK_FORMAT_R16G16_USCALED"],
+    NamedNumber [$number 80, $name "VK_FORMAT_R16G16_SSCALED"],
+    NamedNumber [$number 81, $name "VK_FORMAT_R16G16_UINT"],
+    NamedNumber [$number 82, $name "VK_FORMAT_R16G16_SINT"],
+    NamedNumber [$number 83, $name "VK_FORMAT_R16G16_SFLOAT"],
+    NamedNumber [$number 84, $name "VK_FORMAT_R16G16B16_UNORM"],
+    NamedNumber [$number 85, $name "VK_FORMAT_R16G16B16_SNORM"],
+    NamedNumber [$number 86, $name "VK_FORMAT_R16G16B16_USCALED"],
+    NamedNumber [$number 87, $name "VK_FORMAT_R16G16B16_SSCALED"],
+    NamedNumber [$number 88, $name "VK_FORMAT_R16G16B16_UINT"],
+    NamedNumber [$number 89, $name "VK_FORMAT_R16G16B16_SINT"],
+    NamedNumber [$number 90, $name "VK_FORMAT_R16G16B16_SFLOAT"],
+    NamedNumber [$number 91, $name "VK_FORMAT_R16G16B16A16_UNORM"],
+    NamedNumber [$number 92, $name "VK_FORMAT_R16G16B16A16_SNORM"],
+    NamedNumber [$number 93, $name "VK_FORMAT_R16G16B16A16_USCALED"],
+    NamedNumber [$number 94, $name "VK_FORMAT_R16G16B16A16_SSCALED"],
+    NamedNumber [$number 95, $name "VK_FORMAT_R16G16B16A16_UINT"],
+    NamedNumber [$number 96, $name "VK_FORMAT_R16G16B16A16_SINT"],
+    NamedNumber [$number 97, $name "VK_FORMAT_R16G16B16A16_SFLOAT"],
+    NamedNumber [$number 98, $name "VK_FORMAT_R32_UINT"],
+    NamedNumber [$number 99, $name "VK_FORMAT_R32_SINT"],
+    NamedNumber [$number 100, $name "VK_FORMAT_R32_SFLOAT"],
+    NamedNumber [$number 101, $name "VK_FORMAT_R32G32_UINT"],
+    NamedNumber [$number 102, $name "VK_FORMAT_R32G32_SINT"],
+    NamedNumber [$number 103, $name "VK_FORMAT_R32G32_SFLOAT"],
+    NamedNumber [$number 104, $name "VK_FORMAT_R32G32B32_UINT"],
+    NamedNumber [$number 105, $name "VK_FORMAT_R32G32B32_SINT"],
+    NamedNumber [$number 106, $name "VK_FORMAT_R32G32B32_SFLOAT"],
+    NamedNumber [$number 107, $name "VK_FORMAT_R32G32B32A32_UINT"],
+    NamedNumber [$number 108, $name "VK_FORMAT_R32G32B32A32_SINT"],
+    NamedNumber [$number 109, $name "VK_FORMAT_R32G32B32A32_SFLOAT"],
+    NamedNumber [$number 110, $name "VK_FORMAT_R64_UINT"],
+    NamedNumber [$number 111, $name "VK_FORMAT_R64_SINT"],
+    NamedNumber [$number 112, $name "VK_FORMAT_R64_SFLOAT"],
+    NamedNumber [$number 113, $name "VK_FORMAT_R64G64_UINT"],
+    NamedNumber [$number 114, $name "VK_FORMAT_R64G64_SINT"],
+    NamedNumber [$number 115, $name "VK_FORMAT_R64G64_SFLOAT"],
+    NamedNumber [$number 116, $name "VK_FORMAT_R64G64B64_UINT"],
+    NamedNumber [$number 117, $name "VK_FORMAT_R64G64B64_SINT"],
+    NamedNumber [$number 118, $name "VK_FORMAT_R64G64B64_SFLOAT"],
+    NamedNumber [$number 119, $name "VK_FORMAT_R64G64B64A64_UINT"],
+    NamedNumber [$number 120, $name "VK_FORMAT_R64G64B64A64_SINT"],
+    NamedNumber [$number 121, $name "VK_FORMAT_R64G64B64A64_SFLOAT"],
+    NamedNumber [$number 122, $name "VK_FORMAT_B10G11R11_UFLOAT_PACK32"],
+    NamedNumber [$number 123, $name "VK_FORMAT_E5B9G9R9_UFLOAT_PACK32"],
+    NamedNumber [$number 124, $name "VK_FORMAT_D16_UNORM"],
+    NamedNumber [$number 125, $name "VK_FORMAT_X8_D24_UNORM_PACK32"],
+    NamedNumber [$number 126, $name "VK_FORMAT_D32_SFLOAT"],
+    NamedNumber [$number 127, $name "VK_FORMAT_S8_UINT"],
+    NamedNumber [$number 128, $name "VK_FORMAT_D16_UNORM_S8_UINT"],
+    NamedNumber [$number 129, $name "VK_FORMAT_D24_UNORM_S8_UINT"],
+    NamedNumber [$number 130, $name "VK_FORMAT_D32_SFLOAT_S8_UINT"],
+    NamedNumber [$number 131, $name "VK_FORMAT_BC1_RGB_UNORM_BLOCK"],
+    NamedNumber [$number 132, $name "VK_FORMAT_BC1_RGB_SRGB_BLOCK"],
+    NamedNumber [$number 133, $name "VK_FORMAT_BC1_RGBA_UNORM_BLOCK"],
+    NamedNumber [$number 134, $name "VK_FORMAT_BC1_RGBA_SRGB_BLOCK"],
+    NamedNumber [$number 135, $name "VK_FORMAT_BC2_UNORM_BLOCK"],
+    NamedNumber [$number 136, $name "VK_FORMAT_BC2_SRGB_BLOCK"],
+    NamedNumber [$number 137, $name "VK_FORMAT_BC3_UNORM_BLOCK"],
+    NamedNumber [$number 138, $name "VK_FORMAT_BC3_SRGB_BLOCK"],
+    NamedNumber [$number 139, $name "VK_FORMAT_BC4_UNORM_BLOCK"],
+    NamedNumber [$number 140, $name "VK_FORMAT_BC4_SNORM_BLOCK"],
+    NamedNumber [$number 141, $name "VK_FORMAT_BC5_UNORM_BLOCK"],
+    NamedNumber [$number 142, $name "VK_FORMAT_BC5_SNORM_BLOCK"],
+    NamedNumber [$number 143, $name "VK_FORMAT_BC6H_UFLOAT_BLOCK"],
+    NamedNumber [$number 144, $name "VK_FORMAT_BC6H_SFLOAT_BLOCK"],
+    NamedNumber [$number 145, $name "VK_FORMAT_BC7_UNORM_BLOCK"],
+    NamedNumber [$number 146, $name "VK_FORMAT_BC7_SRGB_BLOCK"],
+    NamedNumber [$number 147, $name "VK_FORMAT_ETC2_R8G8B8_UNORM_BLOCK"],
+    NamedNumber [$number 148, $name "VK_FORMAT_ETC2_R8G8B8_SRGB_BLOCK"],
+    NamedNumber [$number 149, $name "VK_FORMAT_ETC2_R8G8B8A1_UNORM_BLOCK"],
+    NamedNumber [$number 150, $name "VK_FORMAT_ETC2_R8G8B8A1_SRGB_BLOCK"],
+    NamedNumber [$number 151, $name "VK_FORMAT_ETC2_R8G8B8A8_UNORM_BLOCK"],
+    NamedNumber [$number 152, $name "VK_FORMAT_ETC2_R8G8B8A8_SRGB_BLOCK"],
+    NamedNumber [$number 153, $name "VK_FORMAT_EAC_R11_UNORM_BLOCK"],
+    NamedNumber [$number 154, $name "VK_FORMAT_EAC_R11_SNORM_BLOCK"],
+    NamedNumber [$number 155, $name "VK_FORMAT_EAC_R11G11_UNORM_BLOCK"],
+    NamedNumber [$number 156, $name "VK_FORMAT_EAC_R11G11_SNORM_BLOCK"],
+    NamedNumber [$number 157, $name "VK_FORMAT_ASTC_4x4_UNORM_BLOCK"],
+    NamedNumber [$number 158, $name "VK_FORMAT_ASTC_4x4_SRGB_BLOCK"],
+    NamedNumber [$number 159, $name "VK_FORMAT_ASTC_5x4_UNORM_BLOCK"],
+    NamedNumber [$number 160, $name "VK_FORMAT_ASTC_5x4_SRGB_BLOCK"],
+    NamedNumber [$number 161, $name "VK_FORMAT_ASTC_5x5_UNORM_BLOCK"],
+    NamedNumber [$number 162, $name "VK_FORMAT_ASTC_5x5_SRGB_BLOCK"],
+    NamedNumber [$number 163, $name "VK_FORMAT_ASTC_6x5_UNORM_BLOCK"],
+    NamedNumber [$number 164, $name "VK_FORMAT_ASTC_6x5_SRGB_BLOCK"],
+    NamedNumber [$number 165, $name "VK_FORMAT_ASTC_6x6_UNORM_BLOCK"],
+    NamedNumber [$number 166, $name "VK_FORMAT_ASTC_6x6_SRGB_BLOCK"],
+    NamedNumber [$number 167, $name "VK_FORMAT_ASTC_8x5_UNORM_BLOCK"],
+    NamedNumber [$number 168, $name "VK_FORMAT_ASTC_8x5_SRGB_BLOCK"],
+    NamedNumber [$number 169, $name "VK_FORMAT_ASTC_8x6_UNORM_BLOCK"],
+    NamedNumber [$number 170, $name "VK_FORMAT_ASTC_8x6_SRGB_BLOCK"],
+    NamedNumber [$number 171, $name "VK_FORMAT_ASTC_8x8_UNORM_BLOCK"],
+    NamedNumber [$number 172, $name "VK_FORMAT_ASTC_8x8_SRGB_BLOCK"],
+    NamedNumber [$number 173, $name "VK_FORMAT_ASTC_10x5_UNORM_BLOCK"],
+    NamedNumber [$number 174, $name "VK_FORMAT_ASTC_10x5_SRGB_BLOCK"],
+    NamedNumber [$number 175, $name "VK_FORMAT_ASTC_10x6_UNORM_BLOCK"],
+    NamedNumber [$number 176, $name "VK_FORMAT_ASTC_10x6_SRGB_BLOCK"],
+    NamedNumber [$number 177, $name "VK_FORMAT_ASTC_10x8_UNORM_BLOCK"],
+    NamedNumber [$number 178, $name "VK_FORMAT_ASTC_10x8_SRGB_BLOCK"],
+    NamedNumber [$number 179, $name "VK_FORMAT_ASTC_10x10_UNORM_BLOCK"],
+    NamedNumber [$number 180, $name "VK_FORMAT_ASTC_10x10_SRGB_BLOCK"],
+    NamedNumber [$number 181, $name "VK_FORMAT_ASTC_12x10_UNORM_BLOCK"],
+    NamedNumber [$number 182, $name "VK_FORMAT_ASTC_12x10_SRGB_BLOCK"],
+    NamedNumber [$number 183, $name "VK_FORMAT_ASTC_12x12_UNORM_BLOCK"],
+    NamedNumber [$number 184, $name "VK_FORMAT_ASTC_12x12_SRGB_BLOCK"],
+    NamedNumber [$number 1000156000, $name "VK_FORMAT_G8B8G8R8_422_UNORM"],
+    NamedNumber [$number 1000156001, $name "VK_FORMAT_B8G8R8G8_422_UNORM"],
+    NamedNumber [$number 1000156002, $name "VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM"],
+    NamedNumber [$number 1000156003, $name "VK_FORMAT_G8_B8R8_2PLANE_420_UNORM"],
+    NamedNumber [$number 1000156004, $name "VK_FORMAT_G8_B8_R8_3PLANE_422_UNORM"],
+    NamedNumber [$number 1000156005, $name "VK_FORMAT_G8_B8R8_2PLANE_422_UNORM"],
+    NamedNumber [$number 1000156006, $name "VK_FORMAT_G8_B8_R8_3PLANE_444_UNORM"],
+    NamedNumber [$number 1000156007, $name "VK_FORMAT_R10X6_UNORM_PACK16"],
+    NamedNumber [$number 1000156008, $name "VK_FORMAT_R10X6G10X6_UNORM_2PACK16"],
+    NamedNumber [$number 1000156009, $name "VK_FORMAT_R10X6G10X6B10X6A10X6_UNORM_4PACK16"],
+    NamedNumber [$number 1000156010, $name "VK_FORMAT_G10X6B10X6G10X6R10X6_422_UNORM_4PACK16"],
+    NamedNumber [$number 1000156011, $name "VK_FORMAT_B10X6G10X6R10X6G10X6_422_UNORM_4PACK16"],
+    NamedNumber [
+      $number 1000156012,
+      $name "VK_FORMAT_G10X6_B10X6_R10X6_3PLANE_420_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156013,
+      $name "VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156014,
+      $name "VK_FORMAT_G10X6_B10X6_R10X6_3PLANE_422_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156015,
+      $name "VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156016,
+      $name "VK_FORMAT_G10X6_B10X6_R10X6_3PLANE_444_UNORM_3PACK16"
+    ],
+    NamedNumber [$number 1000156017, $name "VK_FORMAT_R12X4_UNORM_PACK16"],
+    NamedNumber [$number 1000156018, $name "VK_FORMAT_R12X4G12X4_UNORM_2PACK16"],
+    NamedNumber [$number 1000156019, $name "VK_FORMAT_R12X4G12X4B12X4A12X4_UNORM_4PACK16"],
+    NamedNumber [$number 1000156020, $name "VK_FORMAT_G12X4B12X4G12X4R12X4_422_UNORM_4PACK16"],
+    NamedNumber [$number 1000156021, $name "VK_FORMAT_B12X4G12X4R12X4G12X4_422_UNORM_4PACK16"],
+    NamedNumber [
+      $number 1000156022,
+      $name "VK_FORMAT_G12X4_B12X4_R12X4_3PLANE_420_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156023,
+      $name "VK_FORMAT_G12X4_B12X4R12X4_2PLANE_420_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156024,
+      $name "VK_FORMAT_G12X4_B12X4_R12X4_3PLANE_422_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156025,
+      $name "VK_FORMAT_G12X4_B12X4R12X4_2PLANE_422_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000156026,
+      $name "VK_FORMAT_G12X4_B12X4_R12X4_3PLANE_444_UNORM_3PACK16"
+    ],
+    NamedNumber [$number 1000156027, $name "VK_FORMAT_G16B16G16R16_422_UNORM"],
+    NamedNumber [$number 1000156028, $name "VK_FORMAT_B16G16R16G16_422_UNORM"],
+    NamedNumber [$number 1000156029, $name "VK_FORMAT_G16_B16_R16_3PLANE_420_UNORM"],
+    NamedNumber [$number 1000156030, $name "VK_FORMAT_G16_B16R16_2PLANE_420_UNORM"],
+    NamedNumber [$number 1000156031, $name "VK_FORMAT_G16_B16_R16_3PLANE_422_UNORM"],
+    NamedNumber [$number 1000156032, $name "VK_FORMAT_G16_B16R16_2PLANE_422_UNORM"],
+    NamedNumber [$number 1000156033, $name "VK_FORMAT_G16_B16_R16_3PLANE_444_UNORM"],
+    NamedNumber [$number 1000330000, $name "VK_FORMAT_G8_B8R8_2PLANE_444_UNORM"],
+    NamedNumber [
+      $number 1000330001,
+      $name "VK_FORMAT_G10X6_B10X6R10X6_2PLANE_444_UNORM_3PACK16"
+    ],
+    NamedNumber [
+      $number 1000330002,
+      $name "VK_FORMAT_G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16"
+    ],
+    NamedNumber [$number 1000330003, $name "VK_FORMAT_G16_B16R16_2PLANE_444_UNORM"],
+    NamedNumber [$number 1000340000, $name "VK_FORMAT_A4R4G4B4_UNORM_PACK16"],
+    NamedNumber [$number 1000340001, $name "VK_FORMAT_A4B4G4R4_UNORM_PACK16"],
+    NamedNumber [$number 1000066000, $name "VK_FORMAT_ASTC_4x4_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066001, $name "VK_FORMAT_ASTC_5x4_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066002, $name "VK_FORMAT_ASTC_5x5_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066003, $name "VK_FORMAT_ASTC_6x5_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066004, $name "VK_FORMAT_ASTC_6x6_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066005, $name "VK_FORMAT_ASTC_8x5_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066006, $name "VK_FORMAT_ASTC_8x6_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066007, $name "VK_FORMAT_ASTC_8x8_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066008, $name "VK_FORMAT_ASTC_10x5_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066009, $name "VK_FORMAT_ASTC_10x6_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066010, $name "VK_FORMAT_ASTC_10x8_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066011, $name "VK_FORMAT_ASTC_10x10_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066012, $name "VK_FORMAT_ASTC_12x10_SFLOAT_BLOCK"],
+    NamedNumber [$number 1000066013, $name "VK_FORMAT_ASTC_12x12_SFLOAT_BLOCK"]
+  ]
+}.
+
+# VkFormatFeatureFlagBits
+(natural32) → FormatFeatureFlag.
+
+core {format feature sampled image} FormatFeatureFlag {FormatFeatureFlag of 1}.
+
+core {format feature storage image} FormatFeatureFlag {FormatFeatureFlag of 2}.
+
+core {format feature storage image atomic} FormatFeatureFlag {FormatFeatureFlag of 4}.
+
+core {format feature uniform texel buffer} FormatFeatureFlag {FormatFeatureFlag of 8}.
+
+core {format feature storage texel buffer} FormatFeatureFlag {FormatFeatureFlag of 16}.
+
+core {format feature storage texel buffer atomic} FormatFeatureFlag {FormatFeatureFlag of 32}.
+
+core {format feature vertex buffer} FormatFeatureFlag {FormatFeatureFlag of 64}.
+
+core {format feature color attachment} FormatFeatureFlag {FormatFeatureFlag of 128}.
+
+core {format feature color attachment blend} FormatFeatureFlag {FormatFeatureFlag of 256}.
+
+core {format feature depth stencil attachment} FormatFeatureFlag {FormatFeatureFlag of 512}.
+
+core {format feature blit src} FormatFeatureFlag {FormatFeatureFlag of 1024}.
+
+core {format feature blit dst} FormatFeatureFlag {FormatFeatureFlag of 2048}.
+
+core {format feature sampled image filter linear} FormatFeatureFlag {FormatFeatureFlag of 4096}.
+
+core {format feature transfer src} FormatFeatureFlag {FormatFeatureFlag of 16384}.
+
+core {format feature transfer dst} FormatFeatureFlag {FormatFeatureFlag of 32768}.
+
+core {format feature midpoint chroma samples} FormatFeatureFlag {FormatFeatureFlag of 131072}.
+
+core {format feature sampled image ycbcr conversion linear filter} FormatFeatureFlag {FormatFeatureFlag of 262144}.
+
+core {format feature sampled image ycbcr conversion separate reconstruction filter} FormatFeatureFlag {FormatFeatureFlag of 524288}.
+
+core {format feature sampled image ycbcr conversion chroma reconstruction explicit} FormatFeatureFlag {FormatFeatureFlag of 1048576}.
+
+core {
+  format feature sampled image ycbcr conversion chroma reconstruction explicit forceable
+} FormatFeatureFlag {FormatFeatureFlag of 2097152}.
+
+core {format feature disjoint} FormatFeatureFlag {FormatFeatureFlag of 4194304}.
+
+core {format feature cosited chroma samples} FormatFeatureFlag {FormatFeatureFlag of 8388608}.
+
+core {format feature sampled image filter minmax} FormatFeatureFlag {FormatFeatureFlag of 65536}.
+
+# VkImageType
+(natural32) → ImageType.
+
+core {image type1d} ImageType {ImageType of 0}.
+
+core {image type2d} ImageType {ImageType of 1}.
+
+core {image type3d} ImageType {ImageType of 2}.
+
+core {name of ImageType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_IMAGE_TYPE_1D"],
+    NamedNumber [$number 1, $name "VK_IMAGE_TYPE_2D"],
+    NamedNumber [$number 2, $name "VK_IMAGE_TYPE_3D"]
+  ]
+}.
+
+# VkImageTiling
+(natural32) → ImageTiling.
+
+core {image tiling optimal} ImageTiling {ImageTiling of 0}.
+
+core {image tiling linear} ImageTiling {ImageTiling of 1}.
+
+core {name of ImageTiling $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_IMAGE_TILING_OPTIMAL"],
+    NamedNumber [$number 1, $name "VK_IMAGE_TILING_LINEAR"]
+  ]
+}.
+
+# VkImageUsageFlagBits
+(natural32) → ImageUsageFlag.
+
+core {image usage transfer src} ImageUsageFlag {ImageUsageFlag of 1}.
+
+core {image usage transfer dst} ImageUsageFlag {ImageUsageFlag of 2}.
+
+core {image usage sampled} ImageUsageFlag {ImageUsageFlag of 4}.
+
+core {image usage storage} ImageUsageFlag {ImageUsageFlag of 8}.
+
+core {image usage color attachment} ImageUsageFlag {ImageUsageFlag of 16}.
+
+core {image usage depth stencil attachment} ImageUsageFlag {ImageUsageFlag of 32}.
+
+core {image usage transient attachment} ImageUsageFlag {ImageUsageFlag of 64}.
+
+core {image usage input attachment} ImageUsageFlag {ImageUsageFlag of 128}.
+
+# VkImageCreateFlagBits
+(natural32) → ImageCreateFlag.
+
+core {image create sparse binding} ImageCreateFlag {ImageCreateFlag of 1}.
+
+core {image create sparse residency} ImageCreateFlag {ImageCreateFlag of 2}.
+
+core {image create sparse aliased} ImageCreateFlag {ImageCreateFlag of 4}.
+
+core {image create mutable format} ImageCreateFlag {ImageCreateFlag of 8}.
+
+core {image create cube compatible} ImageCreateFlag {ImageCreateFlag of 16}.
+
+core {image create alias} ImageCreateFlag {ImageCreateFlag of 1024}.
+
+core {image create split instance bind regions} ImageCreateFlag {ImageCreateFlag of 64}.
+
+core {image create2d array compatible} ImageCreateFlag {ImageCreateFlag of 32}.
+
+core {image create block texel view compatible} ImageCreateFlag {ImageCreateFlag of 128}.
+
+core {image create extended usage} ImageCreateFlag {ImageCreateFlag of 256}.
+
+core {image create protected} ImageCreateFlag {ImageCreateFlag of 2048}.
+
+core {image create disjoint} ImageCreateFlag {ImageCreateFlag of 512}.
+
+# VkSampleCountFlagBits
+(natural32) → SampleCountFlag.
+
+core {sample count1} SampleCountFlag {SampleCountFlag of 1}.
+
+core {sample count2} SampleCountFlag {SampleCountFlag of 2}.
+
+core {sample count4} SampleCountFlag {SampleCountFlag of 4}.
+
+core {sample count8} SampleCountFlag {SampleCountFlag of 8}.
+
+core {sample count16} SampleCountFlag {SampleCountFlag of 16}.
+
+core {sample count32} SampleCountFlag {SampleCountFlag of 32}.
+
+core {sample count64} SampleCountFlag {SampleCountFlag of 64}.
+
+# VkPhysicalDeviceType
+(natural32) → PhysicalDeviceType.
+
+core {physical device type other} PhysicalDeviceType {PhysicalDeviceType of 0}.
+
+core {physical device type integrated gpu} PhysicalDeviceType {PhysicalDeviceType of 1}.
+
+core {physical device type discrete gpu} PhysicalDeviceType {PhysicalDeviceType of 2}.
+
+core {physical device type virtual gpu} PhysicalDeviceType {PhysicalDeviceType of 3}.
+
+core {physical device type cpu} PhysicalDeviceType {PhysicalDeviceType of 4}.
+
+core {name of PhysicalDeviceType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_PHYSICAL_DEVICE_TYPE_OTHER"],
+    NamedNumber [$number 1, $name "VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU"],
+    NamedNumber [$number 2, $name "VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU"],
+    NamedNumber [$number 3, $name "VK_PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU"],
+    NamedNumber [$number 4, $name "VK_PHYSICAL_DEVICE_TYPE_CPU"]
+  ]
+}.
+
+# VkQueueFlagBits
+(natural32) → QueueFlag.
+
+core {queue graphics} QueueFlag {QueueFlag of 1}.
+
+core {queue compute} QueueFlag {QueueFlag of 2}.
+
+core {queue transfer} QueueFlag {QueueFlag of 4}.
+
+core {queue sparse binding} QueueFlag {QueueFlag of 8}.
+
+core {queue protected} QueueFlag {QueueFlag of 16}.
+
+# VkMemoryPropertyFlagBits
+(natural32) → MemoryPropertyFlag.
+
+core {memory property device local} MemoryPropertyFlag {MemoryPropertyFlag of 1}.
+
+core {memory property host visible} MemoryPropertyFlag {MemoryPropertyFlag of 2}.
+
+core {memory property host coherent} MemoryPropertyFlag {MemoryPropertyFlag of 4}.
+
+core {memory property host cached} MemoryPropertyFlag {MemoryPropertyFlag of 8}.
+
+core {memory property lazily allocated} MemoryPropertyFlag {MemoryPropertyFlag of 16}.
+
+core {memory property protected} MemoryPropertyFlag {MemoryPropertyFlag of 32}.
+
+# VkMemoryHeapFlagBits
+(natural32) → MemoryHeapFlag.
+
+core {memory heap device local} MemoryHeapFlag {MemoryHeapFlag of 1}.
+
+core {memory heap multi instance} MemoryHeapFlag {MemoryHeapFlag of 2}.
+
+# VkDeviceQueueCreateFlagBits
+(natural32) → DeviceQueueCreateFlag.
+
+core {device queue create protected} DeviceQueueCreateFlag {DeviceQueueCreateFlag of 1}.
+
+# VkPipelineStageFlagBits
+(natural32) → PipelineStageFlag.
+
+core {pipeline stage top of pipe} PipelineStageFlag {PipelineStageFlag of 1}.
+
+core {pipeline stage draw indirect} PipelineStageFlag {PipelineStageFlag of 2}.
+
+core {pipeline stage vertex input} PipelineStageFlag {PipelineStageFlag of 4}.
+
+core {pipeline stage vertex shader} PipelineStageFlag {PipelineStageFlag of 8}.
+
+core {pipeline stage tessellation control shader} PipelineStageFlag {PipelineStageFlag of 16}.
+
+core {pipeline stage tessellation evaluation shader} PipelineStageFlag {PipelineStageFlag of 32}.
+
+core {pipeline stage geometry shader} PipelineStageFlag {PipelineStageFlag of 64}.
+
+core {pipeline stage fragment shader} PipelineStageFlag {PipelineStageFlag of 128}.
+
+core {pipeline stage early fragment tests} PipelineStageFlag {PipelineStageFlag of 256}.
+
+core {pipeline stage late fragment tests} PipelineStageFlag {PipelineStageFlag of 512}.
+
+core {pipeline stage color attachment output} PipelineStageFlag {PipelineStageFlag of 1024}.
+
+core {pipeline stage compute shader} PipelineStageFlag {PipelineStageFlag of 2048}.
+
+core {pipeline stage transfer} PipelineStageFlag {PipelineStageFlag of 4096}.
+
+core {pipeline stage bottom of pipe} PipelineStageFlag {PipelineStageFlag of 8192}.
+
+core {pipeline stage host} PipelineStageFlag {PipelineStageFlag of 16384}.
+
+core {pipeline stage all graphics} PipelineStageFlag {PipelineStageFlag of 32768}.
+
+core {pipeline stage all commands} PipelineStageFlag {PipelineStageFlag of 65536}.
+
+core {pipeline stage none} PipelineStageFlag {PipelineStageFlag of 0}.
+
+# VkImageAspectFlagBits
+(natural32) → ImageAspectFlag.
+
+core {image aspect color} ImageAspectFlag {ImageAspectFlag of 1}.
+
+core {image aspect depth} ImageAspectFlag {ImageAspectFlag of 2}.
+
+core {image aspect stencil} ImageAspectFlag {ImageAspectFlag of 4}.
+
+core {image aspect metadata} ImageAspectFlag {ImageAspectFlag of 8}.
+
+core {image aspect plane0} ImageAspectFlag {ImageAspectFlag of 16}.
+
+core {image aspect plane1} ImageAspectFlag {ImageAspectFlag of 32}.
+
+core {image aspect plane2} ImageAspectFlag {ImageAspectFlag of 64}.
+
+core {image aspect none} ImageAspectFlag {ImageAspectFlag of 0}.
+
+# VkSparseImageFormatFlagBits
+(natural32) → SparseImageFormatFlag.
+
+core {sparse image format single miptail} SparseImageFormatFlag {SparseImageFormatFlag of 1}.
+
+core {sparse image format aligned mip size} SparseImageFormatFlag {SparseImageFormatFlag of 2}.
+
+core {sparse image format nonstandard block size} SparseImageFormatFlag {SparseImageFormatFlag of 4}.
+
+# VkSparseMemoryBindFlagBits
+(natural32) → SparseMemoryBindFlag.
+
+core {sparse memory bind metadata} SparseMemoryBindFlag {SparseMemoryBindFlag of 1}.
+
+# VkFenceCreateFlagBits
+(natural32) → FenceCreateFlag.
+
+core {fence create signaled} FenceCreateFlag {FenceCreateFlag of 1}.
+
+# VkEventCreateFlagBits
+(natural32) → EventCreateFlag.
+
+core {event create device only} EventCreateFlag {EventCreateFlag of 1}.
+
+# VkQueryType
+(natural32) → QueryType.
+
+core {query type occlusion} QueryType {QueryType of 0}.
+
+core {query type pipeline statistics} QueryType {QueryType of 1}.
+
+core {query type timestamp} QueryType {QueryType of 2}.
+
+core {name of QueryType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_QUERY_TYPE_OCCLUSION"],
+    NamedNumber [$number 1, $name "VK_QUERY_TYPE_PIPELINE_STATISTICS"],
+    NamedNumber [$number 2, $name "VK_QUERY_TYPE_TIMESTAMP"]
+  ]
+}.
+
+# VkQueryPipelineStatisticFlagBits
+(natural32) → QueryPipelineStatisticFlag.
+
+core {query pipeline statistic input assembly vertices} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 1}.
+
+core {query pipeline statistic input assembly primitives} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 2}.
+
+core {query pipeline statistic vertex shader invocations} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 4}.
+
+core {query pipeline statistic geometry shader invocations} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 8}.
+
+core {query pipeline statistic geometry shader primitives} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 16}.
+
+core {query pipeline statistic clipping invocations} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 32}.
+
+core {query pipeline statistic clipping primitives} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 64}.
+
+core {query pipeline statistic fragment shader invocations} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 128}.
+
+core {query pipeline statistic tessellation control shader patches} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 256}.
+
+core {query pipeline statistic tessellation evaluation shader invocations} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 512}.
+
+core {query pipeline statistic compute shader invocations} QueryPipelineStatisticFlag {QueryPipelineStatisticFlag of 1024}.
+
+# VkQueryResultFlagBits
+(natural32) → QueryResultFlag.
+
+core {query result64} QueryResultFlag {QueryResultFlag of 1}.
+
+core {query result wait} QueryResultFlag {QueryResultFlag of 2}.
+
+core {query result with availability} QueryResultFlag {QueryResultFlag of 4}.
+
+core {query result partial} QueryResultFlag {QueryResultFlag of 8}.
+
+# VkBufferCreateFlagBits
+(natural32) → BufferCreateFlag.
+
+core {buffer create sparse binding} BufferCreateFlag {BufferCreateFlag of 1}.
+
+core {buffer create sparse residency} BufferCreateFlag {BufferCreateFlag of 2}.
+
+core {buffer create sparse aliased} BufferCreateFlag {BufferCreateFlag of 4}.
+
+core {buffer create protected} BufferCreateFlag {BufferCreateFlag of 8}.
+
+core {buffer create device address capture replay} BufferCreateFlag {BufferCreateFlag of 16}.
+
+# VkBufferUsageFlagBits
+(natural32) → BufferUsageFlag.
+
+core {buffer usage transfer src} BufferUsageFlag {BufferUsageFlag of 1}.
+
+core {buffer usage transfer dst} BufferUsageFlag {BufferUsageFlag of 2}.
+
+core {buffer usage uniform texel buffer} BufferUsageFlag {BufferUsageFlag of 4}.
+
+core {buffer usage storage texel buffer} BufferUsageFlag {BufferUsageFlag of 8}.
+
+core {buffer usage uniform buffer} BufferUsageFlag {BufferUsageFlag of 16}.
+
+core {buffer usage storage buffer} BufferUsageFlag {BufferUsageFlag of 32}.
+
+core {buffer usage index buffer} BufferUsageFlag {BufferUsageFlag of 64}.
+
+core {buffer usage vertex buffer} BufferUsageFlag {BufferUsageFlag of 128}.
+
+core {buffer usage indirect buffer} BufferUsageFlag {BufferUsageFlag of 256}.
+
+core {buffer usage shader device address} BufferUsageFlag {BufferUsageFlag of 131072}.
+
+# VkSharingMode
+(natural32) → SharingMode.
+
+core {sharing mode exclusive} SharingMode {SharingMode of 0}.
+
+core {sharing mode concurrent} SharingMode {SharingMode of 1}.
+
+core {name of SharingMode $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SHARING_MODE_EXCLUSIVE"],
+    NamedNumber [$number 1, $name "VK_SHARING_MODE_CONCURRENT"]
+  ]
+}.
+
+# VkImageLayout
+(natural32) → ImageLayout.
+
+core {image layout undefined} ImageLayout {ImageLayout of 0}.
+
+core {image layout general} ImageLayout {ImageLayout of 1}.
+
+core {image layout color attachment optimal} ImageLayout {ImageLayout of 2}.
+
+core {image layout depth stencil attachment optimal} ImageLayout {ImageLayout of 3}.
+
+core {image layout depth stencil read only optimal} ImageLayout {ImageLayout of 4}.
+
+core {image layout shader read only optimal} ImageLayout {ImageLayout of 5}.
+
+core {image layout transfer src optimal} ImageLayout {ImageLayout of 6}.
+
+core {image layout transfer dst optimal} ImageLayout {ImageLayout of 7}.
+
+core {image layout preinitialized} ImageLayout {ImageLayout of 8}.
+
+core {image layout depth read only stencil attachment optimal} ImageLayout {ImageLayout of 1000117000}.
+
+core {image layout depth attachment stencil read only optimal} ImageLayout {ImageLayout of 1000117001}.
+
+core {image layout depth attachment optimal} ImageLayout {ImageLayout of 1000241000}.
+
+core {image layout depth read only optimal} ImageLayout {ImageLayout of 1000241001}.
+
+core {image layout stencil attachment optimal} ImageLayout {ImageLayout of 1000241002}.
+
+core {image layout stencil read only optimal} ImageLayout {ImageLayout of 1000241003}.
+
+core {image layout read only optimal} ImageLayout {ImageLayout of 1000314000}.
+
+core {image layout attachment optimal} ImageLayout {ImageLayout of 1000314001}.
+
+core {image layout present src} ImageLayout {ImageLayout of 1000001002}.
+
+core {name of ImageLayout $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_IMAGE_LAYOUT_UNDEFINED"],
+    NamedNumber [$number 1, $name "VK_IMAGE_LAYOUT_GENERAL"],
+    NamedNumber [$number 2, $name "VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL"],
+    NamedNumber [$number 3, $name "VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL"],
+    NamedNumber [$number 4, $name "VK_IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL"],
+    NamedNumber [$number 5, $name "VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL"],
+    NamedNumber [$number 6, $name "VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL"],
+    NamedNumber [$number 7, $name "VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL"],
+    NamedNumber [$number 8, $name "VK_IMAGE_LAYOUT_PREINITIALIZED"],
+    NamedNumber [
+      $number 1000117000,
+      $name "VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL"
+    ],
+    NamedNumber [
+      $number 1000117001,
+      $name "VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL"
+    ],
+    NamedNumber [$number 1000241000, $name "VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL"],
+    NamedNumber [$number 1000241001, $name "VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL"],
+    NamedNumber [$number 1000241002, $name "VK_IMAGE_LAYOUT_STENCIL_ATTACHMENT_OPTIMAL"],
+    NamedNumber [$number 1000241003, $name "VK_IMAGE_LAYOUT_STENCIL_READ_ONLY_OPTIMAL"],
+    NamedNumber [$number 1000314000, $name "VK_IMAGE_LAYOUT_READ_ONLY_OPTIMAL"],
+    NamedNumber [$number 1000314001, $name "VK_IMAGE_LAYOUT_ATTACHMENT_OPTIMAL"],
+    NamedNumber [$number 1000001002, $name "VK_IMAGE_LAYOUT_PRESENT_SRC_KHR"]
+  ]
+}.
+
+# VkImageViewType
+(natural32) → ImageViewType.
+
+core {image view type1d} ImageViewType {ImageViewType of 0}.
+
+core {image view type2d} ImageViewType {ImageViewType of 1}.
+
+core {image view type3d} ImageViewType {ImageViewType of 2}.
+
+core {image view type cube} ImageViewType {ImageViewType of 3}.
+
+core {image view type1d array} ImageViewType {ImageViewType of 4}.
+
+core {image view type2d array} ImageViewType {ImageViewType of 5}.
+
+core {image view type cube array} ImageViewType {ImageViewType of 6}.
+
+core {name of ImageViewType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_IMAGE_VIEW_TYPE_1D"],
+    NamedNumber [$number 1, $name "VK_IMAGE_VIEW_TYPE_2D"],
+    NamedNumber [$number 2, $name "VK_IMAGE_VIEW_TYPE_3D"],
+    NamedNumber [$number 3, $name "VK_IMAGE_VIEW_TYPE_CUBE"],
+    NamedNumber [$number 4, $name "VK_IMAGE_VIEW_TYPE_1D_ARRAY"],
+    NamedNumber [$number 5, $name "VK_IMAGE_VIEW_TYPE_2D_ARRAY"],
+    NamedNumber [$number 6, $name "VK_IMAGE_VIEW_TYPE_CUBE_ARRAY"]
+  ]
+}.
+
+# VkComponentSwizzle
+(natural32) → ComponentSwizzle.
+
+core {component swizzle identity} ComponentSwizzle {ComponentSwizzle of 0}.
+
+core {component swizzle zero} ComponentSwizzle {ComponentSwizzle of 1}.
+
+core {component swizzle one} ComponentSwizzle {ComponentSwizzle of 2}.
+
+core {component swizzle r} ComponentSwizzle {ComponentSwizzle of 3}.
+
+core {component swizzle g} ComponentSwizzle {ComponentSwizzle of 4}.
+
+core {component swizzle b} ComponentSwizzle {ComponentSwizzle of 5}.
+
+core {component swizzle a} ComponentSwizzle {ComponentSwizzle of 6}.
+
+core {name of ComponentSwizzle $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_COMPONENT_SWIZZLE_IDENTITY"],
+    NamedNumber [$number 1, $name "VK_COMPONENT_SWIZZLE_ZERO"],
+    NamedNumber [$number 2, $name "VK_COMPONENT_SWIZZLE_ONE"],
+    NamedNumber [$number 3, $name "VK_COMPONENT_SWIZZLE_R"],
+    NamedNumber [$number 4, $name "VK_COMPONENT_SWIZZLE_G"],
+    NamedNumber [$number 5, $name "VK_COMPONENT_SWIZZLE_B"],
+    NamedNumber [$number 6, $name "VK_COMPONENT_SWIZZLE_A"]
+  ]
+}.
+
+# VkPipelineCacheCreateFlagBits
+(natural32) → PipelineCacheCreateFlag.
+
+core {pipeline cache create externally synchronized} PipelineCacheCreateFlag {PipelineCacheCreateFlag of 1}.
+
+# VkPipelineCreateFlagBits
+(natural32) → PipelineCreateFlag.
+
+core {pipeline create disable optimization} PipelineCreateFlag {PipelineCreateFlag of 1}.
+
+core {pipeline create allow derivatives} PipelineCreateFlag {PipelineCreateFlag of 2}.
+
+core {pipeline create derivative} PipelineCreateFlag {PipelineCreateFlag of 4}.
+
+core {pipeline create view index from device index} PipelineCreateFlag {PipelineCreateFlag of 8}.
+
+core {pipeline create dispatch base} PipelineCreateFlag {PipelineCreateFlag of 16}.
+
+core {pipeline create fail on pipeline compile required} PipelineCreateFlag {PipelineCreateFlag of 256}.
+
+core {pipeline create early return on failure} PipelineCreateFlag {PipelineCreateFlag of 512}.
+
+# VkPipelineShaderStageCreateFlagBits
+(natural32) → PipelineShaderStageCreateFlag.
+
+core {pipeline shader stage create allow varying subgroup size} PipelineShaderStageCreateFlag {PipelineShaderStageCreateFlag of 1}.
+
+core {pipeline shader stage create require full subgroups} PipelineShaderStageCreateFlag {PipelineShaderStageCreateFlag of 2}.
+
+# VkShaderStageFlagBits
+(natural32) → ShaderStageFlag.
+
+core {shader stage vertex} ShaderStageFlag {ShaderStageFlag of 1}.
+
+core {shader stage tessellation control} ShaderStageFlag {ShaderStageFlag of 2}.
+
+core {shader stage tessellation evaluation} ShaderStageFlag {ShaderStageFlag of 4}.
+
+core {shader stage geometry} ShaderStageFlag {ShaderStageFlag of 8}.
+
+core {shader stage fragment} ShaderStageFlag {ShaderStageFlag of 16}.
+
+core {shader stage compute} ShaderStageFlag {ShaderStageFlag of 32}.
+
+core {shader stage all graphics} ShaderStageFlag {ShaderStageFlag of 31}.
+
+core {shader stage all} ShaderStageFlag {ShaderStageFlag of 2147483647}.
+
+# VkVertexInputRate
+(natural32) → VertexInputRate.
+
+core {vertex input rate vertex} VertexInputRate {VertexInputRate of 0}.
+
+core {vertex input rate instance} VertexInputRate {VertexInputRate of 1}.
+
+core {name of VertexInputRate $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_VERTEX_INPUT_RATE_VERTEX"],
+    NamedNumber [$number 1, $name "VK_VERTEX_INPUT_RATE_INSTANCE"]
+  ]
+}.
+
+# VkPrimitiveTopology
+(natural32) → PrimitiveTopology.
+
+core {primitive topology point list} PrimitiveTopology {PrimitiveTopology of 0}.
+
+core {primitive topology line list} PrimitiveTopology {PrimitiveTopology of 1}.
+
+core {primitive topology line strip} PrimitiveTopology {PrimitiveTopology of 2}.
+
+core {primitive topology triangle list} PrimitiveTopology {PrimitiveTopology of 3}.
+
+core {primitive topology triangle strip} PrimitiveTopology {PrimitiveTopology of 4}.
+
+core {primitive topology triangle fan} PrimitiveTopology {PrimitiveTopology of 5}.
+
+core {primitive topology line list with adjacency} PrimitiveTopology {PrimitiveTopology of 6}.
+
+core {primitive topology line strip with adjacency} PrimitiveTopology {PrimitiveTopology of 7}.
+
+core {primitive topology triangle list with adjacency} PrimitiveTopology {PrimitiveTopology of 8}.
+
+core {primitive topology triangle strip with adjacency} PrimitiveTopology {PrimitiveTopology of 9}.
+
+core {primitive topology patch list} PrimitiveTopology {PrimitiveTopology of 10}.
+
+core {name of PrimitiveTopology $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_PRIMITIVE_TOPOLOGY_POINT_LIST"],
+    NamedNumber [$number 1, $name "VK_PRIMITIVE_TOPOLOGY_LINE_LIST"],
+    NamedNumber [$number 2, $name "VK_PRIMITIVE_TOPOLOGY_LINE_STRIP"],
+    NamedNumber [$number 3, $name "VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST"],
+    NamedNumber [$number 4, $name "VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP"],
+    NamedNumber [$number 5, $name "VK_PRIMITIVE_TOPOLOGY_TRIANGLE_FAN"],
+    NamedNumber [$number 6, $name "VK_PRIMITIVE_TOPOLOGY_LINE_LIST_WITH_ADJACENCY"],
+    NamedNumber [$number 7, $name "VK_PRIMITIVE_TOPOLOGY_LINE_STRIP_WITH_ADJACENCY"],
+    NamedNumber [$number 8, $name "VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST_WITH_ADJACENCY"],
+    NamedNumber [$number 9, $name "VK_PRIMITIVE_TOPOLOGY_TRIANGLE_STRIP_WITH_ADJACENCY"],
+    NamedNumber [$number 10, $name "VK_PRIMITIVE_TOPOLOGY_PATCH_LIST"]
+  ]
+}.
+
+# VkPolygonMode
+(natural32) → PolygonMode.
+
+core {polygon mode fill} PolygonMode {PolygonMode of 0}.
+
+core {polygon mode line} PolygonMode {PolygonMode of 1}.
+
+core {polygon mode point} PolygonMode {PolygonMode of 2}.
+
+core {name of PolygonMode $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_POLYGON_MODE_FILL"],
+    NamedNumber [$number 1, $name "VK_POLYGON_MODE_LINE"],
+    NamedNumber [$number 2, $name "VK_POLYGON_MODE_POINT"]
+  ]
+}.
+
+# VkCullModeFlagBits
+(natural32) → CullModeFlag.
+
+core {cull mode none} CullModeFlag {CullModeFlag of 0}.
+
+core {cull mode front} CullModeFlag {CullModeFlag of 1}.
+
+core {cull mode back} CullModeFlag {CullModeFlag of 2}.
+
+core {cull mode front and back} CullModeFlag {CullModeFlag of 3}.
+
+# VkFrontFace
+(natural32) → FrontFace.
+
+core {front face counter clockwise} FrontFace {FrontFace of 0}.
+
+core {front face clockwise} FrontFace {FrontFace of 1}.
+
+core {name of FrontFace $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_FRONT_FACE_COUNTER_CLOCKWISE"],
+    NamedNumber [$number 1, $name "VK_FRONT_FACE_CLOCKWISE"]
+  ]
+}.
+
+# VkCompareOp
+(natural32) → CompareOp.
+
+core {compare op never} CompareOp {CompareOp of 0}.
+
+core {compare op less} CompareOp {CompareOp of 1}.
+
+core {compare op equal} CompareOp {CompareOp of 2}.
+
+core {compare op less or equal} CompareOp {CompareOp of 3}.
+
+core {compare op greater} CompareOp {CompareOp of 4}.
+
+core {compare op not equal} CompareOp {CompareOp of 5}.
+
+core {compare op greater or equal} CompareOp {CompareOp of 6}.
+
+core {compare op always} CompareOp {CompareOp of 7}.
+
+core {name of CompareOp $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_COMPARE_OP_NEVER"],
+    NamedNumber [$number 1, $name "VK_COMPARE_OP_LESS"],
+    NamedNumber [$number 2, $name "VK_COMPARE_OP_EQUAL"],
+    NamedNumber [$number 3, $name "VK_COMPARE_OP_LESS_OR_EQUAL"],
+    NamedNumber [$number 4, $name "VK_COMPARE_OP_GREATER"],
+    NamedNumber [$number 5, $name "VK_COMPARE_OP_NOT_EQUAL"],
+    NamedNumber [$number 6, $name "VK_COMPARE_OP_GREATER_OR_EQUAL"],
+    NamedNumber [$number 7, $name "VK_COMPARE_OP_ALWAYS"]
+  ]
+}.
+
+# VkStencilOp
+(natural32) → StencilOp.
+
+core {stencil op keep} StencilOp {StencilOp of 0}.
+
+core {stencil op zero} StencilOp {StencilOp of 1}.
+
+core {stencil op replace} StencilOp {StencilOp of 2}.
+
+core {stencil op increment and clamp} StencilOp {StencilOp of 3}.
+
+core {stencil op decrement and clamp} StencilOp {StencilOp of 4}.
+
+core {stencil op invert} StencilOp {StencilOp of 5}.
+
+core {stencil op increment and wrap} StencilOp {StencilOp of 6}.
+
+core {stencil op decrement and wrap} StencilOp {StencilOp of 7}.
+
+core {name of StencilOp $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_STENCIL_OP_KEEP"],
+    NamedNumber [$number 1, $name "VK_STENCIL_OP_ZERO"],
+    NamedNumber [$number 2, $name "VK_STENCIL_OP_REPLACE"],
+    NamedNumber [$number 3, $name "VK_STENCIL_OP_INCREMENT_AND_CLAMP"],
+    NamedNumber [$number 4, $name "VK_STENCIL_OP_DECREMENT_AND_CLAMP"],
+    NamedNumber [$number 5, $name "VK_STENCIL_OP_INVERT"],
+    NamedNumber [$number 6, $name "VK_STENCIL_OP_INCREMENT_AND_WRAP"],
+    NamedNumber [$number 7, $name "VK_STENCIL_OP_DECREMENT_AND_WRAP"]
+  ]
+}.
+
+# VkLogicOp
+(natural32) → LogicOp.
+
+core {logic op clear} LogicOp {LogicOp of 0}.
+
+core {logic op and} LogicOp {LogicOp of 1}.
+
+core {logic op and reverse} LogicOp {LogicOp of 2}.
+
+core {logic op copy} LogicOp {LogicOp of 3}.
+
+core {logic op and inverted} LogicOp {LogicOp of 4}.
+
+core {logic op no op} LogicOp {LogicOp of 5}.
+
+core {logic op xor} LogicOp {LogicOp of 6}.
+
+core {logic op or} LogicOp {LogicOp of 7}.
+
+core {logic op nor} LogicOp {LogicOp of 8}.
+
+core {logic op equivalent} LogicOp {LogicOp of 9}.
+
+core {logic op invert} LogicOp {LogicOp of 10}.
+
+core {logic op or reverse} LogicOp {LogicOp of 11}.
+
+core {logic op copy inverted} LogicOp {LogicOp of 12}.
+
+core {logic op or inverted} LogicOp {LogicOp of 13}.
+
+core {logic op nand} LogicOp {LogicOp of 14}.
+
+core {logic op set} LogicOp {LogicOp of 15}.
+
+core {name of LogicOp $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_LOGIC_OP_CLEAR"],
+    NamedNumber [$number 1, $name "VK_LOGIC_OP_AND"],
+    NamedNumber [$number 2, $name "VK_LOGIC_OP_AND_REVERSE"],
+    NamedNumber [$number 3, $name "VK_LOGIC_OP_COPY"],
+    NamedNumber [$number 4, $name "VK_LOGIC_OP_AND_INVERTED"],
+    NamedNumber [$number 5, $name "VK_LOGIC_OP_NO_OP"],
+    NamedNumber [$number 6, $name "VK_LOGIC_OP_XOR"],
+    NamedNumber [$number 7, $name "VK_LOGIC_OP_OR"],
+    NamedNumber [$number 8, $name "VK_LOGIC_OP_NOR"],
+    NamedNumber [$number 9, $name "VK_LOGIC_OP_EQUIVALENT"],
+    NamedNumber [$number 10, $name "VK_LOGIC_OP_INVERT"],
+    NamedNumber [$number 11, $name "VK_LOGIC_OP_OR_REVERSE"],
+    NamedNumber [$number 12, $name "VK_LOGIC_OP_COPY_INVERTED"],
+    NamedNumber [$number 13, $name "VK_LOGIC_OP_OR_INVERTED"],
+    NamedNumber [$number 14, $name "VK_LOGIC_OP_NAND"],
+    NamedNumber [$number 15, $name "VK_LOGIC_OP_SET"]
+  ]
+}.
+
+# VkBlendFactor
+(natural32) → BlendFactor.
+
+core {blend factor zero} BlendFactor {BlendFactor of 0}.
+
+core {blend factor one} BlendFactor {BlendFactor of 1}.
+
+core {blend factor src color} BlendFactor {BlendFactor of 2}.
+
+core {blend factor one minus src color} BlendFactor {BlendFactor of 3}.
+
+core {blend factor dst color} BlendFactor {BlendFactor of 4}.
+
+core {blend factor one minus dst color} BlendFactor {BlendFactor of 5}.
+
+core {blend factor src alpha} BlendFactor {BlendFactor of 6}.
+
+core {blend factor one minus src alpha} BlendFactor {BlendFactor of 7}.
+
+core {blend factor dst alpha} BlendFactor {BlendFactor of 8}.
+
+core {blend factor one minus dst alpha} BlendFactor {BlendFactor of 9}.
+
+core {blend factor constant color} BlendFactor {BlendFactor of 10}.
+
+core {blend factor one minus constant color} BlendFactor {BlendFactor of 11}.
+
+core {blend factor constant alpha} BlendFactor {BlendFactor of 12}.
+
+core {blend factor one minus constant alpha} BlendFactor {BlendFactor of 13}.
+
+core {blend factor src alpha saturate} BlendFactor {BlendFactor of 14}.
+
+core {blend factor src1 color} BlendFactor {BlendFactor of 15}.
+
+core {blend factor one minus src1 color} BlendFactor {BlendFactor of 16}.
+
+core {blend factor src1 alpha} BlendFactor {BlendFactor of 17}.
+
+core {blend factor one minus src1 alpha} BlendFactor {BlendFactor of 18}.
+
+core {name of BlendFactor $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_BLEND_FACTOR_ZERO"],
+    NamedNumber [$number 1, $name "VK_BLEND_FACTOR_ONE"],
+    NamedNumber [$number 2, $name "VK_BLEND_FACTOR_SRC_COLOR"],
+    NamedNumber [$number 3, $name "VK_BLEND_FACTOR_ONE_MINUS_SRC_COLOR"],
+    NamedNumber [$number 4, $name "VK_BLEND_FACTOR_DST_COLOR"],
+    NamedNumber [$number 5, $name "VK_BLEND_FACTOR_ONE_MINUS_DST_COLOR"],
+    NamedNumber [$number 6, $name "VK_BLEND_FACTOR_SRC_ALPHA"],
+    NamedNumber [$number 7, $name "VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA"],
+    NamedNumber [$number 8, $name "VK_BLEND_FACTOR_DST_ALPHA"],
+    NamedNumber [$number 9, $name "VK_BLEND_FACTOR_ONE_MINUS_DST_ALPHA"],
+    NamedNumber [$number 10, $name "VK_BLEND_FACTOR_CONSTANT_COLOR"],
+    NamedNumber [$number 11, $name "VK_BLEND_FACTOR_ONE_MINUS_CONSTANT_COLOR"],
+    NamedNumber [$number 12, $name "VK_BLEND_FACTOR_CONSTANT_ALPHA"],
+    NamedNumber [$number 13, $name "VK_BLEND_FACTOR_ONE_MINUS_CONSTANT_ALPHA"],
+    NamedNumber [$number 14, $name "VK_BLEND_FACTOR_SRC_ALPHA_SATURATE"],
+    NamedNumber [$number 15, $name "VK_BLEND_FACTOR_SRC1_COLOR"],
+    NamedNumber [$number 16, $name "VK_BLEND_FACTOR_ONE_MINUS_SRC1_COLOR"],
+    NamedNumber [$number 17, $name "VK_BLEND_FACTOR_SRC1_ALPHA"],
+    NamedNumber [$number 18, $name "VK_BLEND_FACTOR_ONE_MINUS_SRC1_ALPHA"]
+  ]
+}.
+
+# VkBlendOp
+(natural32) → BlendOp.
+
+core {blend op add} BlendOp {BlendOp of 0}.
+
+core {blend op subtract} BlendOp {BlendOp of 1}.
+
+core {blend op reverse subtract} BlendOp {BlendOp of 2}.
+
+core {blend op min} BlendOp {BlendOp of 3}.
+
+core {blend op max} BlendOp {BlendOp of 4}.
+
+core {name of BlendOp $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_BLEND_OP_ADD"],
+    NamedNumber [$number 1, $name "VK_BLEND_OP_SUBTRACT"],
+    NamedNumber [$number 2, $name "VK_BLEND_OP_REVERSE_SUBTRACT"],
+    NamedNumber [$number 3, $name "VK_BLEND_OP_MIN"],
+    NamedNumber [$number 4, $name "VK_BLEND_OP_MAX"]
+  ]
+}.
+
+# VkColorComponentFlagBits
+(natural32) → ColorComponentFlag.
+
+core {color component r} ColorComponentFlag {ColorComponentFlag of 1}.
+
+core {color component g} ColorComponentFlag {ColorComponentFlag of 2}.
+
+core {color component b} ColorComponentFlag {ColorComponentFlag of 4}.
+
+core {color component a} ColorComponentFlag {ColorComponentFlag of 8}.
+
+# VkDynamicState
+(natural32) → DynamicState.
+
+core {dynamic state viewport} DynamicState {DynamicState of 0}.
+
+core {dynamic state scissor} DynamicState {DynamicState of 1}.
+
+core {dynamic state line width} DynamicState {DynamicState of 2}.
+
+core {dynamic state depth bias} DynamicState {DynamicState of 3}.
+
+core {dynamic state blend constants} DynamicState {DynamicState of 4}.
+
+core {dynamic state depth bounds} DynamicState {DynamicState of 5}.
+
+core {dynamic state stencil compare mask} DynamicState {DynamicState of 6}.
+
+core {dynamic state stencil write mask} DynamicState {DynamicState of 7}.
+
+core {dynamic state stencil reference} DynamicState {DynamicState of 8}.
+
+core {dynamic state cull mode} DynamicState {DynamicState of 1000267000}.
+
+core {dynamic state front face} DynamicState {DynamicState of 1000267001}.
+
+core {dynamic state primitive topology} DynamicState {DynamicState of 1000267002}.
+
+core {dynamic state viewport with count} DynamicState {DynamicState of 1000267003}.
+
+core {dynamic state scissor with count} DynamicState {DynamicState of 1000267004}.
+
+core {dynamic state vertex input binding stride} DynamicState {DynamicState of 1000267005}.
+
+core {dynamic state depth test enable} DynamicState {DynamicState of 1000267006}.
+
+core {dynamic state depth write enable} DynamicState {DynamicState of 1000267007}.
+
+core {dynamic state depth compare op} DynamicState {DynamicState of 1000267008}.
+
+core {dynamic state depth bounds test enable} DynamicState {DynamicState of 1000267009}.
+
+core {dynamic state stencil test enable} DynamicState {DynamicState of 1000267010}.
+
+core {dynamic state stencil op} DynamicState {DynamicState of 1000267011}.
+
+core {dynamic state rasterizer discard enable} DynamicState {DynamicState of 1000377001}.
+
+core {dynamic state depth bias enable} DynamicState {DynamicState of 1000377002}.
+
+core {dynamic state primitive restart enable} DynamicState {DynamicState of 1000377004}.
+
+core {name of DynamicState $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_DYNAMIC_STATE_VIEWPORT"],
+    NamedNumber [$number 1, $name "VK_DYNAMIC_STATE_SCISSOR"],
+    NamedNumber [$number 2, $name "VK_DYNAMIC_STATE_LINE_WIDTH"],
+    NamedNumber [$number 3, $name "VK_DYNAMIC_STATE_DEPTH_BIAS"],
+    NamedNumber [$number 4, $name "VK_DYNAMIC_STATE_BLEND_CONSTANTS"],
+    NamedNumber [$number 5, $name "VK_DYNAMIC_STATE_DEPTH_BOUNDS"],
+    NamedNumber [$number 6, $name "VK_DYNAMIC_STATE_STENCIL_COMPARE_MASK"],
+    NamedNumber [$number 7, $name "VK_DYNAMIC_STATE_STENCIL_WRITE_MASK"],
+    NamedNumber [$number 8, $name "VK_DYNAMIC_STATE_STENCIL_REFERENCE"],
+    NamedNumber [$number 1000267000, $name "VK_DYNAMIC_STATE_CULL_MODE"],
+    NamedNumber [$number 1000267001, $name "VK_DYNAMIC_STATE_FRONT_FACE"],
+    NamedNumber [$number 1000267002, $name "VK_DYNAMIC_STATE_PRIMITIVE_TOPOLOGY"],
+    NamedNumber [$number 1000267003, $name "VK_DYNAMIC_STATE_VIEWPORT_WITH_COUNT"],
+    NamedNumber [$number 1000267004, $name "VK_DYNAMIC_STATE_SCISSOR_WITH_COUNT"],
+    NamedNumber [$number 1000267005, $name "VK_DYNAMIC_STATE_VERTEX_INPUT_BINDING_STRIDE"],
+    NamedNumber [$number 1000267006, $name "VK_DYNAMIC_STATE_DEPTH_TEST_ENABLE"],
+    NamedNumber [$number 1000267007, $name "VK_DYNAMIC_STATE_DEPTH_WRITE_ENABLE"],
+    NamedNumber [$number 1000267008, $name "VK_DYNAMIC_STATE_DEPTH_COMPARE_OP"],
+    NamedNumber [$number 1000267009, $name "VK_DYNAMIC_STATE_DEPTH_BOUNDS_TEST_ENABLE"],
+    NamedNumber [$number 1000267010, $name "VK_DYNAMIC_STATE_STENCIL_TEST_ENABLE"],
+    NamedNumber [$number 1000267011, $name "VK_DYNAMIC_STATE_STENCIL_OP"],
+    NamedNumber [$number 1000377001, $name "VK_DYNAMIC_STATE_RASTERIZER_DISCARD_ENABLE"],
+    NamedNumber [$number 1000377002, $name "VK_DYNAMIC_STATE_DEPTH_BIAS_ENABLE"],
+    NamedNumber [$number 1000377004, $name "VK_DYNAMIC_STATE_PRIMITIVE_RESTART_ENABLE"]
+  ]
+}.
+
+# VkFilter
+(natural32) → Filter.
+
+core {filter nearest} Filter {Filter of 0}.
+
+core {filter linear} Filter {Filter of 1}.
+
+core {name of Filter $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_FILTER_NEAREST"],
+    NamedNumber [$number 1, $name "VK_FILTER_LINEAR"]
+  ]
+}.
+
+# VkSamplerMipmapMode
+(natural32) → SamplerMipmapMode.
+
+core {sampler mipmap mode nearest} SamplerMipmapMode {SamplerMipmapMode of 0}.
+
+core {sampler mipmap mode linear} SamplerMipmapMode {SamplerMipmapMode of 1}.
+
+core {name of SamplerMipmapMode $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SAMPLER_MIPMAP_MODE_NEAREST"],
+    NamedNumber [$number 1, $name "VK_SAMPLER_MIPMAP_MODE_LINEAR"]
+  ]
+}.
+
+# VkSamplerAddressMode
+(natural32) → SamplerAddressMode.
+
+core {sampler address mode repeat} SamplerAddressMode {SamplerAddressMode of 0}.
+
+core {sampler address mode mirrored repeat} SamplerAddressMode {SamplerAddressMode of 1}.
+
+core {sampler address mode clamp to edge} SamplerAddressMode {SamplerAddressMode of 2}.
+
+core {sampler address mode clamp to border} SamplerAddressMode {SamplerAddressMode of 3}.
+
+core {sampler address mode mirror clamp to edge} SamplerAddressMode {SamplerAddressMode of 4}.
+
+core {name of SamplerAddressMode $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SAMPLER_ADDRESS_MODE_REPEAT"],
+    NamedNumber [$number 1, $name "VK_SAMPLER_ADDRESS_MODE_MIRRORED_REPEAT"],
+    NamedNumber [$number 2, $name "VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE"],
+    NamedNumber [$number 3, $name "VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER"],
+    NamedNumber [$number 4, $name "VK_SAMPLER_ADDRESS_MODE_MIRROR_CLAMP_TO_EDGE"]
+  ]
+}.
+
+# VkBorderColor
+(natural32) → BorderColor.
+
+core {border color float transparent black} BorderColor {BorderColor of 0}.
+
+core {border color int transparent black} BorderColor {BorderColor of 1}.
+
+core {border color float opaque black} BorderColor {BorderColor of 2}.
+
+core {border color int opaque black} BorderColor {BorderColor of 3}.
+
+core {border color float opaque white} BorderColor {BorderColor of 4}.
+
+core {border color int opaque white} BorderColor {BorderColor of 5}.
+
+core {name of BorderColor $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK"],
+    NamedNumber [$number 1, $name "VK_BORDER_COLOR_INT_TRANSPARENT_BLACK"],
+    NamedNumber [$number 2, $name "VK_BORDER_COLOR_FLOAT_OPAQUE_BLACK"],
+    NamedNumber [$number 3, $name "VK_BORDER_COLOR_INT_OPAQUE_BLACK"],
+    NamedNumber [$number 4, $name "VK_BORDER_COLOR_FLOAT_OPAQUE_WHITE"],
+    NamedNumber [$number 5, $name "VK_BORDER_COLOR_INT_OPAQUE_WHITE"]
+  ]
+}.
+
+# VkDescriptorSetLayoutCreateFlagBits
+(natural32) → DescriptorSetLayoutCreateFlag.
+
+core {descriptor set layout create update after bind pool} DescriptorSetLayoutCreateFlag {DescriptorSetLayoutCreateFlag of 2}.
+
+# VkDescriptorType
+(natural32) → DescriptorType.
+
+core {descriptor type sampler} DescriptorType {DescriptorType of 0}.
+
+core {descriptor type combined image sampler} DescriptorType {DescriptorType of 1}.
+
+core {descriptor type sampled image} DescriptorType {DescriptorType of 2}.
+
+core {descriptor type storage image} DescriptorType {DescriptorType of 3}.
+
+core {descriptor type uniform texel buffer} DescriptorType {DescriptorType of 4}.
+
+core {descriptor type storage texel buffer} DescriptorType {DescriptorType of 5}.
+
+core {descriptor type uniform buffer} DescriptorType {DescriptorType of 6}.
+
+core {descriptor type storage buffer} DescriptorType {DescriptorType of 7}.
+
+core {descriptor type uniform buffer dynamic} DescriptorType {DescriptorType of 8}.
+
+core {descriptor type storage buffer dynamic} DescriptorType {DescriptorType of 9}.
+
+core {descriptor type input attachment} DescriptorType {DescriptorType of 10}.
+
+core {descriptor type inline uniform block} DescriptorType {DescriptorType of 1000138000}.
+
+core {name of DescriptorType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_DESCRIPTOR_TYPE_SAMPLER"],
+    NamedNumber [$number 1, $name "VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER"],
+    NamedNumber [$number 2, $name "VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE"],
+    NamedNumber [$number 3, $name "VK_DESCRIPTOR_TYPE_STORAGE_IMAGE"],
+    NamedNumber [$number 4, $name "VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"],
+    NamedNumber [$number 5, $name "VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"],
+    NamedNumber [$number 6, $name "VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER"],
+    NamedNumber [$number 7, $name "VK_DESCRIPTOR_TYPE_STORAGE_BUFFER"],
+    NamedNumber [$number 8, $name "VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"],
+    NamedNumber [$number 9, $name "VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"],
+    NamedNumber [$number 10, $name "VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT"],
+    NamedNumber [$number 1000138000, $name "VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"]
+  ]
+}.
+
+# VkDescriptorPoolCreateFlagBits
+(natural32) → DescriptorPoolCreateFlag.
+
+core {descriptor pool create free descriptor set} DescriptorPoolCreateFlag {DescriptorPoolCreateFlag of 1}.
+
+core {descriptor pool create update after bind} DescriptorPoolCreateFlag {DescriptorPoolCreateFlag of 2}.
+
+# VkFramebufferCreateFlagBits
+(natural32) → FramebufferCreateFlag.
+
+core {framebuffer create imageless} FramebufferCreateFlag {FramebufferCreateFlag of 1}.
+
+# VkAttachmentDescriptionFlagBits
+(natural32) → AttachmentDescriptionFlag.
+
+core {attachment description may alias} AttachmentDescriptionFlag {AttachmentDescriptionFlag of 1}.
+
+# VkAttachmentLoadOp
+(natural32) → AttachmentLoadOp.
+
+core {attachment load op load} AttachmentLoadOp {AttachmentLoadOp of 0}.
+
+core {attachment load op clear} AttachmentLoadOp {AttachmentLoadOp of 1}.
+
+core {attachment load op dont care} AttachmentLoadOp {AttachmentLoadOp of 2}.
+
+core {name of AttachmentLoadOp $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_ATTACHMENT_LOAD_OP_LOAD"],
+    NamedNumber [$number 1, $name "VK_ATTACHMENT_LOAD_OP_CLEAR"],
+    NamedNumber [$number 2, $name "VK_ATTACHMENT_LOAD_OP_DONT_CARE"]
+  ]
+}.
+
+# VkAttachmentStoreOp
+(natural32) → AttachmentStoreOp.
+
+core {attachment store op store} AttachmentStoreOp {AttachmentStoreOp of 0}.
+
+core {attachment store op dont care} AttachmentStoreOp {AttachmentStoreOp of 1}.
+
+core {attachment store op none} AttachmentStoreOp {AttachmentStoreOp of 1000301000}.
+
+core {name of AttachmentStoreOp $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_ATTACHMENT_STORE_OP_STORE"],
+    NamedNumber [$number 1, $name "VK_ATTACHMENT_STORE_OP_DONT_CARE"],
+    NamedNumber [$number 1000301000, $name "VK_ATTACHMENT_STORE_OP_NONE"]
+  ]
+}.
+
+# VkPipelineBindPoint
+(natural32) → PipelineBindPoint.
+
+core {pipeline bind point graphics} PipelineBindPoint {PipelineBindPoint of 0}.
+
+core {pipeline bind point compute} PipelineBindPoint {PipelineBindPoint of 1}.
+
+core {name of PipelineBindPoint $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_PIPELINE_BIND_POINT_GRAPHICS"],
+    NamedNumber [$number 1, $name "VK_PIPELINE_BIND_POINT_COMPUTE"]
+  ]
+}.
+
+# VkAccessFlagBits
+(natural32) → AccessFlag.
+
+core {access indirect command read} AccessFlag {AccessFlag of 1}.
+
+core {access index read} AccessFlag {AccessFlag of 2}.
+
+core {access vertex attribute read} AccessFlag {AccessFlag of 4}.
+
+core {access uniform read} AccessFlag {AccessFlag of 8}.
+
+core {access input attachment read} AccessFlag {AccessFlag of 16}.
+
+core {access shader read} AccessFlag {AccessFlag of 32}.
+
+core {access shader write} AccessFlag {AccessFlag of 64}.
+
+core {access color attachment read} AccessFlag {AccessFlag of 128}.
+
+core {access color attachment write} AccessFlag {AccessFlag of 256}.
+
+core {access depth stencil attachment read} AccessFlag {AccessFlag of 512}.
+
+core {access depth stencil attachment write} AccessFlag {AccessFlag of 1024}.
+
+core {access transfer read} AccessFlag {AccessFlag of 2048}.
+
+core {access transfer write} AccessFlag {AccessFlag of 4096}.
+
+core {access host read} AccessFlag {AccessFlag of 8192}.
+
+core {access host write} AccessFlag {AccessFlag of 16384}.
+
+core {access memory read} AccessFlag {AccessFlag of 32768}.
+
+core {access memory write} AccessFlag {AccessFlag of 65536}.
+
+core {access none} AccessFlag {AccessFlag of 0}.
+
+# VkDependencyFlagBits
+(natural32) → DependencyFlag.
+
+core {dependency by region} DependencyFlag {DependencyFlag of 1}.
+
+core {dependency device group} DependencyFlag {DependencyFlag of 4}.
+
+core {dependency view local} DependencyFlag {DependencyFlag of 2}.
+
+# VkCommandPoolCreateFlagBits
+(natural32) → CommandPoolCreateFlag.
+
+core {command pool create transient} CommandPoolCreateFlag {CommandPoolCreateFlag of 1}.
+
+core {command pool create reset command buffer} CommandPoolCreateFlag {CommandPoolCreateFlag of 2}.
+
+core {command pool create protected} CommandPoolCreateFlag {CommandPoolCreateFlag of 4}.
+
+# VkCommandPoolResetFlagBits
+(natural32) → CommandPoolResetFlag.
+
+core {command pool reset release resources} CommandPoolResetFlag {CommandPoolResetFlag of 1}.
+
+# VkCommandBufferLevel
+(natural32) → CommandBufferLevel.
+
+core {command buffer level primary} CommandBufferLevel {CommandBufferLevel of 0}.
+
+core {command buffer level secondary} CommandBufferLevel {CommandBufferLevel of 1}.
+
+core {name of CommandBufferLevel $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_COMMAND_BUFFER_LEVEL_PRIMARY"],
+    NamedNumber [$number 1, $name "VK_COMMAND_BUFFER_LEVEL_SECONDARY"]
+  ]
+}.
+
+# VkCommandBufferUsageFlagBits
+(natural32) → CommandBufferUsageFlag.
+
+core {command buffer usage one time submit} CommandBufferUsageFlag {CommandBufferUsageFlag of 1}.
+
+core {command buffer usage render pass continue} CommandBufferUsageFlag {CommandBufferUsageFlag of 2}.
+
+core {command buffer usage simultaneous use} CommandBufferUsageFlag {CommandBufferUsageFlag of 4}.
+
+# VkQueryControlFlagBits
+(natural32) → QueryControlFlag.
+
+core {query control precise} QueryControlFlag {QueryControlFlag of 1}.
+
+# VkCommandBufferResetFlagBits
+(natural32) → CommandBufferResetFlag.
+
+core {command buffer reset release resources} CommandBufferResetFlag {CommandBufferResetFlag of 1}.
+
+# VkStencilFaceFlagBits
+(natural32) → StencilFaceFlag.
+
+core {stencil face front} StencilFaceFlag {StencilFaceFlag of 1}.
+
+core {stencil face back} StencilFaceFlag {StencilFaceFlag of 2}.
+
+core {stencil face front and back} StencilFaceFlag {StencilFaceFlag of 3}.
+
+# VkIndexType
+(natural32) → IndexType.
+
+core {index type uint16} IndexType {IndexType of 0}.
+
+core {index type uint32} IndexType {IndexType of 1}.
+
+core {name of IndexType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_INDEX_TYPE_UINT16"],
+    NamedNumber [$number 1, $name "VK_INDEX_TYPE_UINT32"]
+  ]
+}.
+
+# VkSubpassContents
+(natural32) → SubpassContents.
+
+core {subpass contents inline} SubpassContents {SubpassContents of 0}.
+
+core {subpass contents secondary command buffers} SubpassContents {SubpassContents of 1}.
+
+core {name of SubpassContents $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SUBPASS_CONTENTS_INLINE"],
+    NamedNumber [$number 1, $name "VK_SUBPASS_CONTENTS_SECONDARY_COMMAND_BUFFERS"]
+  ]
+}.
+
+# VkPeerMemoryFeatureFlagBits
+(natural32) → PeerMemoryFeatureFlag.
+
+core {peer memory feature copy src} PeerMemoryFeatureFlag {PeerMemoryFeatureFlag of 1}.
+
+core {peer memory feature copy dst} PeerMemoryFeatureFlag {PeerMemoryFeatureFlag of 2}.
+
+core {peer memory feature generic src} PeerMemoryFeatureFlag {PeerMemoryFeatureFlag of 4}.
+
+core {peer memory feature generic dst} PeerMemoryFeatureFlag {PeerMemoryFeatureFlag of 8}.
+
+# VkSamplerYcbcrModelConversion
+(natural32) → SamplerYcbcrModelConversion.
+
+core {sampler ycbcr model conversion rgb identity} SamplerYcbcrModelConversion {SamplerYcbcrModelConversion of 0}.
+
+core {sampler ycbcr model conversion ycbcr identity} SamplerYcbcrModelConversion {SamplerYcbcrModelConversion of 1}.
+
+core {sampler ycbcr model conversion ycbcr709} SamplerYcbcrModelConversion {SamplerYcbcrModelConversion of 2}.
+
+core {sampler ycbcr model conversion ycbcr601} SamplerYcbcrModelConversion {SamplerYcbcrModelConversion of 3}.
+
+core {sampler ycbcr model conversion ycbcr2020} SamplerYcbcrModelConversion {SamplerYcbcrModelConversion of 4}.
+
+core {name of SamplerYcbcrModelConversion $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SAMPLER_YCBCR_MODEL_CONVERSION_RGB_IDENTITY"],
+    NamedNumber [$number 1, $name "VK_SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_IDENTITY"],
+    NamedNumber [$number 2, $name "VK_SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_709"],
+    NamedNumber [$number 3, $name "VK_SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_601"],
+    NamedNumber [$number 4, $name "VK_SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_2020"]
+  ]
+}.
+
+# VkSamplerYcbcrRange
+(natural32) → SamplerYcbcrRange.
+
+core {sampler ycbcr range itu full} SamplerYcbcrRange {SamplerYcbcrRange of 0}.
+
+core {sampler ycbcr range itu narrow} SamplerYcbcrRange {SamplerYcbcrRange of 1}.
+
+core {name of SamplerYcbcrRange $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SAMPLER_YCBCR_RANGE_ITU_FULL"],
+    NamedNumber [$number 1, $name "VK_SAMPLER_YCBCR_RANGE_ITU_NARROW"]
+  ]
+}.
+
+# VkChromaLocation
+(natural32) → ChromaLocation.
+
+core {chroma location cosited even} ChromaLocation {ChromaLocation of 0}.
+
+core {chroma location midpoint} ChromaLocation {ChromaLocation of 1}.
+
+core {name of ChromaLocation $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_CHROMA_LOCATION_COSITED_EVEN"],
+    NamedNumber [$number 1, $name "VK_CHROMA_LOCATION_MIDPOINT"]
+  ]
+}.
+
+# VkDescriptorUpdateTemplateType
+(natural32) → DescriptorUpdateTemplateType.
+
+core {descriptor update template type descriptor set} DescriptorUpdateTemplateType {DescriptorUpdateTemplateType of 0}.
+
+core {name of DescriptorUpdateTemplateType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_DESCRIPTOR_UPDATE_TEMPLATE_TYPE_DESCRIPTOR_SET"]
+  ]
+}.
+
+# VkExternalMemoryHandleTypeFlagBits
+(natural32) → ExternalMemoryHandleTypeFlag.
+
+core {external memory handle type opaque fd} ExternalMemoryHandleTypeFlag {ExternalMemoryHandleTypeFlag of 1}.
+
+core {external memory handle type opaque win32} ExternalMemoryHandleTypeFlag {ExternalMemoryHandleTypeFlag of 2}.
+
+core {external memory handle type opaque win32 kmt} ExternalMemoryHandleTypeFlag {ExternalMemoryHandleTypeFlag of 4}.
+
+core {external memory handle type d3d11 texture} ExternalMemoryHandleTypeFlag {ExternalMemoryHandleTypeFlag of 8}.
+
+core {external memory handle type d3d11 texture kmt} ExternalMemoryHandleTypeFlag {ExternalMemoryHandleTypeFlag of 16}.
+
+core {external memory handle type d3d12 heap} ExternalMemoryHandleTypeFlag {ExternalMemoryHandleTypeFlag of 32}.
+
+core {external memory handle type d3d12 resource} ExternalMemoryHandleTypeFlag {ExternalMemoryHandleTypeFlag of 64}.
+
+# VkExternalMemoryFeatureFlagBits
+(natural32) → ExternalMemoryFeatureFlag.
+
+core {external memory feature dedicated only} ExternalMemoryFeatureFlag {ExternalMemoryFeatureFlag of 1}.
+
+core {external memory feature exportable} ExternalMemoryFeatureFlag {ExternalMemoryFeatureFlag of 2}.
+
+core {external memory feature importable} ExternalMemoryFeatureFlag {ExternalMemoryFeatureFlag of 4}.
+
+# VkExternalFenceHandleTypeFlagBits
+(natural32) → ExternalFenceHandleTypeFlag.
+
+core {external fence handle type opaque fd} ExternalFenceHandleTypeFlag {ExternalFenceHandleTypeFlag of 1}.
+
+core {external fence handle type opaque win32} ExternalFenceHandleTypeFlag {ExternalFenceHandleTypeFlag of 2}.
+
+core {external fence handle type opaque win32 kmt} ExternalFenceHandleTypeFlag {ExternalFenceHandleTypeFlag of 4}.
+
+core {external fence handle type sync fd} ExternalFenceHandleTypeFlag {ExternalFenceHandleTypeFlag of 8}.
+
+# VkExternalFenceFeatureFlagBits
+(natural32) → ExternalFenceFeatureFlag.
+
+core {external fence feature exportable} ExternalFenceFeatureFlag {ExternalFenceFeatureFlag of 1}.
+
+core {external fence feature importable} ExternalFenceFeatureFlag {ExternalFenceFeatureFlag of 2}.
+
+# VkExternalSemaphoreHandleTypeFlagBits
+(natural32) → ExternalSemaphoreHandleTypeFlag.
+
+core {external semaphore handle type opaque fd} ExternalSemaphoreHandleTypeFlag {ExternalSemaphoreHandleTypeFlag of 1}.
+
+core {external semaphore handle type opaque win32} ExternalSemaphoreHandleTypeFlag {ExternalSemaphoreHandleTypeFlag of 2}.
+
+core {external semaphore handle type opaque win32 kmt} ExternalSemaphoreHandleTypeFlag {ExternalSemaphoreHandleTypeFlag of 4}.
+
+core {external semaphore handle type d3d12 fence} ExternalSemaphoreHandleTypeFlag {ExternalSemaphoreHandleTypeFlag of 8}.
+
+core {external semaphore handle type sync fd} ExternalSemaphoreHandleTypeFlag {ExternalSemaphoreHandleTypeFlag of 16}.
+
+# VkExternalSemaphoreFeatureFlagBits
+(natural32) → ExternalSemaphoreFeatureFlag.
+
+core {external semaphore feature exportable} ExternalSemaphoreFeatureFlag {ExternalSemaphoreFeatureFlag of 1}.
+
+core {external semaphore feature importable} ExternalSemaphoreFeatureFlag {ExternalSemaphoreFeatureFlag of 2}.
+
+# VkSemaphoreWaitFlagBits
+(natural32) → SemaphoreWaitFlag.
+
+core {semaphore wait any} SemaphoreWaitFlag {SemaphoreWaitFlag of 1}.
+
+# VkToolPurposeFlagBits
+(natural32) → ToolPurposeFlag.
+
+core {tool purpose validation} ToolPurposeFlag {ToolPurposeFlag of 1}.
+
+core {tool purpose profiling} ToolPurposeFlag {ToolPurposeFlag of 2}.
+
+core {tool purpose tracing} ToolPurposeFlag {ToolPurposeFlag of 4}.
+
+core {tool purpose additional features} ToolPurposeFlag {ToolPurposeFlag of 8}.
+
+core {tool purpose modifying features} ToolPurposeFlag {ToolPurposeFlag of 16}.
+
+# VkObjectType
+(natural32) → ObjectType.
+
+core {object type unknown} ObjectType {ObjectType of 0}.
+
+core {object type instance} ObjectType {ObjectType of 1}.
+
+core {object type physical device} ObjectType {ObjectType of 2}.
+
+core {object type device} ObjectType {ObjectType of 3}.
+
+core {object type queue} ObjectType {ObjectType of 4}.
+
+core {object type semaphore} ObjectType {ObjectType of 5}.
+
+core {object type command buffer} ObjectType {ObjectType of 6}.
+
+core {object type fence} ObjectType {ObjectType of 7}.
+
+core {object type device memory} ObjectType {ObjectType of 8}.
+
+core {object type buffer} ObjectType {ObjectType of 9}.
+
+core {object type image} ObjectType {ObjectType of 10}.
+
+core {object type event} ObjectType {ObjectType of 11}.
+
+core {object type query pool} ObjectType {ObjectType of 12}.
+
+core {object type buffer view} ObjectType {ObjectType of 13}.
+
+core {object type image view} ObjectType {ObjectType of 14}.
+
+core {object type shader module} ObjectType {ObjectType of 15}.
+
+core {object type pipeline cache} ObjectType {ObjectType of 16}.
+
+core {object type pipeline layout} ObjectType {ObjectType of 17}.
+
+core {object type render pass} ObjectType {ObjectType of 18}.
+
+core {object type pipeline} ObjectType {ObjectType of 19}.
+
+core {object type descriptor set layout} ObjectType {ObjectType of 20}.
+
+core {object type sampler} ObjectType {ObjectType of 21}.
+
+core {object type descriptor pool} ObjectType {ObjectType of 22}.
+
+core {object type descriptor set} ObjectType {ObjectType of 23}.
+
+core {object type framebuffer} ObjectType {ObjectType of 24}.
+
+core {object type command pool} ObjectType {ObjectType of 25}.
+
+core {object type sampler ycbcr conversion} ObjectType {ObjectType of 1000156000}.
+
+core {object type descriptor update template} ObjectType {ObjectType of 1000085000}.
+
+core {object type private data slot} ObjectType {ObjectType of 1000295000}.
+
+core {object type surface} ObjectType {ObjectType of 1000000000}.
+
+core {object type swapchain} ObjectType {ObjectType of 1000001000}.
+
+core {object type debug utils messenger} ObjectType {ObjectType of 1000128000}.
+
+core {name of ObjectType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_OBJECT_TYPE_UNKNOWN"],
+    NamedNumber [$number 1, $name "VK_OBJECT_TYPE_INSTANCE"],
+    NamedNumber [$number 2, $name "VK_OBJECT_TYPE_PHYSICAL_DEVICE"],
+    NamedNumber [$number 3, $name "VK_OBJECT_TYPE_DEVICE"],
+    NamedNumber [$number 4, $name "VK_OBJECT_TYPE_QUEUE"],
+    NamedNumber [$number 5, $name "VK_OBJECT_TYPE_SEMAPHORE"],
+    NamedNumber [$number 6, $name "VK_OBJECT_TYPE_COMMAND_BUFFER"],
+    NamedNumber [$number 7, $name "VK_OBJECT_TYPE_FENCE"],
+    NamedNumber [$number 8, $name "VK_OBJECT_TYPE_DEVICE_MEMORY"],
+    NamedNumber [$number 9, $name "VK_OBJECT_TYPE_BUFFER"],
+    NamedNumber [$number 10, $name "VK_OBJECT_TYPE_IMAGE"],
+    NamedNumber [$number 11, $name "VK_OBJECT_TYPE_EVENT"],
+    NamedNumber [$number 12, $name "VK_OBJECT_TYPE_QUERY_POOL"],
+    NamedNumber [$number 13, $name "VK_OBJECT_TYPE_BUFFER_VIEW"],
+    NamedNumber [$number 14, $name "VK_OBJECT_TYPE_IMAGE_VIEW"],
+    NamedNumber [$number 15, $name "VK_OBJECT_TYPE_SHADER_MODULE"],
+    NamedNumber [$number 16, $name "VK_OBJECT_TYPE_PIPELINE_CACHE"],
+    NamedNumber [$number 17, $name "VK_OBJECT_TYPE_PIPELINE_LAYOUT"],
+    NamedNumber [$number 18, $name "VK_OBJECT_TYPE_RENDER_PASS"],
+    NamedNumber [$number 19, $name "VK_OBJECT_TYPE_PIPELINE"],
+    NamedNumber [$number 20, $name "VK_OBJECT_TYPE_DESCRIPTOR_SET_LAYOUT"],
+    NamedNumber [$number 21, $name "VK_OBJECT_TYPE_SAMPLER"],
+    NamedNumber [$number 22, $name "VK_OBJECT_TYPE_DESCRIPTOR_POOL"],
+    NamedNumber [$number 23, $name "VK_OBJECT_TYPE_DESCRIPTOR_SET"],
+    NamedNumber [$number 24, $name "VK_OBJECT_TYPE_FRAMEBUFFER"],
+    NamedNumber [$number 25, $name "VK_OBJECT_TYPE_COMMAND_POOL"],
+    NamedNumber [$number 1000156000, $name "VK_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION"],
+    NamedNumber [$number 1000085000, $name "VK_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE"],
+    NamedNumber [$number 1000295000, $name "VK_OBJECT_TYPE_PRIVATE_DATA_SLOT"],
+    NamedNumber [$number 1000000000, $name "VK_OBJECT_TYPE_SURFACE_KHR"],
+    NamedNumber [$number 1000001000, $name "VK_OBJECT_TYPE_SWAPCHAIN_KHR"],
+    NamedNumber [$number 1000128000, $name "VK_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT"]
+  ]
+}.
+
+# VkPipelineStageFlagBits2
+NaturalNumber → PipelineStageFlag2.
+
+core {pipeline stage2 none} PipelineStageFlag2 {PipelineStageFlag2 of 0}.
+
+core {pipeline stage2 top of pipe} PipelineStageFlag2 {PipelineStageFlag2 of 1}.
+
+core {pipeline stage2 draw indirect} PipelineStageFlag2 {PipelineStageFlag2 of 2}.
+
+core {pipeline stage2 vertex input} PipelineStageFlag2 {PipelineStageFlag2 of 4}.
+
+core {pipeline stage2 vertex shader} PipelineStageFlag2 {PipelineStageFlag2 of 8}.
+
+core {pipeline stage2 tessellation control shader} PipelineStageFlag2 {PipelineStageFlag2 of 16}.
+
+core {pipeline stage2 tessellation evaluation shader} PipelineStageFlag2 {PipelineStageFlag2 of 32}.
+
+core {pipeline stage2 geometry shader} PipelineStageFlag2 {PipelineStageFlag2 of 64}.
+
+core {pipeline stage2 fragment shader} PipelineStageFlag2 {PipelineStageFlag2 of 128}.
+
+core {pipeline stage2 early fragment tests} PipelineStageFlag2 {PipelineStageFlag2 of 256}.
+
+core {pipeline stage2 late fragment tests} PipelineStageFlag2 {PipelineStageFlag2 of 512}.
+
+core {pipeline stage2 color attachment output} PipelineStageFlag2 {PipelineStageFlag2 of 1024}.
+
+core {pipeline stage2 compute shader} PipelineStageFlag2 {PipelineStageFlag2 of 2048}.
+
+core {pipeline stage2 all transfer} PipelineStageFlag2 {PipelineStageFlag2 of 4096}.
+
+core {pipeline stage2 bottom of pipe} PipelineStageFlag2 {PipelineStageFlag2 of 8192}.
+
+core {pipeline stage2 host} PipelineStageFlag2 {PipelineStageFlag2 of 16384}.
+
+core {pipeline stage2 all graphics} PipelineStageFlag2 {PipelineStageFlag2 of 32768}.
+
+core {pipeline stage2 all commands} PipelineStageFlag2 {PipelineStageFlag2 of 65536}.
+
+core {pipeline stage2 copy} PipelineStageFlag2 {PipelineStageFlag2 of 4294967296}.
+
+core {pipeline stage2 resolve} PipelineStageFlag2 {PipelineStageFlag2 of 8589934592}.
+
+core {pipeline stage2 blit} PipelineStageFlag2 {PipelineStageFlag2 of 17179869184}.
+
+core {pipeline stage2 clear} PipelineStageFlag2 {PipelineStageFlag2 of 34359738368}.
+
+core {pipeline stage2 index input} PipelineStageFlag2 {PipelineStageFlag2 of 68719476736}.
+
+core {pipeline stage2 vertex attribute input} PipelineStageFlag2 {PipelineStageFlag2 of 137438953472}.
+
+core {pipeline stage2 pre rasterization shaders} PipelineStageFlag2 {PipelineStageFlag2 of 274877906944}.
+
+# VkAccessFlagBits2
+NaturalNumber → AccessFlag2.
+
+core {access2 none} AccessFlag2 {AccessFlag2 of 0}.
+
+core {access2 indirect command read} AccessFlag2 {AccessFlag2 of 1}.
+
+core {access2 index read} AccessFlag2 {AccessFlag2 of 2}.
+
+core {access2 vertex attribute read} AccessFlag2 {AccessFlag2 of 4}.
+
+core {access2 uniform read} AccessFlag2 {AccessFlag2 of 8}.
+
+core {access2 input attachment read} AccessFlag2 {AccessFlag2 of 16}.
+
+core {access2 shader read} AccessFlag2 {AccessFlag2 of 32}.
+
+core {access2 shader write} AccessFlag2 {AccessFlag2 of 64}.
+
+core {access2 color attachment read} AccessFlag2 {AccessFlag2 of 128}.
+
+core {access2 color attachment write} AccessFlag2 {AccessFlag2 of 256}.
+
+core {access2 depth stencil attachment read} AccessFlag2 {AccessFlag2 of 512}.
+
+core {access2 depth stencil attachment write} AccessFlag2 {AccessFlag2 of 1024}.
+
+core {access2 transfer read} AccessFlag2 {AccessFlag2 of 2048}.
+
+core {access2 transfer write} AccessFlag2 {AccessFlag2 of 4096}.
+
+core {access2 host read} AccessFlag2 {AccessFlag2 of 8192}.
+
+core {access2 host write} AccessFlag2 {AccessFlag2 of 16384}.
+
+core {access2 memory read} AccessFlag2 {AccessFlag2 of 32768}.
+
+core {access2 memory write} AccessFlag2 {AccessFlag2 of 65536}.
+
+core {access2 shader sampled read} AccessFlag2 {AccessFlag2 of 4294967296}.
+
+core {access2 shader storage read} AccessFlag2 {AccessFlag2 of 8589934592}.
+
+core {access2 shader storage write} AccessFlag2 {AccessFlag2 of 17179869184}.
+
+# VkSubmitFlagBits
+(natural32) → SubmitFlag.
+
+core {submit protected} SubmitFlag {SubmitFlag of 1}.
+
+# VkRenderingFlagBits
+(natural32) → RenderingFlag.
+
+core {rendering contents secondary command buffers} RenderingFlag {RenderingFlag of 1}.
+
+core {rendering suspending} RenderingFlag {RenderingFlag of 2}.
+
+core {rendering resuming} RenderingFlag {RenderingFlag of 4}.
+
+# VkResolveModeFlagBits
+(natural32) → ResolveModeFlag.
+
+core {resolve mode none} ResolveModeFlag {ResolveModeFlag of 0}.
+
+core {resolve mode sample zero} ResolveModeFlag {ResolveModeFlag of 1}.
+
+core {resolve mode average} ResolveModeFlag {ResolveModeFlag of 2}.
+
+core {resolve mode min} ResolveModeFlag {ResolveModeFlag of 4}.
+
+core {resolve mode max} ResolveModeFlag {ResolveModeFlag of 8}.
+
+# VkSurfaceTransformFlagBitsKHR
+(natural32) → SurfaceTransformFlag.
+
+core {surface transform identity} SurfaceTransformFlag {SurfaceTransformFlag of 1}.
+
+core {surface transform rotate90} SurfaceTransformFlag {SurfaceTransformFlag of 2}.
+
+core {surface transform rotate180} SurfaceTransformFlag {SurfaceTransformFlag of 4}.
+
+core {surface transform rotate270} SurfaceTransformFlag {SurfaceTransformFlag of 8}.
+
+core {surface transform horizontal mirror} SurfaceTransformFlag {SurfaceTransformFlag of 16}.
+
+core {surface transform horizontal mirror rotate90} SurfaceTransformFlag {SurfaceTransformFlag of 32}.
+
+core {surface transform horizontal mirror rotate180} SurfaceTransformFlag {SurfaceTransformFlag of 64}.
+
+core {surface transform horizontal mirror rotate270} SurfaceTransformFlag {SurfaceTransformFlag of 128}.
+
+core {surface transform inherit} SurfaceTransformFlag {SurfaceTransformFlag of 256}.
+
+# VkCompositeAlphaFlagBitsKHR
+(natural32) → CompositeAlphaFlag.
+
+core {composite alpha opaque} CompositeAlphaFlag {CompositeAlphaFlag of 1}.
+
+core {composite alpha pre multiplied} CompositeAlphaFlag {CompositeAlphaFlag of 2}.
+
+core {composite alpha post multiplied} CompositeAlphaFlag {CompositeAlphaFlag of 4}.
+
+core {composite alpha inherit} CompositeAlphaFlag {CompositeAlphaFlag of 8}.
+
+# VkColorSpaceKHR
+(natural32) → ColorSpace.
+
+core {color space srgb nonlinear} ColorSpace {ColorSpace of 0}.
+
+core {color space display p3 nonlinear} ColorSpace {ColorSpace of 1000104001}.
+
+core {color space extended srgb linear} ColorSpace {ColorSpace of 1000104002}.
+
+core {color space display p3 linear} ColorSpace {ColorSpace of 1000104003}.
+
+core {color space dci p3 nonlinear} ColorSpace {ColorSpace of 1000104004}.
+
+core {color space bt709 linear} ColorSpace {ColorSpace of 1000104005}.
+
+core {color space bt709 nonlinear} ColorSpace {ColorSpace of 1000104006}.
+
+core {color space bt2020 linear} ColorSpace {ColorSpace of 1000104007}.
+
+core {color space hdr10 st2084} ColorSpace {ColorSpace of 1000104008}.
+
+core {color space hdr10 hlg} ColorSpace {ColorSpace of 1000104010}.
+
+core {color space adobergb linear} ColorSpace {ColorSpace of 1000104011}.
+
+core {color space adobergb nonlinear} ColorSpace {ColorSpace of 1000104012}.
+
+core {color space pass through} ColorSpace {ColorSpace of 1000104013}.
+
+core {color space extended srgb nonlinear} ColorSpace {ColorSpace of 1000104014}.
+
+core {name of ColorSpace $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_COLOR_SPACE_SRGB_NONLINEAR_KHR"],
+    NamedNumber [$number 1000104001, $name "VK_COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT"],
+    NamedNumber [$number 1000104002, $name "VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT"],
+    NamedNumber [$number 1000104003, $name "VK_COLOR_SPACE_DISPLAY_P3_LINEAR_EXT"],
+    NamedNumber [$number 1000104004, $name "VK_COLOR_SPACE_DCI_P3_NONLINEAR_EXT"],
+    NamedNumber [$number 1000104005, $name "VK_COLOR_SPACE_BT709_LINEAR_EXT"],
+    NamedNumber [$number 1000104006, $name "VK_COLOR_SPACE_BT709_NONLINEAR_EXT"],
+    NamedNumber [$number 1000104007, $name "VK_COLOR_SPACE_BT2020_LINEAR_EXT"],
+    NamedNumber [$number 1000104008, $name "VK_COLOR_SPACE_HDR10_ST2084_EXT"],
+    NamedNumber [$number 1000104010, $name "VK_COLOR_SPACE_HDR10_HLG_EXT"],
+    NamedNumber [$number 1000104011, $name "VK_COLOR_SPACE_ADOBERGB_LINEAR_EXT"],
+    NamedNumber [$number 1000104012, $name "VK_COLOR_SPACE_ADOBERGB_NONLINEAR_EXT"],
+    NamedNumber [$number 1000104013, $name "VK_COLOR_SPACE_PASS_THROUGH_EXT"],
+    NamedNumber [$number 1000104014, $name "VK_COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT"]
+  ]
+}.
+
+# VkPresentModeKHR
+(natural32) → PresentMode.
+
+core {present mode immediate} PresentMode {PresentMode of 0}.
+
+core {present mode mailbox} PresentMode {PresentMode of 1}.
+
+core {present mode fifo} PresentMode {PresentMode of 2}.
+
+core {present mode fifo relaxed} PresentMode {PresentMode of 3}.
+
+core {name of PresentMode $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_PRESENT_MODE_IMMEDIATE_KHR"],
+    NamedNumber [$number 1, $name "VK_PRESENT_MODE_MAILBOX_KHR"],
+    NamedNumber [$number 2, $name "VK_PRESENT_MODE_FIFO_KHR"],
+    NamedNumber [$number 3, $name "VK_PRESENT_MODE_FIFO_RELAXED_KHR"]
+  ]
+}.
+
+# VkSwapchainCreateFlagBitsKHR
+(natural32) → SwapchainCreateFlag.
+
+core {swapchain create split instance bind regions} SwapchainCreateFlag {SwapchainCreateFlag of 1}.
+
+core {swapchain create protected} SwapchainCreateFlag {SwapchainCreateFlag of 2}.
+
+# VkDeviceGroupPresentModeFlagBitsKHR
+(natural32) → DeviceGroupPresentModeFlag.
+
+core {device group present mode local} DeviceGroupPresentModeFlag {DeviceGroupPresentModeFlag of 1}.
+
+core {device group present mode remote} DeviceGroupPresentModeFlag {DeviceGroupPresentModeFlag of 2}.
+
+core {device group present mode sum} DeviceGroupPresentModeFlag {DeviceGroupPresentModeFlag of 4}.
+
+core {device group present mode local multi device} DeviceGroupPresentModeFlag {DeviceGroupPresentModeFlag of 8}.
+
+# VkDebugUtilsMessageSeverityFlagBitsEXT
+(natural32) → DebugUtilsMessageSeverityFlag.
+
+core {debug utils message severity verbose} DebugUtilsMessageSeverityFlag {DebugUtilsMessageSeverityFlag of 1}.
+
+core {debug utils message severity info} DebugUtilsMessageSeverityFlag {DebugUtilsMessageSeverityFlag of 16}.
+
+core {debug utils message severity warning} DebugUtilsMessageSeverityFlag {DebugUtilsMessageSeverityFlag of 256}.
+
+core {debug utils message severity error} DebugUtilsMessageSeverityFlag {DebugUtilsMessageSeverityFlag of 4096}.
+
+# VkDebugUtilsMessageTypeFlagBitsEXT
+(natural32) → DebugUtilsMessageTypeFlag.
+
+core {debug utils message type general} DebugUtilsMessageTypeFlag {DebugUtilsMessageTypeFlag of 1}.
+
+core {debug utils message type validation} DebugUtilsMessageTypeFlag {DebugUtilsMessageTypeFlag of 2}.
+
+core {debug utils message type performance} DebugUtilsMessageTypeFlag {DebugUtilsMessageTypeFlag of 4}.
+
+# VkPipelineCacheHeaderVersion
+(natural32) → PipelineCacheHeaderVersion.
+
+core {pipeline cache header version one} PipelineCacheHeaderVersion {PipelineCacheHeaderVersion of 1}.
+
+core {name of PipelineCacheHeaderVersion $value} U8String {
+  name of (Integer of value) among [NamedNumber [$number 1, $name "VK_PIPELINE_CACHE_HEADER_VERSION_ONE"]]
+}.
+
+# VkVendorId
+(natural32) → VendorId.
+
+core {vendor id khronos} VendorId {VendorId of 65536}.
+
+core {vendor id viv} VendorId {VendorId of 65537}.
+
+core {vendor id vsi} VendorId {VendorId of 65538}.
+
+core {vendor id kazan} VendorId {VendorId of 65539}.
+
+core {vendor id codeplay} VendorId {VendorId of 65540}.
+
+core {vendor id mesa} VendorId {VendorId of 65541}.
+
+core {vendor id pocl} VendorId {VendorId of 65542}.
+
+core {vendor id mobileye} VendorId {VendorId of 65543}.
+
+core {name of VendorId $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 65536, $name "VK_VENDOR_ID_KHRONOS"],
+    NamedNumber [$number 65537, $name "VK_VENDOR_ID_VIV"],
+    NamedNumber [$number 65538, $name "VK_VENDOR_ID_VSI"],
+    NamedNumber [$number 65539, $name "VK_VENDOR_ID_KAZAN"],
+    NamedNumber [$number 65540, $name "VK_VENDOR_ID_CODEPLAY"],
+    NamedNumber [$number 65541, $name "VK_VENDOR_ID_MESA"],
+    NamedNumber [$number 65542, $name "VK_VENDOR_ID_POCL"],
+    NamedNumber [$number 65543, $name "VK_VENDOR_ID_MOBILEYE"]
+  ]
+}.
+
+# VkInternalAllocationType
+(natural32) → InternalAllocationType.
+
+core {internal allocation type executable} InternalAllocationType {InternalAllocationType of 0}.
+
+core {name of InternalAllocationType $value} U8String {
+  name of (Integer of value) among [NamedNumber [$number 0, $name "VK_INTERNAL_ALLOCATION_TYPE_EXECUTABLE"]]
+}.
+
+# VkSystemAllocationScope
+(natural32) → SystemAllocationScope.
+
+core {system allocation scope command} SystemAllocationScope {SystemAllocationScope of 0}.
+
+core {system allocation scope object} SystemAllocationScope {SystemAllocationScope of 1}.
+
+core {system allocation scope cache} SystemAllocationScope {SystemAllocationScope of 2}.
+
+core {system allocation scope device} SystemAllocationScope {SystemAllocationScope of 3}.
+
+core {system allocation scope instance} SystemAllocationScope {SystemAllocationScope of 4}.
+
+core {name of SystemAllocationScope $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SYSTEM_ALLOCATION_SCOPE_COMMAND"],
+    NamedNumber [$number 1, $name "VK_SYSTEM_ALLOCATION_SCOPE_OBJECT"],
+    NamedNumber [$number 2, $name "VK_SYSTEM_ALLOCATION_SCOPE_CACHE"],
+    NamedNumber [$number 3, $name "VK_SYSTEM_ALLOCATION_SCOPE_DEVICE"],
+    NamedNumber [$number 4, $name "VK_SYSTEM_ALLOCATION_SCOPE_INSTANCE"]
+  ]
+}.
+
+# VkMemoryAllocateFlagBits
+(natural32) → MemoryAllocateFlag.
+
+core {memory allocate device mask} MemoryAllocateFlag {MemoryAllocateFlag of 1}.
+
+core {memory allocate device address} MemoryAllocateFlag {MemoryAllocateFlag of 2}.
+
+core {memory allocate device address capture replay} MemoryAllocateFlag {MemoryAllocateFlag of 4}.
+
+# VkPointClippingBehavior
+(natural32) → PointClippingBehavior.
+
+core {point clipping behavior all clip planes} PointClippingBehavior {PointClippingBehavior of 0}.
+
+core {point clipping behavior user clip planes only} PointClippingBehavior {PointClippingBehavior of 1}.
+
+core {name of PointClippingBehavior $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_POINT_CLIPPING_BEHAVIOR_ALL_CLIP_PLANES"],
+    NamedNumber [$number 1, $name "VK_POINT_CLIPPING_BEHAVIOR_USER_CLIP_PLANES_ONLY"]
+  ]
+}.
+
+# VkTessellationDomainOrigin
+(natural32) → TessellationDomainOrigin.
+
+core {tessellation domain origin upper left} TessellationDomainOrigin {TessellationDomainOrigin of 0}.
+
+core {tessellation domain origin lower left} TessellationDomainOrigin {TessellationDomainOrigin of 1}.
+
+core {name of TessellationDomainOrigin $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_TESSELLATION_DOMAIN_ORIGIN_UPPER_LEFT"],
+    NamedNumber [$number 1, $name "VK_TESSELLATION_DOMAIN_ORIGIN_LOWER_LEFT"]
+  ]
+}.
+
+# VkFenceImportFlagBits
+(natural32) → FenceImportFlag.
+
+core {fence import temporary} FenceImportFlag {FenceImportFlag of 1}.
+
+# VkSemaphoreImportFlagBits
+(natural32) → SemaphoreImportFlag.
+
+core {semaphore import temporary} SemaphoreImportFlag {SemaphoreImportFlag of 1}.
+
+# VkSubgroupFeatureFlagBits
+(natural32) → SubgroupFeatureFlag.
+
+core {subgroup feature basic} SubgroupFeatureFlag {SubgroupFeatureFlag of 1}.
+
+core {subgroup feature vote} SubgroupFeatureFlag {SubgroupFeatureFlag of 2}.
+
+core {subgroup feature arithmetic} SubgroupFeatureFlag {SubgroupFeatureFlag of 4}.
+
+core {subgroup feature ballot} SubgroupFeatureFlag {SubgroupFeatureFlag of 8}.
+
+core {subgroup feature shuffle} SubgroupFeatureFlag {SubgroupFeatureFlag of 16}.
+
+core {subgroup feature shuffle relative} SubgroupFeatureFlag {SubgroupFeatureFlag of 32}.
+
+core {subgroup feature clustered} SubgroupFeatureFlag {SubgroupFeatureFlag of 64}.
+
+core {subgroup feature quad} SubgroupFeatureFlag {SubgroupFeatureFlag of 128}.
+
+# VkDriverId
+(natural32) → DriverId.
+
+core {driver id amd proprietary} DriverId {DriverId of 1}.
+
+core {driver id amd open source} DriverId {DriverId of 2}.
+
+core {driver id mesa radv} DriverId {DriverId of 3}.
+
+core {driver id nvidia proprietary} DriverId {DriverId of 4}.
+
+core {driver id intel proprietary windows} DriverId {DriverId of 5}.
+
+core {driver id intel open source mesa} DriverId {DriverId of 6}.
+
+core {driver id imagination proprietary} DriverId {DriverId of 7}.
+
+core {driver id qualcomm proprietary} DriverId {DriverId of 8}.
+
+core {driver id arm proprietary} DriverId {DriverId of 9}.
+
+core {driver id google swiftshader} DriverId {DriverId of 10}.
+
+core {driver id ggp proprietary} DriverId {DriverId of 11}.
+
+core {driver id broadcom proprietary} DriverId {DriverId of 12}.
+
+core {driver id mesa llvmpipe} DriverId {DriverId of 13}.
+
+core {driver id moltenvk} DriverId {DriverId of 14}.
+
+core {driver id coreavi proprietary} DriverId {DriverId of 15}.
+
+core {driver id juice proprietary} DriverId {DriverId of 16}.
+
+core {driver id verisilicon proprietary} DriverId {DriverId of 17}.
+
+core {driver id mesa turnip} DriverId {DriverId of 18}.
+
+core {driver id mesa v3dv} DriverId {DriverId of 19}.
+
+core {driver id mesa panvk} DriverId {DriverId of 20}.
+
+core {driver id samsung proprietary} DriverId {DriverId of 21}.
+
+core {driver id mesa venus} DriverId {DriverId of 22}.
+
+core {driver id mesa dozen} DriverId {DriverId of 23}.
+
+core {driver id mesa nvk} DriverId {DriverId of 24}.
+
+core {driver id imagination open source mesa} DriverId {DriverId of 25}.
+
+core {driver id mesa honeykrisp} DriverId {DriverId of 26}.
+
+core {driver id vulkan sc emulation on vulkan} DriverId {DriverId of 27}.
+
+core {name of DriverId $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 1, $name "VK_DRIVER_ID_AMD_PROPRIETARY"],
+    NamedNumber [$number 2, $name "VK_DRIVER_ID_AMD_OPEN_SOURCE"],
+    NamedNumber [$number 3, $name "VK_DRIVER_ID_MESA_RADV"],
+    NamedNumber [$number 4, $name "VK_DRIVER_ID_NVIDIA_PROPRIETARY"],
+    NamedNumber [$number 5, $name "VK_DRIVER_ID_INTEL_PROPRIETARY_WINDOWS"],
+    NamedNumber [$number 6, $name "VK_DRIVER_ID_INTEL_OPEN_SOURCE_MESA"],
+    NamedNumber [$number 7, $name "VK_DRIVER_ID_IMAGINATION_PROPRIETARY"],
+    NamedNumber [$number 8, $name "VK_DRIVER_ID_QUALCOMM_PROPRIETARY"],
+    NamedNumber [$number 9, $name "VK_DRIVER_ID_ARM_PROPRIETARY"],
+    NamedNumber [$number 10, $name "VK_DRIVER_ID_GOOGLE_SWIFTSHADER"],
+    NamedNumber [$number 11, $name "VK_DRIVER_ID_GGP_PROPRIETARY"],
+    NamedNumber [$number 12, $name "VK_DRIVER_ID_BROADCOM_PROPRIETARY"],
+    NamedNumber [$number 13, $name "VK_DRIVER_ID_MESA_LLVMPIPE"],
+    NamedNumber [$number 14, $name "VK_DRIVER_ID_MOLTENVK"],
+    NamedNumber [$number 15, $name "VK_DRIVER_ID_COREAVI_PROPRIETARY"],
+    NamedNumber [$number 16, $name "VK_DRIVER_ID_JUICE_PROPRIETARY"],
+    NamedNumber [$number 17, $name "VK_DRIVER_ID_VERISILICON_PROPRIETARY"],
+    NamedNumber [$number 18, $name "VK_DRIVER_ID_MESA_TURNIP"],
+    NamedNumber [$number 19, $name "VK_DRIVER_ID_MESA_V3DV"],
+    NamedNumber [$number 20, $name "VK_DRIVER_ID_MESA_PANVK"],
+    NamedNumber [$number 21, $name "VK_DRIVER_ID_SAMSUNG_PROPRIETARY"],
+    NamedNumber [$number 22, $name "VK_DRIVER_ID_MESA_VENUS"],
+    NamedNumber [$number 23, $name "VK_DRIVER_ID_MESA_DOZEN"],
+    NamedNumber [$number 24, $name "VK_DRIVER_ID_MESA_NVK"],
+    NamedNumber [$number 25, $name "VK_DRIVER_ID_IMAGINATION_OPEN_SOURCE_MESA"],
+    NamedNumber [$number 26, $name "VK_DRIVER_ID_MESA_HONEYKRISP"],
+    NamedNumber [$number 27, $name "VK_DRIVER_ID_VULKAN_SC_EMULATION_ON_VULKAN"]
+  ]
+}.
+
+# VkShaderFloatControlsIndependence
+(natural32) → ShaderFloatControlsIndependence.
+
+core {shader float controls independence32 bit only} ShaderFloatControlsIndependence {ShaderFloatControlsIndependence of 0}.
+
+core {shader float controls independence all} ShaderFloatControlsIndependence {ShaderFloatControlsIndependence of 1}.
+
+core {shader float controls independence none} ShaderFloatControlsIndependence {ShaderFloatControlsIndependence of 2}.
+
+core {name of ShaderFloatControlsIndependence $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SHADER_FLOAT_CONTROLS_INDEPENDENCE_32_BIT_ONLY"],
+    NamedNumber [$number 1, $name "VK_SHADER_FLOAT_CONTROLS_INDEPENDENCE_ALL"],
+    NamedNumber [$number 2, $name "VK_SHADER_FLOAT_CONTROLS_INDEPENDENCE_NONE"]
+  ]
+}.
+
+# VkDescriptorBindingFlagBits
+(natural32) → DescriptorBindingFlag.
+
+core {descriptor binding update after bind} DescriptorBindingFlag {DescriptorBindingFlag of 1}.
+
+core {descriptor binding update unused while pending} DescriptorBindingFlag {DescriptorBindingFlag of 2}.
+
+core {descriptor binding partially bound} DescriptorBindingFlag {DescriptorBindingFlag of 4}.
+
+core {descriptor binding variable descriptor count} DescriptorBindingFlag {DescriptorBindingFlag of 8}.
+
+# VkSamplerReductionMode
+(natural32) → SamplerReductionMode.
+
+core {sampler reduction mode weighted average} SamplerReductionMode {SamplerReductionMode of 0}.
+
+core {sampler reduction mode min} SamplerReductionMode {SamplerReductionMode of 1}.
+
+core {sampler reduction mode max} SamplerReductionMode {SamplerReductionMode of 2}.
+
+core {name of SamplerReductionMode $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE"],
+    NamedNumber [$number 1, $name "VK_SAMPLER_REDUCTION_MODE_MIN"],
+    NamedNumber [$number 2, $name "VK_SAMPLER_REDUCTION_MODE_MAX"]
+  ]
+}.
+
+# VkSemaphoreType
+(natural32) → SemaphoreType.
+
+core {semaphore type binary} SemaphoreType {SemaphoreType of 0}.
+
+core {semaphore type timeline} SemaphoreType {SemaphoreType of 1}.
+
+core {name of SemaphoreType $value} U8String {
+  name of (Integer of value) among [
+    NamedNumber [$number 0, $name "VK_SEMAPHORE_TYPE_BINARY"],
+    NamedNumber [$number 1, $name "VK_SEMAPHORE_TYPE_TIMELINE"]
+  ]
+}.
+
+# VkPipelineCreationFeedbackFlagBits
+(natural32) → PipelineCreationFeedbackFlag.
+
+core {pipeline creation feedback valid} PipelineCreationFeedbackFlag {PipelineCreationFeedbackFlag of 1}.
+
+core {pipeline creation feedback application pipeline cache hit} PipelineCreationFeedbackFlag {PipelineCreationFeedbackFlag of 2}.
+
+core {pipeline creation feedback base pipeline acceleration} PipelineCreationFeedbackFlag {PipelineCreationFeedbackFlag of 4}.
+
+# VkFormatFeatureFlagBits2
+NaturalNumber → FormatFeatureFlag2.
+
+core {format feature2 sampled image} FormatFeatureFlag2 {FormatFeatureFlag2 of 1}.
+
+core {format feature2 storage image} FormatFeatureFlag2 {FormatFeatureFlag2 of 2}.
+
+core {format feature2 storage image atomic} FormatFeatureFlag2 {FormatFeatureFlag2 of 4}.
+
+core {format feature2 uniform texel buffer} FormatFeatureFlag2 {FormatFeatureFlag2 of 8}.
+
+core {format feature2 storage texel buffer} FormatFeatureFlag2 {FormatFeatureFlag2 of 16}.
+
+core {format feature2 storage texel buffer atomic} FormatFeatureFlag2 {FormatFeatureFlag2 of 32}.
+
+core {format feature2 vertex buffer} FormatFeatureFlag2 {FormatFeatureFlag2 of 64}.
+
+core {format feature2 color attachment} FormatFeatureFlag2 {FormatFeatureFlag2 of 128}.
+
+core {format feature2 color attachment blend} FormatFeatureFlag2 {FormatFeatureFlag2 of 256}.
+
+core {format feature2 depth stencil attachment} FormatFeatureFlag2 {FormatFeatureFlag2 of 512}.
+
+core {format feature2 blit src} FormatFeatureFlag2 {FormatFeatureFlag2 of 1024}.
+
+core {format feature2 blit dst} FormatFeatureFlag2 {FormatFeatureFlag2 of 2048}.
+
+core {format feature2 sampled image filter linear} FormatFeatureFlag2 {FormatFeatureFlag2 of 4096}.
+
+core {format feature2 transfer src} FormatFeatureFlag2 {FormatFeatureFlag2 of 16384}.
+
+core {format feature2 transfer dst} FormatFeatureFlag2 {FormatFeatureFlag2 of 32768}.
+
+core {format feature2 sampled image filter minmax} FormatFeatureFlag2 {FormatFeatureFlag2 of 65536}.
+
+core {format feature2 midpoint chroma samples} FormatFeatureFlag2 {FormatFeatureFlag2 of 131072}.
+
+core {format feature2 sampled image ycbcr conversion linear filter} FormatFeatureFlag2 {FormatFeatureFlag2 of 262144}.
+
+core {format feature2 sampled image ycbcr conversion separate reconstruction filter} FormatFeatureFlag2 {FormatFeatureFlag2 of 524288}.
+
+core {format feature2 sampled image ycbcr conversion chroma reconstruction explicit} FormatFeatureFlag2 {FormatFeatureFlag2 of 1048576}.
+
+core {
+  format feature2 sampled image ycbcr conversion chroma reconstruction explicit forceable
+} FormatFeatureFlag2 {FormatFeatureFlag2 of 2097152}.
+
+core {format feature2 disjoint} FormatFeatureFlag2 {FormatFeatureFlag2 of 4194304}.
+
+core {format feature2 cosited chroma samples} FormatFeatureFlag2 {FormatFeatureFlag2 of 8388608}.
+
+core {format feature2 storage read without format} FormatFeatureFlag2 {FormatFeatureFlag2 of 2147483648}.
+
+core {format feature2 storage write without format} FormatFeatureFlag2 {FormatFeatureFlag2 of 4294967296}.
+
+core {format feature2 sampled image depth comparison} FormatFeatureFlag2 {FormatFeatureFlag2 of 8589934592}.
+
+core {format feature2 sampled image filter cubic} FormatFeatureFlag2 {FormatFeatureFlag2 of 8192}.
+
+# ---- names ----
+Struct [$number Integer, $name U8String] → NamedNumber.
+
+core {name of Integer $number among (List of NamedNumber) $known} U8String {
+  (first of known where {(_ $number) equals number}) match [$none {U8String of number}, $some {_ $name}]
+}.
