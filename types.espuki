@@ -71,6 +71,31 @@ CAddress → DebugUtilsMessengerCallback.
 
 CAddress → DebugUtilsMessenger.
 
+# ---- numbers with a meaning of their own ----
+core {api version10} (natural32) {4194304}.
+
+core {api version11} (natural32) {4198400}.
+
+core {api version12} (natural32) {4202496}.
+
+core {api version13} (natural32) {4206592}.
+
+core {attachment unused} (natural32) {4294967295}.
+
+core {lod clamp none} Float64 {1000.0}.
+
+core {queue family external} (natural32) {4294967294}.
+
+core {queue family ignored} (natural32) {4294967295}.
+
+core {remaining array layers} (natural32) {4294967295}.
+
+core {remaining mip levels} (natural32) {4294967295}.
+
+core {subpass external} (natural32) {4294967295}.
+
+core {whole size} NaturalNumber {18446744073709551615}.
+
 # ---- enums and flags ----
 
 # VkResult

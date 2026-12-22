@@ -2854,6 +2854,12 @@ core {memory requirements2 extension size StructureType $type} NaturalNumber {
   size of type among [ExtensionSize [$type (structure type memory dedicated requirements), $size 24]]
 }.
 
+core {
+  memory dedicated requirements among (List of MemoryRequirements2Extension) $extensions
+} MemoryDedicatedRequirements? {
+  extensions map {_ match [$memoryDedicatedRequirements {[_]}]}; flattened _; first of _
+}.
+
 # VkBufferMemoryRequirementsInfo2
 Struct [$buffer Buffer] → BufferMemoryRequirementsInfo2.
 
@@ -3423,6 +3429,1546 @@ core {physical device features2 extension size StructureType $type} NaturalNumbe
   ]
 }.
 
+core {
+  physical device16 bit storage features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDevice16BitStorageFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[_]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device multiview features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceMultiviewFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[_]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device variable pointers features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceVariablePointersFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[_]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device protected memory features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceProtectedMemoryFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[_]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device sampler ycbcr conversion features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceSamplerYcbcrConversionFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[_]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader draw parameters features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderDrawParametersFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[_]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device vulkan11 features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceVulkan11Features? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[_]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device vulkan12 features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceVulkan12Features? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[_]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device8 bit storage features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDevice8BitStorageFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[_]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader atomic int64 features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderAtomicInt64Features? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[_]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader float16 int8 features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderFloat16Int8Features? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[_]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device descriptor indexing features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceDescriptorIndexingFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[_]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device vulkan memory model features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceVulkanMemoryModelFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[_]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device imageless framebuffer features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceImagelessFramebufferFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[_]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device uniform buffer standard layout features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceUniformBufferStandardLayoutFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[_]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader subgroup extended types features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderSubgroupExtendedTypesFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[_]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device separate depth stencil layouts features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceSeparateDepthStencilLayoutsFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[_]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device host query reset features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceHostQueryResetFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[_]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device timeline semaphore features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceTimelineSemaphoreFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[_]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device buffer device address features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceBufferDeviceAddressFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[_]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device vulkan13 features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceVulkan13Features? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[_]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader terminate invocation features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderTerminateInvocationFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[_]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader demote to helper invocation features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderDemoteToHelperInvocationFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[_]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device private data features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDevicePrivateDataFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[_]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device pipeline creation cache control features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDevicePipelineCreationCacheControlFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[_]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device synchronization2 features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceSynchronization2Features? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[_]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device zero initialize workgroup memory features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[_]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device image robustness features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceImageRobustnessFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[_]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device subgroup size control features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceSubgroupSizeControlFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[_]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device inline uniform block features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceInlineUniformBlockFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[_]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device texture compression astchdr features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceTextureCompressionASTCHDRFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[_]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device dynamic rendering features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceDynamicRenderingFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[_]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader integer dot product features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderIntegerDotProductFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[_]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device maintenance4 features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceMaintenance4Features? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[_]},
+      $physicalDeviceShaderAtomicFloatFeatures {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader atomic float features among (List of PhysicalDeviceFeatures2Extension) $extensions
+} PhysicalDeviceShaderAtomicFloatFeatures? {
+  extensions map {
+    _ match [
+      $physicalDevice16BitStorageFeatures {[]},
+      $physicalDeviceMultiviewFeatures {[]},
+      $physicalDeviceVariablePointersFeatures {[]},
+      $physicalDeviceProtectedMemoryFeatures {[]},
+      $physicalDeviceSamplerYcbcrConversionFeatures {[]},
+      $physicalDeviceShaderDrawParametersFeatures {[]},
+      $physicalDeviceVulkan11Features {[]},
+      $physicalDeviceVulkan12Features {[]},
+      $physicalDevice8BitStorageFeatures {[]},
+      $physicalDeviceShaderAtomicInt64Features {[]},
+      $physicalDeviceShaderFloat16Int8Features {[]},
+      $physicalDeviceDescriptorIndexingFeatures {[]},
+      $physicalDeviceVulkanMemoryModelFeatures {[]},
+      $physicalDeviceImagelessFramebufferFeatures {[]},
+      $physicalDeviceUniformBufferStandardLayoutFeatures {[]},
+      $physicalDeviceShaderSubgroupExtendedTypesFeatures {[]},
+      $physicalDeviceSeparateDepthStencilLayoutsFeatures {[]},
+      $physicalDeviceHostQueryResetFeatures {[]},
+      $physicalDeviceTimelineSemaphoreFeatures {[]},
+      $physicalDeviceBufferDeviceAddressFeatures {[]},
+      $physicalDeviceVulkan13Features {[]},
+      $physicalDeviceShaderTerminateInvocationFeatures {[]},
+      $physicalDeviceShaderDemoteToHelperInvocationFeatures {[]},
+      $physicalDevicePrivateDataFeatures {[]},
+      $physicalDevicePipelineCreationCacheControlFeatures {[]},
+      $physicalDeviceSynchronization2Features {[]},
+      $physicalDeviceZeroInitializeWorkgroupMemoryFeatures {[]},
+      $physicalDeviceImageRobustnessFeatures {[]},
+      $physicalDeviceSubgroupSizeControlFeatures {[]},
+      $physicalDeviceInlineUniformBlockFeatures {[]},
+      $physicalDeviceTextureCompressionASTCHDRFeatures {[]},
+      $physicalDeviceDynamicRenderingFeatures {[]},
+      $physicalDeviceShaderIntegerDotProductFeatures {[]},
+      $physicalDeviceMaintenance4Features {[]},
+      $physicalDeviceShaderAtomicFloatFeatures {[_]}
+    ]
+  }; flattened _; first of _
+}.
+
 # VkPhysicalDeviceProperties2
 Struct [
   $extensions (List of PhysicalDeviceProperties2Extension),
@@ -3696,6 +5242,538 @@ core {physical device properties2 extension size StructureType $type} NaturalNum
   ]
 }.
 
+core {
+  physical device point clipping properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDevicePointClippingProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[_]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device multiview properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceMultiviewProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[_]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device protected memory properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceProtectedMemoryProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[_]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device id properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceIDProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[_]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device maintenance3 properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceMaintenance3Properties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[_]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device vulkan11 properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceVulkan11Properties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[_]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device vulkan12 properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceVulkan12Properties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[_]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device driver properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceDriverProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[_]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device float controls properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceFloatControlsProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[_]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device descriptor indexing properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceDescriptorIndexingProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[_]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device depth stencil resolve properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceDepthStencilResolveProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[_]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device sampler filter minmax properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceSamplerFilterMinmaxProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[_]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device timeline semaphore properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceTimelineSemaphoreProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[_]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device vulkan13 properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceVulkan13Properties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[_]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device subgroup size control properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceSubgroupSizeControlProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[_]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device inline uniform block properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceInlineUniformBlockProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[_]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device shader integer dot product properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceShaderIntegerDotProductProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[_]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device texel buffer alignment properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceTexelBufferAlignmentProperties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[_]},
+      $physicalDeviceMaintenance4Properties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  physical device maintenance4 properties among (List of PhysicalDeviceProperties2Extension) $extensions
+} PhysicalDeviceMaintenance4Properties? {
+  extensions map {
+    _ match [
+      $physicalDevicePointClippingProperties {[]},
+      $physicalDeviceMultiviewProperties {[]},
+      $physicalDeviceProtectedMemoryProperties {[]},
+      $physicalDeviceIDProperties {[]},
+      $physicalDeviceMaintenance3Properties {[]},
+      $physicalDeviceVulkan11Properties {[]},
+      $physicalDeviceVulkan12Properties {[]},
+      $physicalDeviceDriverProperties {[]},
+      $physicalDeviceFloatControlsProperties {[]},
+      $physicalDeviceDescriptorIndexingProperties {[]},
+      $physicalDeviceDepthStencilResolveProperties {[]},
+      $physicalDeviceSamplerFilterMinmaxProperties {[]},
+      $physicalDeviceTimelineSemaphoreProperties {[]},
+      $physicalDeviceVulkan13Properties {[]},
+      $physicalDeviceSubgroupSizeControlProperties {[]},
+      $physicalDeviceInlineUniformBlockProperties {[]},
+      $physicalDeviceShaderIntegerDotProductProperties {[]},
+      $physicalDeviceTexelBufferAlignmentProperties {[]},
+      $physicalDeviceMaintenance4Properties {[_]}
+    ]
+  }; flattened _; first of _
+}.
+
 # VkFormatProperties2
 Struct [
   $extensions (List of FormatProperties2Extension),
@@ -3723,6 +5801,8 @@ core {
 core {format properties2 extension size StructureType $type} NaturalNumber {
   size of type among [ExtensionSize [$type (structure type format properties3), $size 40]]
 }.
+
+core {format properties3 among (List of FormatProperties2Extension) $extensions} FormatProperties3? {extensions map {_ match [$formatProperties3 {[_]}]}; flattened _; first of _}.
 
 # VkPhysicalDeviceImageFormatInfo2
 Struct [
@@ -3811,6 +5891,28 @@ core {image format properties2 extension size StructureType $type} NaturalNumber
     ],
     ExtensionSize [$type (structure type external image format properties), $size 32]
   ]
+}.
+
+core {
+  sampler ycbcr conversion image format properties among (List of ImageFormatProperties2Extension) $extensions
+} SamplerYcbcrConversionImageFormatProperties? {
+  extensions map {
+    _ match [
+      $samplerYcbcrConversionImageFormatProperties {[_]},
+      $externalImageFormatProperties {[]}
+    ]
+  }; flattened _; first of _
+}.
+
+core {
+  external image format properties among (List of ImageFormatProperties2Extension) $extensions
+} ExternalImageFormatProperties? {
+  extensions map {
+    _ match [
+      $samplerYcbcrConversionImageFormatProperties {[]},
+      $externalImageFormatProperties {[_]}
+    ]
+  }; flattened _; first of _
 }.
 
 # VkQueueFamilyProperties2
@@ -4110,6 +6212,12 @@ core {descriptor set layout support extension size StructureType $type} NaturalN
       $size 24
     ]
   ]
+}.
+
+core {
+  descriptor set variable descriptor count layout support among (List of DescriptorSetLayoutSupportExtension) $extensions
+} DescriptorSetVariableDescriptorCountLayoutSupport? {
+  extensions map {_ match [$descriptorSetVariableDescriptorCountLayoutSupport {[_]}]}; flattened _; first of _
 }.
 
 # VkAttachmentDescription2

@@ -99,7 +99,7 @@ sub members {
 }
 
 # What the versions and the extensions have.
-my (@wanted_types, @wanted_commands, %extension_command);
+my (@wanted_types, @wanted_commands, %extension_command, %wanted_constant);
 while ($registry =~ /<(feature|extension)\b([^>]*?name="(\w+)"[^>]*)>(.*?)<\/\1>\s*(?=<|$)/gs) {
   my ($attributes, $name, $body) = (attributes($2), $3, $4);
   next unless $versions{$name} || grep { $_ eq $name } @extensions;
@@ -110,6 +110,7 @@ while ($registry =~ /<(feature|extension)\b([^>]*?name="(\w+)"[^>]*)>(.*?)<\/\1>
     next if $require->{depends} && grep { !$versions{$_} && !(grep { $_ eq $name } @extensions) } $require->{depends} =~ /(VK_\w+)/g and
       grep { my $needed = $_; !$versions{$needed} && !(grep { $_ eq $needed } @extensions) } $require->{depends} =~ /(VK_\w+)/g;
     push @wanted_types, $content =~ /<type name="(\w+)"/g;
+    $wanted_constant{$_} = 1 for $content =~ /<enum name="(\w+)"/g;
     for my $command ($content =~ /<command name="(\w+)"/g) {
       push @wanted_commands, $command;
       # The loader has the commands of the versions and of the windows. The others come from the driver.
@@ -147,7 +148,7 @@ sub words_of_constant {
   my $vendors = join '|', @vendors;
   $constant =~ s/^VK_//;
   $constant =~ s/_(?:$vendors)$//;
-  $constant =~ s/_BIT$// if $enums{$enum}{bits};
+  $constant =~ s/_BIT$// if $enum && $enums{$enum}{bits};
   my $words = joined_words(split /_/, lc $constant);
   return $enum eq 'VkResult' ? "result $words" : $words;
 }
@@ -427,6 +428,17 @@ for my $type (grep { $_->{category} =~ /^(?:handle|funcpointer)$/ } @used) {
   take_name(type_name($type->{name}), $type->{name});
   $types_text .= 'CAddress → ' . type_name($type->{name}) . ".\n";
 }
+$types_text .= section('numbers with a meaning of their own');
+$types_text .= "core {api version1$_} (natural32) {" . ((1 << 22) + ($_ << 12)) . "}.\n" for 0 .. 3;
+for my $name (sort grep { $wanted_constant{$_} } keys %constants) {
+  my $value = $constants{$name};
+  my ($type, $number) = $value =~ /^\(~(\d+)ULL\)$/ ? ('NaturalNumber', '18446744073709551615') : $value =~ /^\(~(\d+)U\)$/ ? ('(natural32)', 4294967295 - $1)
+    : $value =~ /^([\d.]+)F$/ ? ('Float64', $1) : next;
+  my $words = words_of_constant($name, '');
+  take_name($words, $name);
+  $types_text .= "core {$words} $type {$number}.\n";
+  push @checks, "$name == $number" . ($type eq 'Float64' ? '' : 'ULL');
+}
 $types_text .= section('enums and flags');
 for my $type (grep { $_->{category} eq 'enum' } @used) {
   my ($name, $enum) = ($type->{name}, $enums{ $type->{name} });
@@ -515,12 +527,17 @@ for my $struct (@structs) {
     $structs_text .= "core {$words in Written \$written at NaturalNumber \$offset} $espuki {\n  $espuki [\n" . join(",\n", map { "    \$$_->[0] " . grouped_field($_->[1]) } @read) . "\n  ]\n}.\n";
     $structs_text .= "core {$words size} NaturalNumber {$size}.\n";
     if ($extended{$name}) {
-      my $code = "assertion failed \"This structure type cannot extend $name.\"";
       my @variants = grep { has_type_number($_) } @{ $extended{$name} };
       $structs_text .= "core {$words extension StructureType \$type in Written \$written at NaturalNumber \$offset} ${espuki}Extension {\n"
         . "  assert ((" . "[" . join(', ', map { "structure type " . type_number_words($_) } @variants) . "]) contains type) because \"This structure type must extend $name.\".\n"
         . nested_choice($espuki, \@variants, '  ') . "}.\n"
         . "core {$words extension size StructureType \$type} NaturalNumber {\n  size of type among [\n" . join(",\n", map { "    ExtensionSize [\$type " . type_number($_) . ", \$size " . (layout_of_type($_->{name}))[0] . ']' } @variants) . "\n  ]\n}.\n";
+    }
+    # Reads one struct out of the ones that the call filled.
+    for my $variant ($extended{$name} ? map { type_name($_->{name}) } @{ $extended{$name} } : ()) {
+      my @arms = map { "\$" . lcfirst(type_name($_->{name})) . (type_name($_->{name}) eq $variant ? ' {[_]}' : ' {[]}') } @{ $extended{$name} };
+      $structs_text .= "core {" . words_of_name($variant) . " among (List of ${espuki}Extension) \$extensions} $variant? {\n"
+        . "  extensions map {_ match [" . join(', ', @arms) . "]}; flattened _; first of _\n}.\n";
     }
   }
 }
@@ -772,8 +789,149 @@ sub list_command {
   return $text . "core {$words answer in Written \$written} $gives {$read}.\nshell {$signature} $gives {\n$setup  $run$release  $words answer in (list \$written)\n}.\n";
 }
 
+# ---- samples: a value of every struct, and C code that compares or writes the same value ----
+my ($counter, @sampled) = (0);
+# The Espuki code of a value of a type, with one line in @sampled for each member: its C expression, its value in C and
+# how to compare it. `$gotten` says that C writes the struct.
+sub sample_scalar {
+  my ($type, $place, $gotten, $may_miss) = @_;
+  my $number = ++$counter;
+  my $espuki = type_name($type);
+  my $some = sub { my ($code) = @_; return $may_miss ? "($espuki?) [\$some ($code)]" : $code };
+  if ($number{$type} || $type eq 'float' || $type eq 'VkBool32' || $type eq 'VkDeviceAddress') {
+    my $c_type = $type;
+    my ($code, $c_code) = $type eq 'float' ? ("$number.5", "$number.5f") : $type eq 'VkBool32' ? $number % 2 ? ('true', 'VK_TRUE') : ('false', 'VK_FALSE')
+      : $type eq 'VkDeviceAddress' ? ("DeviceAddress of (NaturalNumber of ${number}000000000)", "${number}000000000ULL")
+      : $type eq 'uint8_t' ? ($number % 256) x 2 : $type eq 'int32_t' ? ("-$number") x 2
+      : $number{$type}[2] == 8 ? ("${number}000000000", "${number}000000000ULL") : ($number, "${number}u");
+    push @sampled, [$place, $c_code];
+    return $code;
+  }
+  my $category = category($type);
+  if ($category =~ /^(?:handle|funcpointer)$/) {
+    push @sampled, [$place, '(void *)' . $number * 16, $type];
+    return $some->("$espuki of (CAddress of (NaturalNumber of " . $number * 16 . '))');
+  }
+  if ($category eq 'enum') {
+    my $values = $enums{$type}{values};
+    my $value = $values->[$number % @$values];
+    push @sampled, [$place, $value->{name}];
+    return $some->(words_of_constant($value->{name}, $type));
+  }
+  if ($category eq 'bitmask') {
+    my @flags = grep { my $flag = $_->{number}; $flag && ($flag & ($flag - 1)) == 0 } @{ $enums{ $types{ flag_bits($type) }{alias} // flag_bits($type) }{values} };
+    my @chosen = @flags[sort { $flags[$a]{number} <=> $flags[$b]{number} } keys %{ { map { $_ % @flags => 1 } $number, $number + 1 } }];
+    push @sampled, [$place, '(' . join(' | ', map { $_->{name} } @chosen) . ')'];
+    return '[' . join(', ', map { '(' . words_of_constant($_->{name}, flag_bits($type)) . ')' } @chosen) . ']';
+  }
+  return sample_struct($types{$type}, $place, $gotten, 0);
+}
+sub sample_struct {
+  my ($struct, $place, $gotten, $whole) = @_;
+  my $espuki = type_name($struct->{name});
+  if ($struct->{category} eq 'union') {
+    my $members = $struct->{members};
+    my $member = $members->[++$counter % @$members];
+    return "$espuki [\$" . member_name($member->{name}) . ' (' . sample_member($struct, $member, $place, $gotten) . ')]';
+  }
+  my @fields;
+  for my $member (@{ $struct->{members} }) {
+    my ($name, $c_place) = ($member->{name}, "$place.$member->{name}");
+    if ($name eq 'sType') { push @sampled, [$c_place, $member->{values}]; next }
+    if ($name eq 'pNext') {
+      my @extensions = $whole && !$gotten ? @{ $extended{ $struct->{name} } // [] } : ();
+      # The first two that can go one after another.
+      @extensions = grep { @{ $plans{ $_->{name} }{fields} } } @extensions;
+      @extensions = @extensions[0, 1] if @extensions > 2;
+      my ($pointer, @codes) = ($c_place);
+      for my $extension (@extensions) {
+        my $variant = type_name($extension->{name});
+        push @codes, "(${espuki}Extension [\$" . lcfirst($variant) . ' (' . sample_struct($extension, "(*(const $extension->{name} *)$pointer)", 0, 0) . ')])';
+        $pointer = "((const $extension->{name} *)$pointer)->pNext";
+        pop @sampled if $sampled[-1][0] eq $pointer;
+        @sampled = grep { $_->[0] ne "(*(const $extension->{name} *)" . ($pointer =~ /^\(\(const \w+ \*\)(.*)\)->pNext$/)[0] . ').pNext' } @sampled;
+      }
+      push @sampled, [$pointer, 'NULL'];
+      push @fields, ['extensions', '[' . join(', ', @codes) . ']'] if $extended{ $struct->{name} };
+      next;
+    }
+    my @lists = grep { $_->{len} && $_->{len} =~ /^\Q$name\E(?:,|$)/ && ($_->{constant} || @{ $_->{sizes} }) } @{ $struct->{members} };
+    if (@lists && !$member->{stars}) {
+      push @sampled, [$c_place, 2];
+      push @fields, [member_name($name), 2] if $own_counts{"$struct->{name}.$name"};
+      next;
+    }
+    if ($struct->{name} eq 'VkShaderModuleCreateInfo' && $name eq 'codeSize') { push @sampled, [$c_place, 8]; next }
+    my $one = $member->{type} =~ /^(?:void|char)$/ ? undef : value_kind($member->{type});
+    if ($one && $one->{reserved}) { push @sampled, [$c_place, 0]; next }
+    if ($member->{stars} && $member->{len} && !$member->{constant}) { push @sampled, [$c_place, 'NULL']; next }
+    push @fields, [member_name($name), sample_member($struct, $member, $c_place, $gotten)];
+  }
+  return "$espuki [" . join(', ', map { "\$$_->[0] ($_->[1])" } @fields) . ']';
+}
+sub sample_member {
+  my ($struct, $member, $place, $gotten) = @_;
+  my $type = $member->{type};
+  $place .= ".$member->{name}" if $struct->{category} eq 'union';
+  my $some = is_optional($member);
+  if ($type eq 'char') {
+    my @texts = map { 'text ' . ++$counter } $member->{stars} == 2 ? (1, 2) : 1;
+    push @sampled, map { [$member->{stars} == 2 ? "$place\[$_]" : $place, "\"$texts[$_]\"", 'text'] } 0 .. $#texts;
+    return $member->{stars} == 2 ? '[' . join(', ', map { "\"$_\"" } @texts) . ']' : "\"$texts[0]\"";
+  }
+  if ($type eq 'void') {
+    my $number = ++$counter;
+    if ($member->{len}) { push @sampled, map { ["((const unsigned char *)$place)[$_]", ($number + $_) % 256] } 0, 1; return '[' . join(', ', map { ($number + $_) % 256 } 0, 1) . ']' }
+    push @sampled, [$place, '(void *)' . $number * 16];
+    return '(CAddress?) [$some (CAddress of (NaturalNumber of ' . $number * 16 . '))]';
+  }
+  if ($member->{stars} && !$member->{len} && $is_struct{$type}) {
+    my $code = sample_scalar($type, "(*$place)", $gotten, 0);
+    return $some ? type_name($type) . "? [\$some ($code)]" =~ s/^(\w+\?)/($1)/r : $code;
+  }
+  if ($member->{stars} || @{ $member->{sizes} }) {
+    my $count = 1;
+    $count *= $_ for @{ $member->{sizes} };
+    $count = 2 if $member->{stars} || $member->{len};
+    my $inner = @{ $member->{sizes} } > 1 ? "((const $type *)$place)" : $place;
+    die "$struct->{name}.$member->{name} is an array of arrays that C writes\n" if $gotten && @{ $member->{sizes} } > 1;
+    return '[' . join(', ', map { '(' . sample_scalar($type, "$inner\[$_]", $gotten, 0) . ')' } 0 .. $count - 1) . ']';
+  }
+  my $category = category($type);
+  my $may_miss = $some && ($category =~ /^(?:handle|funcpointer)$/ || $category eq 'enum' && $enums{$type}{bits});
+  return sample_scalar($type, $place, $gotten, $may_miss);
+}
+my ($samples_c, $samples_h, $samples_espuki, @tests) = ('', '', '');
+for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fields} } } @structs) {
+  my ($name, $espuki) = ($struct->{name}, type_name($struct->{name}));
+  my $words = words_of_name($espuki);
+  if ($given{$name}) {
+    ($counter, @sampled) = (0);
+    $samples_espuki .= "\ncore {given $words} (List of (List of CValue)) {\n  [encoded (" . sample_struct($struct, '(*given)', 0, 1) . ")]\n}.\n"
+      . "input {comparison of $words} (Validated of (integer32)) {\n  memory with (given $words) → place.\n  call \"compare_$name\" of (samples) with [place] giving (integer32) → line.\n  free place.\n  sound line\n}.\n";
+    $samples_h .= "int compare_$name(const $name *given);\n";
+    $samples_c .= "int compare_$name(const $name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  CHECK(' . (($kind // '') eq 'text' ? "!strcmp($place, $value)" : "$place == " . (($kind // '') && $kind ne 'text' ? "($kind)$value" : $value)) . ");\n" } @sampled) . "  return 0;\n}\n";
+    push @tests, "  print (report on \"$name in C\" with (value from (comparison of $words))).";
+  }
+  if ($gotten{$name}) {
+    ($counter, @sampled) = (0);
+    my $code = sample_struct($struct, '(*given)', 1, 1);
+    $samples_espuki .= "\ncore {written $words agrees Written \$written} Boolean {\n  ($words in written at 0) equals ($code)\n}.\n"
+      . "shell {check written $words} Boolean {\n  value from (new memory of ($words size) bytes) → place.\n  call \"write_$name\" of (samples) with [place].\n  value from (written ($words size) bytes at place) → written.\n  free (pointer to place).\n  written $words agrees written\n}.\n";
+    $samples_h .= "void write_$name($name *given);\n";
+    $samples_c .= "void write_$name($name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  ' . (($kind // '') eq 'text' ? "strcpy($place, $value)" : "$place = " . ($kind ? "($kind)$value" : $value)) . ";\n" } @sampled) . "}\n";
+    push @tests, "  print (report on \"$name from C\" with (check written $words)).";
+  }
+}
+
 # ---- files ----
-my %files = ('types.espuki' => $types_text, 'structs.espuki' => $structs_text, 'commands.espuki' => $commands_text,
+my $c_header = "// Written by scripts/generate.pl.";
+my %files = ('tests/samples.h' => "$c_header Functions that compare the structs that Espuki gives, and write the ones that it reads.\n#include <vulkan/vulkan.h>\n$samples_h",
+  'tests/samples.c' => "$c_header Each comparison gives 0 or the line of the first member that differs.\n#include <stddef.h>\n#include <string.h>\n#include \"samples.h\"\n#define CHECK(holds) do { if (!(holds)) return __LINE__; } while (0)\n$samples_c",
+  'tests/samples.espuki' => $header . "# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh\n# builds tests/samples.c as the library that it calls.\nimport \"c\".\nimport \"../memory.espuki\".\nimport \"../problems.espuki\".\nimport \"../structs.espuki\".\nimport \"../types.espuki\".\n\ncore {samples} CLibrary {CLibrary [\$name \"samples\", \$headers [\"samples.h\"]]}.\n"
+    . "core {report on U8String \$name with (integer32) \$line} TerminalText {\n  (line equals 0) match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name, \" at line \", U8String of (Integer of line)] separated by \"\")}]\n}.\ncore {report on U8String \$name with Boolean \$agrees} TerminalText {\n  agrees match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name] separated by \"\")}]\n}.\n"
+    . "$samples_espuki\nshell {main} Nothing {\n" . join("\n", @tests) . "\n}.\n",
+  'types.espuki' => $types_text, 'structs.espuki' => $structs_text, 'commands.espuki' => $commands_text,
   'tests/layout.c' => "// Written by scripts/generate.pl. clang accepts it only when the headers of Vulkan agree with the numbers, the sizes and\n// the places that the library uses.\n#include <stddef.h>\n#include <vulkan/vulkan.h>\n" . join('', map { my $check = $_; my $text = $check =~ s/"/\\"/gr; "_Static_assert($check, \"$text\");\n" } @checks));
 for my $name (sort keys %files) {
   open my $out, '>', "$FindBin::Bin/../$name" or die "$name: $!\n";
