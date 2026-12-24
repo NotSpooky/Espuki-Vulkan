@@ -18,7 +18,7 @@ core {report on U8String $name with Boolean $agrees} TerminalText {
 core {given instance create info} (List of (List of CValue)) {
   [encoded (InstanceCreateInfo [$extensions ([(InstanceCreateInfoExtension [$debugUtilsMessengerCreateInfo (DebugUtilsMessengerCreateInfo [$messageSeverity ([(debug utils message severity info), (debug utils message severity warning)]), $messageType ([(debug utils message type general), (debug utils message type performance)]), $userCallback (DebugUtilsMessengerCallback of (CAddress of (NaturalNumber of 48))), $userData ((CAddress?) [$some (CAddress of (NaturalNumber of 64))])])])]), $applicationInfo (ApplicationInfo? [$some (ApplicationInfo [$applicationName ("text 6"), $applicationVersion (7), $engineName ("text 8"), $engineVersion (9), $apiVersion (10)])]), $enabledLayerNames (["text 11", "text 12"]), $enabledExtensionNames (["text 13", "text 14"])])]
 }.
-input {comparison of instance create info} (Validated of (integer32)) {
+input {comparison of instance create info} (Result of (integer32)) {
   memory with (given instance create info) → place.
   call "compare_VkInstanceCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -50,7 +50,7 @@ shell {check written sparse image format properties} Boolean {
 core {given fence create info} (List of (List of CValue)) {
   [encoded (FenceCreateInfo [$extensions ([(FenceCreateInfoExtension [$exportFenceCreateInfo (ExportFenceCreateInfo [$handleTypes ([(external fence handle type opaque win32), (external fence handle type opaque win32 kmt)])])])]), $flags ([(fence create signaled)])])]
 }.
-input {comparison of fence create info} (Validated of (integer32)) {
+input {comparison of fence create info} (Result of (integer32)) {
   memory with (given fence create info) → place.
   call "compare_VkFenceCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -60,7 +60,7 @@ input {comparison of fence create info} (Validated of (integer32)) {
 core {given image view create info} (List of (List of CValue)) {
   [encoded (ImageViewCreateInfo [$extensions ([(ImageViewCreateInfoExtension [$imageViewUsageCreateInfo (ImageViewUsageCreateInfo [$usage ([(image usage transfer dst), (image usage sampled)])])]), (ImageViewCreateInfoExtension [$samplerYcbcrConversionInfo (SamplerYcbcrConversionInfo [$conversion (SamplerYcbcrConversion of (CAddress of (NaturalNumber of 32)))])])]), $image (Image of (CAddress of (NaturalNumber of 48))), $viewType (image view type1d array), $format (format b5g6r5 unorm pack16), $components (ComponentMapping [$r (component swizzle identity), $g (component swizzle zero), $b (component swizzle one), $a (component swizzle r)]), $subresourceRange (ImageSubresourceRange [$aspectMask ([(image aspect plane1), (image aspect plane2)]), $baseMipLevel (13), $levelCount (14), $baseArrayLayer (15), $layerCount (16)])])]
 }.
-input {comparison of image view create info} (Validated of (integer32)) {
+input {comparison of image view create info} (Result of (integer32)) {
   memory with (given image view create info) → place.
   call "compare_VkImageViewCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -70,7 +70,7 @@ input {comparison of image view create info} (Validated of (integer32)) {
 core {given pipeline tessellation state create info} (List of (List of CValue)) {
   [encoded (PipelineTessellationStateCreateInfo [$extensions ([(PipelineTessellationStateCreateInfoExtension [$pipelineTessellationDomainOriginStateCreateInfo (PipelineTessellationDomainOriginStateCreateInfo [$domainOrigin (tessellation domain origin lower left)])])]), $patchControlPoints (2)])]
 }.
-input {comparison of pipeline tessellation state create info} (Validated of (integer32)) {
+input {comparison of pipeline tessellation state create info} (Result of (integer32)) {
   memory with (given pipeline tessellation state create info) → place.
   call "compare_VkPipelineTessellationStateCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -80,7 +80,7 @@ input {comparison of pipeline tessellation state create info} (Validated of (int
 core {given pipeline color blend attachment state} (List of (List of CValue)) {
   [encoded (PipelineColorBlendAttachmentState [$blendEnable (true), $srcColorBlendFactor (blend factor src color), $dstColorBlendFactor (blend factor one minus src color), $colorBlendOp (blend op max), $srcAlphaBlendFactor (blend factor one minus dst color), $dstAlphaBlendFactor (blend factor src alpha), $alphaBlendOp (blend op reverse subtract), $colorWriteMask ([(color component r), (color component g)])])]
 }.
-input {comparison of pipeline color blend attachment state} (Validated of (integer32)) {
+input {comparison of pipeline color blend attachment state} (Result of (integer32)) {
   memory with (given pipeline color blend attachment state) → place.
   call "compare_VkPipelineColorBlendAttachmentState" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -90,7 +90,7 @@ input {comparison of pipeline color blend attachment state} (Validated of (integ
 core {given descriptor pool size} (List of (List of CValue)) {
   [encoded (DescriptorPoolSize [$type (descriptor type combined image sampler), $descriptorCount (2)])]
 }.
-input {comparison of descriptor pool size} (Validated of (integer32)) {
+input {comparison of descriptor pool size} (Result of (integer32)) {
   memory with (given descriptor pool size) → place.
   call "compare_VkDescriptorPoolSize" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -100,7 +100,7 @@ input {comparison of descriptor pool size} (Validated of (integer32)) {
 core {given subpass description} (List of (List of CValue)) {
   [encoded (SubpassDescription [$pipelineBindPoint (pipeline bind point compute), $inputAttachments ([(AttachmentReference [$attachment (3), $layout (image layout depth stencil read only optimal)]), (AttachmentReference [$attachment (6), $layout (image layout transfer dst optimal)])]), $colorAttachments ([(AttachmentReference [$attachment (9), $layout (image layout depth attachment stencil read only optimal)]), (AttachmentReference [$attachment (12), $layout (image layout stencil attachment optimal)])]), $resolveAttachments ([(AttachmentReference [$attachment (15), $layout (image layout attachment optimal)]), (AttachmentReference [$attachment (18), $layout (image layout general)])]), $depthStencilAttachment (AttachmentReference? [$some (AttachmentReference [$attachment (21), $layout (image layout depth stencil read only optimal)])]), $preserveAttachments ([(23), (24)])])]
 }.
-input {comparison of subpass description} (Validated of (integer32)) {
+input {comparison of subpass description} (Result of (integer32)) {
   memory with (given subpass description) → place.
   call "compare_VkSubpassDescription" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -110,7 +110,7 @@ input {comparison of subpass description} (Validated of (integer32)) {
 core {given image blit} (List of (List of CValue)) {
   [encoded (ImageBlit [$srcSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (3), $baseArrayLayer (4), $layerCount (5)]), $srcOffsets ([(Offset3D [$x (-7), $y (-8), $z (-9)]), (Offset3D [$x (-11), $y (-12), $z (-13)])]), $dstSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect depth), (image aspect stencil)]), $mipLevel (16), $baseArrayLayer (17), $layerCount (18)]), $dstOffsets ([(Offset3D [$x (-20), $y (-21), $z (-22)]), (Offset3D [$x (-24), $y (-25), $z (-26)])])])]
 }.
-input {comparison of image blit} (Validated of (integer32)) {
+input {comparison of image blit} (Result of (integer32)) {
   memory with (given image blit) → place.
   call "compare_VkImageBlit" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -120,7 +120,7 @@ input {comparison of image blit} (Validated of (integer32)) {
 core {given bind buffer memory info} (List of (List of CValue)) {
   [encoded (BindBufferMemoryInfo [$extensions ([(BindBufferMemoryInfoExtension [$bindBufferMemoryDeviceGroupInfo (BindBufferMemoryDeviceGroupInfo [$deviceIndices ([(1), (2)])])])]), $buffer (Buffer of (CAddress of (NaturalNumber of 48))), $memory (DeviceMemory of (CAddress of (NaturalNumber of 64))), $memoryOffset (5000000000)])]
 }.
-input {comparison of bind buffer memory info} (Validated of (integer32)) {
+input {comparison of bind buffer memory info} (Result of (integer32)) {
   memory with (given bind buffer memory info) → place.
   call "compare_VkBindBufferMemoryInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -141,7 +141,7 @@ shell {check written format properties2} Boolean {
 core {given descriptor update template create info} (List of (List of CValue)) {
   [encoded (DescriptorUpdateTemplateCreateInfo [$descriptorUpdateEntries ([(DescriptorUpdateTemplateEntry [$dstBinding (2), $dstArrayElement (3), $descriptorCount (4), $descriptorType (descriptor type storage texel buffer), $offset (6000000000), $stride (7000000000)]), (DescriptorUpdateTemplateEntry [$dstBinding (9), $dstArrayElement (10), $descriptorCount (11), $descriptorType (descriptor type sampler), $offset (13000000000), $stride (14000000000)])]), $templateType (descriptor update template type descriptor set), $descriptorSetLayout ((DescriptorSetLayout?) [$some (DescriptorSetLayout of (CAddress of (NaturalNumber of 256)))]), $pipelineBindPoint (pipeline bind point compute), $pipelineLayout ((PipelineLayout?) [$some (PipelineLayout of (CAddress of (NaturalNumber of 288)))]), $set (19)])]
 }.
-input {comparison of descriptor update template create info} (Validated of (integer32)) {
+input {comparison of descriptor update template create info} (Result of (integer32)) {
   memory with (given descriptor update template create info) → place.
   call "compare_VkDescriptorUpdateTemplateCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -151,7 +151,7 @@ input {comparison of descriptor update template create info} (Validated of (inte
 core {given attachment reference2} (List of (List of CValue)) {
   [encoded (AttachmentReference2 [$extensions ([(AttachmentReference2Extension [$attachmentReferenceStencilLayout (AttachmentReferenceStencilLayout [$stencilLayout (image layout general)])])]), $attachment (2), $layout (image layout depth stencil attachment optimal), $aspectMask ([(image aspect plane0), (image aspect plane1)])])]
 }.
-input {comparison of attachment reference2} (Validated of (integer32)) {
+input {comparison of attachment reference2} (Result of (integer32)) {
   memory with (given attachment reference2) → place.
   call "compare_VkAttachmentReference2" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -161,7 +161,7 @@ input {comparison of attachment reference2} (Validated of (integer32)) {
 core {given memory barrier2} (List of (List of CValue)) {
   [encoded (MemoryBarrier2 [$srcStageMask ([(pipeline stage2 draw indirect), (pipeline stage2 vertex input)]), $srcAccessMask ([(access2 vertex attribute read), (access2 uniform read)]), $dstStageMask ([(pipeline stage2 vertex shader), (pipeline stage2 tessellation control shader)]), $dstAccessMask ([(access2 input attachment read), (access2 shader read)])])]
 }.
-input {comparison of memory barrier2} (Validated of (integer32)) {
+input {comparison of memory barrier2} (Result of (integer32)) {
   memory with (given memory barrier2) → place.
   call "compare_VkMemoryBarrier2" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -171,7 +171,7 @@ input {comparison of memory barrier2} (Validated of (integer32)) {
 core {given copy image info2} (List of (List of CValue)) {
   [encoded (CopyImageInfo2 [$srcImage (Image of (CAddress of (NaturalNumber of 16))), $srcImageLayout (image layout color attachment optimal), $dstImage (Image of (CAddress of (NaturalNumber of 48))), $dstImageLayout (image layout depth stencil read only optimal), $regions ([(ImageCopy2 [$srcSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect color), (image aspect depth)]), $mipLevel (8), $baseArrayLayer (9), $layerCount (10)]), $srcOffset (Offset3D [$x (-12), $y (-13), $z (-14)]), $dstSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (17), $baseArrayLayer (18), $layerCount (19)]), $dstOffset (Offset3D [$x (-21), $y (-22), $z (-23)]), $extent (Extent3D [$width (25), $height (26), $depth (27)])]), (ImageCopy2 [$srcSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (31), $baseArrayLayer (32), $layerCount (33)]), $srcOffset (Offset3D [$x (-35), $y (-36), $z (-37)]), $dstSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect plane0), (image aspect plane1)]), $mipLevel (40), $baseArrayLayer (41), $layerCount (42)]), $dstOffset (Offset3D [$x (-44), $y (-45), $z (-46)]), $extent (Extent3D [$width (48), $height (49), $depth (50)])])])])]
 }.
-input {comparison of copy image info2} (Validated of (integer32)) {
+input {comparison of copy image info2} (Result of (integer32)) {
   memory with (given copy image info2) → place.
   call "compare_VkCopyImageInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -181,7 +181,7 @@ input {comparison of copy image info2} (Validated of (integer32)) {
 core {given device buffer memory requirements} (List of (List of CValue)) {
   [encoded (DeviceBufferMemoryRequirements [$createInfo (BufferCreateInfo [$extensions ([]), $flags ([(buffer create sparse aliased), (buffer create protected)]), $size (3000000000), $usage ([(buffer usage uniform buffer), (buffer usage storage buffer)]), $sharingMode (sharing mode concurrent), $queueFamilyIndices ([(6), (7)])])])]
 }.
-input {comparison of device buffer memory requirements} (Validated of (integer32)) {
+input {comparison of device buffer memory requirements} (Result of (integer32)) {
   memory with (given device buffer memory requirements) → place.
   call "compare_VkDeviceBufferMemoryRequirements" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -191,7 +191,7 @@ input {comparison of device buffer memory requirements} (Validated of (integer32
 core {given debug utils object name info} (List of (List of CValue)) {
   [encoded (DebugUtilsObjectNameInfo [$objectType (object type instance), $objectHandle (2000000000), $objectName ("text 3")])]
 }.
-input {comparison of debug utils object name info} (Validated of (integer32)) {
+input {comparison of debug utils object name info} (Result of (integer32)) {
   memory with (given debug utils object name info) → place.
   call "compare_VkDebugUtilsObjectNameInfoEXT" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -201,7 +201,7 @@ input {comparison of debug utils object name info} (Validated of (integer32)) {
 core {given memory dedicated allocate info} (List of (List of CValue)) {
   [encoded (MemoryDedicatedAllocateInfo [$image ((Image?) [$some (Image of (CAddress of (NaturalNumber of 16)))]), $buffer ((Buffer?) [$some (Buffer of (CAddress of (NaturalNumber of 32)))])])]
 }.
-input {comparison of memory dedicated allocate info} (Validated of (integer32)) {
+input {comparison of memory dedicated allocate info} (Result of (integer32)) {
   memory with (given memory dedicated allocate info) → place.
   call "compare_VkMemoryDedicatedAllocateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -211,7 +211,7 @@ input {comparison of memory dedicated allocate info} (Validated of (integer32)) 
 core {given input attachment aspect reference} (List of (List of CValue)) {
   [encoded (InputAttachmentAspectReference [$subpass (1), $inputAttachmentIndex (2), $aspectMask ([(image aspect metadata), (image aspect plane0)])])]
 }.
-input {comparison of input attachment aspect reference} (Validated of (integer32)) {
+input {comparison of input attachment aspect reference} (Result of (integer32)) {
   memory with (given input attachment aspect reference) → place.
   call "compare_VkInputAttachmentAspectReference" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -221,7 +221,7 @@ input {comparison of input attachment aspect reference} (Validated of (integer32
 core {given protected submit info} (List of (List of CValue)) {
   [encoded (ProtectedSubmitInfo [$protectedSubmit (true)])]
 }.
-input {comparison of protected submit info} (Validated of (integer32)) {
+input {comparison of protected submit info} (Result of (integer32)) {
   memory with (given protected submit info) → place.
   call "compare_VkProtectedSubmitInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -231,7 +231,7 @@ input {comparison of protected submit info} (Validated of (integer32)) {
 core {given external memory buffer create info} (List of (List of CValue)) {
   [encoded (ExternalMemoryBufferCreateInfo [$handleTypes ([(external memory handle type opaque win32), (external memory handle type opaque win32 kmt)])])]
 }.
-input {comparison of external memory buffer create info} (Validated of (integer32)) {
+input {comparison of external memory buffer create info} (Result of (integer32)) {
   memory with (given external memory buffer create info) → place.
   call "compare_VkExternalMemoryBufferCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -252,7 +252,7 @@ shell {check written physical device vulkan12 properties} Boolean {
 core {given descriptor set variable descriptor count allocate info} (List of (List of CValue)) {
   [encoded (DescriptorSetVariableDescriptorCountAllocateInfo [$descriptorCounts ([(1), (2)])])]
 }.
-input {comparison of descriptor set variable descriptor count allocate info} (Validated of (integer32)) {
+input {comparison of descriptor set variable descriptor count allocate info} (Result of (integer32)) {
   memory with (given descriptor set variable descriptor count allocate info) → place.
   call "compare_VkDescriptorSetVariableDescriptorCountAllocateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -262,7 +262,7 @@ input {comparison of descriptor set variable descriptor count allocate info} (Va
 core {given framebuffer attachments create info} (List of (List of CValue)) {
   [encoded (FramebufferAttachmentsCreateInfo [$attachmentImageInfos ([(FramebufferAttachmentImageInfo [$flags ([(image create sparse aliased), (image create mutable format)]), $usage ([(image usage storage), (image usage color attachment)]), $width (4), $height (5), $layerCount (6), $viewFormats ([(format b5g5r5a1 unorm pack16), (format a1r5g5b5 unorm pack16)])]), (FramebufferAttachmentImageInfo [$flags ([(image create disjoint), (image create protected)]), $usage ([(image usage storage), (image usage color attachment)]), $width (12), $height (13), $layerCount (14), $viewFormats ([(format r8 srgb), (format r8g8 unorm)])])])])]
 }.
-input {comparison of framebuffer attachments create info} (Validated of (integer32)) {
+input {comparison of framebuffer attachments create info} (Result of (integer32)) {
   memory with (given framebuffer attachments create info) → place.
   call "compare_VkFramebufferAttachmentsCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -272,7 +272,7 @@ input {comparison of framebuffer attachments create info} (Validated of (integer
 core {given semaphore type create info} (List of (List of CValue)) {
   [encoded (SemaphoreTypeCreateInfo [$semaphoreType (semaphore type timeline), $initialValue (2000000000)])]
 }.
-input {comparison of semaphore type create info} (Validated of (integer32)) {
+input {comparison of semaphore type create info} (Result of (integer32)) {
   memory with (given semaphore type create info) → place.
   call "compare_VkSemaphoreTypeCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -282,7 +282,7 @@ input {comparison of semaphore type create info} (Validated of (integer32)) {
 core {given physical device private data features} (List of (List of CValue)) {
   [encoded (PhysicalDevicePrivateDataFeatures [$privateData (true)])]
 }.
-input {comparison of physical device private data features} (Validated of (integer32)) {
+input {comparison of physical device private data features} (Result of (integer32)) {
   memory with (given physical device private data features) → place.
   call "compare_VkPhysicalDevicePrivateDataFeatures" of (samples) with [place] giving (integer32) → line.
   free place.

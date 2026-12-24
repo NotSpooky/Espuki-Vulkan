@@ -15,8 +15,8 @@ import "structs.espuki".
 import "types.espuki".
 
 # The value of a command, or an exception that also says what the value was for, such as "vertices".
-shell {Type $value from (Validated of value or VulkanProblem) $given for U8String $purpose} value {
-  given match [$valid {_}, $invalid {throw (text of _ for purpose)}]
+shell {Type $value from (Result of value or VulkanProblem) $given for U8String $purpose} value {
+  given match [$succeeded {_}, $failed {throw (text of _ for purpose)}]
 }.
 
 core {text of VulkanProblem $problem for U8String $purpose} U8String {
@@ -24,9 +24,9 @@ core {text of VulkanProblem $problem for U8String $purpose} U8String {
 }.
 
 # The value of an input function that does not call Vulkan, or an exception with why there is none.
-shell {Type $value given by (Validated of value) $given} value {given match [$valid {_}, $invalid {throw (_ $message)}]}.
+shell {Type $value given by (Result of value) $given} value {given match [$succeeded {_}, $failed {throw (_ $message)}]}.
 
-core {as read (Type $valueType) $value} (Validated of valueType) {(Validated of valueType) [$valid value]}.
+core {as read (Type $valueType) $value} (Result of valueType) {[$succeeded value]}.
 
 # ---- the messages of the validation layer ----
 
@@ -43,7 +43,7 @@ Bounded [$minimum 0, $maximum 4_294_967_295] → MessageBits.
 # instances, because the function that Vulkan calls stays until the program ends.
 shell {validation watcher with (ShellBlock [$input ValidationMessage, $result Nothing]) $report} ValidationWatcher {
   CAddress given by (new memory of 8 bytes) → errors.
-  callback "PFN_vkDebugUtilsMessengerCallbackEXT" of (vulkan) taking [$severity MessageBits, $kinds MessageBits, $data CAddress?, $user CAddress?] {
+  callback "PFN_vkDebugUtilsMessengerCallbackEXT" of vulkan taking [$severity MessageBits, $kinds MessageBits, $data CAddress?, $user CAddress?] {
     _ → given.
     CAddress given by (address of the text in (given $data)) → place.
     message (U8String given by (text at place)) of severity (given $severity) → message.
@@ -61,7 +61,7 @@ core {watcher calling CAddress $callback and counting at CAddress $errors} Valid
 }.
 
 # The text of VkDebugUtilsMessengerCallbackDataEXT is its member `pMessage`.
-input {address of the text in CAddress? $data} (Validated of CAddress) {
+input {address of the text in CAddress? $data} (Result of CAddress) {
   read 1 of CAddress at (place of the text in data) → addresses.
   as read (only address in addresses)
 }.
@@ -73,11 +73,11 @@ core {only address in (List of CAddress) $addresses} CAddress {addresses at 0}.
 core {message U8String $text of severity MessageBits $severity} ValidationMessage {
   ValidationMessage [
     $text text,
-    $isError (((natural32) of severity) at least ((natural32) of (debug utils message severity error)))
+    $isError ((natural32 of severity) at least (natural32 of (debug utils message severity error)))
   ]
 }.
 
-input {count at CAddress $place} (Validated of NaturalNumber) {
+input {count at CAddress $place} (Result of NaturalNumber) {
   read 1 of NaturalNumber at place → counts.
   as read (only count in counts)
 }.
@@ -104,7 +104,7 @@ Struct [$handle Instance, $messenger DebugUtilsMessenger?] → OpenInstance.
 
 # The names of the extensions that the system has for instances.
 shell {instance extensions of the system} (List of U8String) {
-  names of ((List of ExtensionProperties) from (enumerate instance extension properties (nothing)))
+  names of ((List of ExtensionProperties) from (enumerate instance extension properties nothing))
 }.
 
 core {names of (List of ExtensionProperties) $extensions} (List of U8String) {extensions map {_ $extensionName}}.
@@ -121,17 +121,17 @@ core {info of InstanceChoice $choice} InstanceCreateInfo {
 
 # Makes an instance, or gives why Vulkan refused it: `result error incompatible driver` means that the system has no
 # driver, and `result error layer not present` that the validation layer is not installed.
-input {opened instance InstanceChoice $choice} (Validated of OpenInstance or VulkanProblem) {
+input {opened instance InstanceChoice $choice} (Result of OpenInstance or VulkanProblem) {
   (create instance (info of choice)) match [
-    $invalid {refused instance _},
-    $valid {
+    $failed {refused instance _},
+    $succeeded {
       _ → handle.
       (choice $watcher) match [
         $none {instance handle with (no messenger)},
         $some {
           (create debug utils messenger handle create info (messages for _)) match [
-            $valid {instance handle with (some messenger _)},
-            $invalid {
+            $succeeded {instance handle with (some messenger _)},
+            $failed {
               _ → problem.
               destroy instance handle.
               refused instance problem
@@ -143,12 +143,12 @@ input {opened instance InstanceChoice $choice} (Validated of OpenInstance or Vul
   ]
 }.
 
-core {refused instance VulkanProblem $problem} (Validated of OpenInstance or VulkanProblem) {
-  (Validated of OpenInstance or VulkanProblem) [$invalid problem]
+core {refused instance VulkanProblem $problem} (Result of OpenInstance or VulkanProblem) {
+  [$failed problem]
 }.
 
-core {instance Instance $handle with DebugUtilsMessenger? $messenger} (Validated of OpenInstance or VulkanProblem) {
-  (Validated of OpenInstance or VulkanProblem) [$valid (OpenInstance [$handle handle, $messenger messenger])]
+core {instance Instance $handle with DebugUtilsMessenger? $messenger} (Result of OpenInstance or VulkanProblem) {
+  [$succeeded (OpenInstance [$handle handle, $messenger messenger])]
 }.
 
 core {no messenger} DebugUtilsMessenger? {nothing}.
@@ -164,7 +164,7 @@ core {messages for ValidationWatcher $watcher} DebugUtilsMessengerCreateInfo {
       debug utils message type performance
     ],
     $userCallback (watcher $callback),
-    $userData (nothing)
+    $userData nothing
   ]
 }.
 
@@ -178,7 +178,7 @@ shell {close instance OpenInstance $instance} Nothing {
 
 # A family of queues of a card. `$presents` says whether it can show images on the surface that the program asked
 # about, and is true without a surface.
-Struct [$index (natural32), $properties QueueFamilyProperties, $presents Boolean] → QueueFamily.
+Struct [$index natural32, $properties QueueFamilyProperties, $presents Boolean] → QueueFamily.
 
 # A graphics card with all that decides whether a program can use it. The extended features and properties are the
 # structs that the program asked for, and there are none for a card with Vulkan 1.0.
@@ -227,7 +227,7 @@ shell {
       }))
     }
   ] → families.
-  names of ((List of ExtensionProperties) from (enumerate device extension properties device layer name (nothing))) → extensions.
+  names of ((List of ExtensionProperties) from (enumerate device extension properties device layer name nothing)) → extensions.
   card device has basic and basicFeatures and extendedProperties and extendedFeatures and memory and families and extensions
 }.
 
@@ -255,7 +255,7 @@ core {
 
 core {numbered families (List of QueueFamilyProperties) $families} (List of QueueFamily) {
   (families numbered) map {
-    QueueFamily [$index ((natural32) of (_ $index))!, $properties (_ $item), $presents (true)]
+    QueueFamily [$index (natural32 of (_ $index))!, $properties (_ $item), $presents true]
   }
 }.
 
@@ -266,12 +266,12 @@ core {QueueFamily $family that presents Boolean $presents} QueueFamily {family w
 # What a device has: a queue of one family of a card, the extensions by their names, and the features that are on.
 Struct [
   $card GraphicsCard,
-  $family (natural32),
+  $family natural32,
   $extensions (List of U8String),
   $features (List of DeviceCreateInfoExtension)
 ] → DeviceChoice.
 
-Struct [$handle Device, $card GraphicsCard, $family (natural32), $queue DeviceQueue] → OpenDevice.
+Struct [$handle Device, $card GraphicsCard, $family natural32, $queue DeviceQueue] → OpenDevice.
 
 shell {opened device DeviceChoice $choice} OpenDevice {
   Device from (create device ((choice $card) $handle) create info (info of choice)) → handle.
@@ -286,7 +286,7 @@ core {info of DeviceChoice $choice} DeviceCreateInfo {
     ],
     $enabledLayerNames [],
     $enabledExtensionNames (choice $extensions),
-    $enabledFeatures (nothing)
+    $enabledFeatures nothing
   ]
 }.
 
@@ -295,10 +295,10 @@ core {device Device $handle of DeviceChoice $choice with DeviceQueue $queue} Ope
 }.
 
 # Waits until the card has no work of a device, while the whole program stands still.
-shell {wait until OpenDevice $device is idle} Nothing {done (Result from (device wait idle (device $handle)))}.
+shell {wait until OpenDevice $device is idle} Nothing {done (VulkanResult from (device wait idle (device $handle)))}.
 
 # The end of a command whose result says nothing more than that it worked.
-core {done Result $result} Nothing {
+core {done VulkanResult $result} Nothing {
   assert (result is a success) because "A command that failed must not give its result as a value.".
   nothing
 }.
@@ -327,29 +327,29 @@ core {memory for MemoryUse $use} MemoryWish {
 # The first type of memory that a resource allows with all of the wished properties, or else with the required ones.
 core {
   type of memory among (List of MemoryType) $types for MemoryRequirements $needs with MemoryWish $wish
-} (Validated of (natural32)) {
+} (Result of (natural32)) {
   (types numbered) keep {(needs $memoryTypeBits) has bit (_ $index)} → allowed.
   (wish $required) followed by (wish $preferred) → wished.
   (first of allowed where {(_ $item) has wished}) match [
-    $some {(NaturalNumber?) [$some (_ $index)]},
+    $some {(_ $index)},
     $none {
       (first of allowed where {(_ $item) has (wish $required)}) match [
-        $some {(NaturalNumber?) [$some (_ $index)]},
+        $some {(_ $index)},
         $none {nothing}
       ]
     }
   ] → index.
   index match [
-    $some {(Validated of (natural32)) [$valid ((natural32) of _)!]},
+    $some {[$succeeded (natural32 of _)!]},
     $none {
       [
         "The graphics card has no type of memory with the properties ",
-        ((wish $required) map {U8String of (Integer of ((natural32) of _))}) separated by "+",
+        ((wish $required) map {U8String of (Integer of (natural32 of _))}) separated by "+",
         " among the types ",
         U8String of (Integer of (needs $memoryTypeBits)),
         "."
       ] separated by "" → message.
-      (Validated of (natural32)) [$invalid (ValidationError [$message message])]
+      [$failed (ValidationError [$message message])]
     }
   ]
 }.
@@ -358,7 +358,7 @@ core {MemoryType $type has (List of MemoryPropertyFlag) $flags} Boolean {flags a
 
 core {(natural32) $bits has bit NaturalNumber $index} Boolean {
   (NaturalNumber of (Integer of bits))! → number.
-  ((NaturalNumber of 0) until index) fold from number {(_ $accumulated) divided by 2} → shifted.
+  (0 until index) fold from number {(_ $accumulated) divided by 2} → shifted.
   (remainder of shifted divided by 2) equals 1
 }.
 
@@ -387,7 +387,7 @@ shell {
   try {
     new memory for (get buffer memory requirements handle buffer buffer) with (memory for use) called purpose on device → memory.
     try {
-      done (Result from (bind buffer memory handle buffer buffer memory memory memory offset 0) for purpose).
+      done (VulkanResult from (bind buffer memory handle buffer buffer memory memory memory offset 0) for purpose).
       use match [
         $gpuOnly {null pointer},
         $upload {mapped memory of size bytes called purpose on device},
@@ -446,8 +446,8 @@ shell {write Type $item (List of item) $values to DeviceBuffer $buffer} Nothing 
 }.
 
 # The first bytes that the card wrote in a buffer for readbacks.
-input {first NaturalNumber $count bytes of DeviceBuffer $buffer} (Validated of (List of (natural8))) {
-  read count of (natural8) at (place of buffer with room for count bytes) → bytes.
+input {first NaturalNumber $count bytes of DeviceBuffer $buffer} (Result of (List of natural8)) {
+  read count of natural8 at (place of buffer with room for count bytes) → bytes.
   as read bytes
 }.
 
@@ -472,7 +472,7 @@ shell {
   try {
     new memory for (get image memory requirements handle image image) with (memory for (only for the card)) called purpose on device → memory.
     try {
-      done (Result from (bind image memory handle image image memory memory memory offset 0) for purpose).
+      done (VulkanResult from (bind image memory handle image image memory memory memory offset 0) for purpose).
       image image in memory seen by (view of image in format called purpose on device) in format of width by height
     } catch {
       _ → problem.
@@ -486,7 +486,7 @@ shell {
   }
 }.
 
-core {only for the card} MemoryUse {MemoryUse [$gpuOnly (nothing)]}.
+core {only for the card} MemoryUse {MemoryUse [$gpuOnly nothing]}.
 
 core {
   image info of NaturalNumber $width by NaturalNumber $height in Format $format for (List of ImageUsageFlag) $usage
@@ -510,11 +510,11 @@ core {
 }.
 
 core {size of NaturalNumber $width by NaturalNumber $height with one layer} Extent3D {
-  Extent3D [$width ((natural32) of width)!, $height ((natural32) of height)!, $depth 1]
+  Extent3D [$width (natural32 of width)!, $height (natural32 of height)!, $depth 1]
 }.
 
 core {size of NaturalNumber $width by NaturalNumber $height} Extent2D {
-  Extent2D [$width ((natural32) of width)!, $height ((natural32) of height)!]
+  Extent2D [$width (natural32 of width)!, $height (natural32 of height)!]
 }.
 
 core {
@@ -583,24 +583,24 @@ core {copy of NaturalNumber $width by NaturalNumber $height} BufferImageCopy {
 # ---- shaders ----
 
 # A shader module from the bytes of a file of SPIR-V.
-shell {shader module of (List of (natural8)) $code called U8String $purpose on OpenDevice $device} ShaderModule {
+shell {shader module of (List of natural8) $code called U8String $purpose on OpenDevice $device} ShaderModule {
   ShaderModule from (create shader module (device $handle) create info (shader info of code)) for purpose
 }.
 
-core {shader info of (List of (natural8)) $code} ShaderModuleCreateInfo {
+core {shader info of (List of natural8) $code} ShaderModuleCreateInfo {
   length of code → size.
   assert ((size at least 20) and ((remainder of size divided by 4) equals 0)) because "SPIR-V has at least 5 words of 4 bytes.".
-  ShaderModuleCreateInfo [$code (((NaturalNumber of 0) until (size divided by 4)) map {word _ of code})]
+  ShaderModuleCreateInfo [$code ((0 until (size divided by 4)) map {word _ of code})]
 }.
 
 # Four bytes as a number, the lowest byte first.
-core {word NaturalNumber $index of (List of (natural8)) $bytes} (natural32) {
+core {word NaturalNumber $index of (List of natural8) $bytes} natural32 {
   (index times 4)! → start.
   [(start plus 3)!, (start plus 2)!, (start plus 1)!, start] fold from (NaturalNumber of 0) {
     _ → step.
     (((step $accumulated) times 256)! plus (NaturalNumber of (Integer of (bytes at (step $item))))!)!
   } → number.
-  ((natural32) of number)!
+  (natural32 of number)!
 }.
 
 # ---- barriers and commands ----
@@ -668,14 +668,14 @@ core {only commands in (List of CommandBuffer) $commands} CommandBuffer {command
 
 # Starts to record commands that the program submits once before it records them again.
 shell {begin CommandBuffer $commands} Nothing {
-  done (Result from (begin command buffer commands begin info (for one submission))).
+  done (VulkanResult from (begin command buffer commands begin info (for one submission))).
 }.
 
 core {for one submission} CommandBufferBeginInfo {
   (no command buffer begin info) with [$flags [command buffer usage one time submit]]
 }.
 
-shell {end CommandBuffer $commands} Nothing {done (Result from (end command buffer commands))}.
+shell {end CommandBuffer $commands} Nothing {done (VulkanResult from (end command buffer commands))}.
 
 # Commands for a queue, with the semaphores that they wait for and the ones that they signal.
 core {
@@ -704,8 +704,8 @@ shell {
     begin commands.
     record of commands.
     end commands.
-    done (Result from (queue submit2 (device $queue) submits (submission of commands after (no semaphores) and then (no semaphores)) fence (nothing))).
-    done (Result from (queue wait idle (device $queue))).
+    done (VulkanResult from (queue submit2 (device $queue) submits (submission of commands after (no semaphores) and then (no semaphores)) fence nothing)).
+    done (VulkanResult from (queue wait idle (device $queue))).
   } finally {free command buffers (device $handle) command pool pool command buffers (just commands)}
 }.
 

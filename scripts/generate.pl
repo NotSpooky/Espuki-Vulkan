@@ -132,6 +132,7 @@ sub type_name {
   $name =~ s/FlagBits(\d?)$/Flag$1/;
   # Espuki has a type Queue of its own, for async blocks.
   $name = 'DeviceQueue' if $name eq 'Queue';
+  $name = 'VulkanResult' if $name eq 'Result';
   return $name;
 }
 # A name such as `createInfoCount` or VK_FORMAT_R8_UNORM in words. A word that starts with a digit joins the one before.
@@ -561,7 +562,7 @@ sub default_of {
 # ---- commands ----
 my $commands_text = $header . <<'TEXT';
 # The commands of Vulkan. Each one is its name in words with its first parameter after it, and every other parameter
-# after its own name. A command that can fail gives `(Validated of _ or VulkanProblem)`, and `_ from _` throws the
+# after its own name. A command that can fail gives `(Result of _ or VulkanProblem)`, and `_ from _` throws the
 # problem. Each call has memory of its own, so commands can run at the same time in several async blocks.
 import "c".
 import "memory.espuki".
@@ -572,10 +573,10 @@ import "types.espuki".
 core {vulkan} CLibrary {CLibrary [$name "vulkan", $headers ["vulkan/vulkan.h"]]}.
 
 # The address of a command of an extension, which the driver has and the loader does not.
-input {instance command U8String $command of Instance $instance} (Validated of CAddress) {
+input {instance command U8String $command of Instance $instance} (Result of CAddress) {
   address of command or (call "vkGetInstanceProcAddr" of (vulkan) with [instance, bytes of terminated text command] giving (CAddress?))
 }.
-input {device command U8String $command of Device $device} (Validated of CAddress) {
+input {device command U8String $command of Device $device} (Result of CAddress) {
   address of command or (call "vkGetDeviceProcAddr" of (vulkan) with [device, bytes of terminated text command] giving (CAddress?))
 }.
 TEXT
@@ -671,15 +672,15 @@ sub command_text {
   }
   my $signature = "$words " . join ' ', @signature;
   my $call = "call \"$function\" of (vulkan)$at with [" . join(', ', @arguments) . ']';
-  my $giving = $can_fail ? ' giving Result' : '';
+  my $giving = $can_fail ? ' giving VulkanResult' : '';
   if ($list) { return $text . list_command($command, $signature, $call, $setup, $release, $list, $can_fail) }
   if (!$output) {
     if ($can_fail) {
-      return $text . "input {$signature} (Validated of Result or VulkanProblem) {\n$setup  $call giving Result → result.\n${release}  answer \"$name\" gave result\n}.\n";
+      return $text . "input {$signature} (Result of VulkanResult or VulkanProblem) {\n$setup  $call giving VulkanResult → result.\n${release}  answer \"$name\" gave result\n}.\n";
     }
     if ($command->{gives} ne 'void') {
       my $one = value_kind($command->{gives}) // die "$name gives $command->{gives}\n";
-      return $text . "input {$signature} (Validated of $one->{type}) {\n$setup  $call giving $one->{type} → result.\n${release}  sound result\n}.\n";
+      return $text . "input {$signature} (Result of $one->{type}) {\n$setup  $call giving $one->{type} → result.\n${release}  sound result\n}.\n";
     }
     return $text . "shell {$signature} Nothing {\n$setup  $call.\n$release}.\n";
   }
@@ -735,7 +736,7 @@ sub command_text {
     my $made = $several ? "(answer with $gives) [\$result result, \$value " . grouped_field($read) . ']' : $read;
     my $extra = $made =~ /\bblocks\b/ ? [' and (List of OutputBlock) $blocks', ' and blocks'] : ['', ''];
     return $text . answer_reader($words, $value, $name, $made, $extra->[0])
-      . "input {$signature} (Validated of $value or VulkanProblem) {\n$setup$prepare  $call giving Result → result.\n$after  $words answer from result and answered$extra->[1]\n}.\n";
+      . "input {$signature} (Result of $value or VulkanProblem) {\n$setup$prepare  $call giving VulkanResult → result.\n$after  $words answer from result and answered$extra->[1]\n}.\n";
   }
   my $reader = "$words answer in";
   my $extra = $read =~ /blocks after/ ? ' and (List of OutputBlock) $blocks' : '';
@@ -746,7 +747,7 @@ sub command_text {
 # The function that turns what a command left in memory into its answer.
 sub answer_reader {
   my ($words, $value, $name, $made, $extra) = @_;
-  return "core {$words answer from Result \$result and Written \$answered$extra} (Validated of $value or VulkanProblem) {\n"
+  return "core {$words answer from VulkanResult \$result and Written \$answered$extra} (Result of $value or VulkanProblem) {\n"
     . "  $value answer \"$name\" gave result in answered with {_ → written. $made}\n}.\n";
 }
 # How many items a command writes, from the struct or from the list that says it.
@@ -781,12 +782,12 @@ sub list_command {
 
   $type = "($type)" if $type ne 'nothing';
   $type = '(nothing)' if $type eq 'nothing';
-  my $body = $can_fail ? "$call giving Result" : "$call. (result success)";
-  my $run = "counted list of items of $size bytes headed $type from {\n    _ → slots.\n    slots \$count → count.\n    slots \$items → items.\n    " . ($can_fail ? "$call giving Result" : "$call.\n    (result success)") . "\n  } → list.\n";
+  my $body = $can_fail ? "$call giving VulkanResult" : "$call. (result success)";
+  my $run = "counted list of items of $size bytes headed $type from {\n    _ → slots.\n    slots \$count → count.\n    slots \$items → items.\n    " . ($can_fail ? "$call giving VulkanResult" : "$call.\n    (result success)") . "\n  } → list.\n";
   my ($words) = words_of_name(without_vendor($name) =~ s/^vk//r);
   if ($can_fail) {
     return $text . answer_reader($words, $gives, $name, $read, '')
-      . "input {$signature} (Validated of $gives or VulkanProblem) {\n$setup  $run$release  $words answer from (list \$result) and (list \$written)\n}.\n";
+      . "input {$signature} (Result of $gives or VulkanProblem) {\n$setup  $run$release  $words answer from (list \$result) and (list \$written)\n}.\n";
   }
   return $text . "core {$words answer in Written \$written} $gives {$read}.\nshell {$signature} $gives {\n$setup  $run$release  $words answer in (list \$written)\n}.\n";
 }
@@ -914,7 +915,7 @@ for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fie
   if ($given{$name}) {
     ($counter, @sampled) = (0);
     $samples[$part] .= "\ncore {given $words} (List of (List of CValue)) {\n  [encoded (" . sample_struct($struct, '(*given)', 0, 1) . ")]\n}.\n"
-      . "input {comparison of $words} (Validated of (integer32)) {\n  memory with (given $words) → place.\n  call \"compare_$name\" of (samples) with [place] giving (integer32) → line.\n  free place.\n  sound line\n}.\n";
+      . "input {comparison of $words} (Result of (integer32)) {\n  memory with (given $words) → place.\n  call \"compare_$name\" of (samples) with [place] giving (integer32) → line.\n  free place.\n  sound line\n}.\n";
     $samples_h .= "int compare_$name(const $name *given);\n";
     $samples_c .= "int compare_$name(const $name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  CHECK(' . (($kind // '') eq 'text' ? "!strcmp($place, $value)" : "$place == " . (($kind // '') && $kind ne 'text' ? "($kind)$value" : $value)) . ");\n" } @sampled) . "  return 0;\n}\n";
     push @{ $tests[$part] }, "  print (report on \"$name in C\" with (value from (comparison of $words))).";

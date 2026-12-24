@@ -29,7 +29,7 @@ shell {check written format properties} Boolean {
 core {given device queue create info} (List of (List of CValue)) {
   [encoded (DeviceQueueCreateInfo [$flags ([(device queue create protected)]), $queueFamilyIndex (2), $queuePriorities ([(3.5), (4.5)])])]
 }.
-input {comparison of device queue create info} (Validated of (integer32)) {
+input {comparison of device queue create info} (Result of (integer32)) {
   memory with (given device queue create info) → place.
   call "compare_VkDeviceQueueCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -39,7 +39,7 @@ input {comparison of device queue create info} (Validated of (integer32)) {
 core {given sparse memory bind} (List of (List of CValue)) {
   [encoded (SparseMemoryBind [$resourceOffset (1000000000), $size (2000000000), $memory ((DeviceMemory?) [$some (DeviceMemory of (CAddress of (NaturalNumber of 48)))]), $memoryOffset (4000000000), $flags ([(sparse memory bind metadata)])])]
 }.
-input {comparison of sparse memory bind} (Validated of (integer32)) {
+input {comparison of sparse memory bind} (Result of (integer32)) {
   memory with (given sparse memory bind) → place.
   call "compare_VkSparseMemoryBind" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -49,7 +49,7 @@ input {comparison of sparse memory bind} (Validated of (integer32)) {
 core {given event create info} (List of (List of CValue)) {
   [encoded (EventCreateInfo [$flags ([(event create device only)])])]
 }.
-input {comparison of event create info} (Validated of (integer32)) {
+input {comparison of event create info} (Result of (integer32)) {
   memory with (given event create info) → place.
   call "compare_VkEventCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -59,7 +59,7 @@ input {comparison of event create info} (Validated of (integer32)) {
 core {given pipeline cache create info} (List of (List of CValue)) {
   [encoded (PipelineCacheCreateInfo [$flags ([(pipeline cache create externally synchronized)]), $initialData ([2, 3])])]
 }.
-input {comparison of pipeline cache create info} (Validated of (integer32)) {
+input {comparison of pipeline cache create info} (Result of (integer32)) {
   memory with (given pipeline cache create info) → place.
   call "compare_VkPipelineCacheCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -69,7 +69,7 @@ input {comparison of pipeline cache create info} (Validated of (integer32)) {
 core {given offset2 d} (List of (List of CValue)) {
   [encoded (Offset2D [$x (-1), $y (-2)])]
 }.
-input {comparison of offset2 d} (Validated of (integer32)) {
+input {comparison of offset2 d} (Result of (integer32)) {
   memory with (given offset2 d) → place.
   call "compare_VkOffset2D" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -90,7 +90,7 @@ shell {check written offset2 d} Boolean {
 core {given pipeline dynamic state create info} (List of (List of CValue)) {
   [encoded (PipelineDynamicStateCreateInfo [$dynamicStates ([(dynamic state scissor), (dynamic state line width)])])]
 }.
-input {comparison of pipeline dynamic state create info} (Validated of (integer32)) {
+input {comparison of pipeline dynamic state create info} (Result of (integer32)) {
   memory with (given pipeline dynamic state create info) → place.
   call "compare_VkPipelineDynamicStateCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -100,7 +100,7 @@ input {comparison of pipeline dynamic state create info} (Validated of (integer3
 core {given descriptor set allocate info} (List of (List of CValue)) {
   [encoded (DescriptorSetAllocateInfo [$extensions ([(DescriptorSetAllocateInfoExtension [$descriptorSetVariableDescriptorCountAllocateInfo (DescriptorSetVariableDescriptorCountAllocateInfo [$descriptorCounts ([(1), (2)])])])]), $descriptorPool (DescriptorPool of (CAddress of (NaturalNumber of 48))), $setLayouts ([(DescriptorSetLayout of (CAddress of (NaturalNumber of 64))), (DescriptorSetLayout of (CAddress of (NaturalNumber of 80)))])])]
 }.
-input {comparison of descriptor set allocate info} (Validated of (integer32)) {
+input {comparison of descriptor set allocate info} (Result of (integer32)) {
   memory with (given descriptor set allocate info) → place.
   call "compare_VkDescriptorSetAllocateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -110,7 +110,7 @@ input {comparison of descriptor set allocate info} (Validated of (integer32)) {
 core {given render pass create info} (List of (List of CValue)) {
   [encoded (RenderPassCreateInfo [$extensions ([(RenderPassCreateInfoExtension [$renderPassInputAttachmentAspectCreateInfo (RenderPassInputAttachmentAspectCreateInfo [$aspectReferences ([(InputAttachmentAspectReference [$subpass (2), $inputAttachmentIndex (3), $aspectMask ([(image aspect plane0), (image aspect plane1)])]), (InputAttachmentAspectReference [$subpass (6), $inputAttachmentIndex (7), $aspectMask ([(image aspect depth), (image aspect stencil)])])])])]), (RenderPassCreateInfoExtension [$renderPassMultiviewCreateInfo (RenderPassMultiviewCreateInfo [$viewMasks ([(9), (10)]), $viewOffsets ([(-11), (-12)]), $correlationMasks ([(13), (14)])])])]), $attachments ([(AttachmentDescription [$flags ([(attachment description may alias)]), $format (format r8g8 snorm), $samples (sample count16), $loadOp (attachment load op clear), $storeOp (attachment store op none), $stencilLoadOp (attachment load op load), $stencilStoreOp (attachment store op dont care), $initialLayout (image layout shader read only optimal), $finalLayout (image layout transfer src optimal)]), (AttachmentDescription [$flags ([(attachment description may alias)]), $format (format r8g8b8 uint), $samples (sample count1), $loadOp (attachment load op dont care), $storeOp (attachment store op store), $stencilLoadOp (attachment load op clear), $stencilStoreOp (attachment store op none), $initialLayout (image layout read only optimal), $finalLayout (image layout attachment optimal)])]), $subpasses ([(SubpassDescription [$pipelineBindPoint (pipeline bind point graphics), $inputAttachments ([(AttachmentReference [$attachment (38), $layout (image layout depth stencil attachment optimal)]), (AttachmentReference [$attachment (41), $layout (image layout transfer src optimal)])]), $colorAttachments ([(AttachmentReference [$attachment (44), $layout (image layout depth read only stencil attachment optimal)]), (AttachmentReference [$attachment (47), $layout (image layout depth read only optimal)])]), $resolveAttachments ([(AttachmentReference [$attachment (50), $layout (image layout read only optimal)]), (AttachmentReference [$attachment (53), $layout (image layout undefined)])]), $depthStencilAttachment (AttachmentReference? [$some (AttachmentReference [$attachment (56), $layout (image layout depth stencil attachment optimal)])]), $preserveAttachments ([(58), (59)])]), (SubpassDescription [$pipelineBindPoint (pipeline bind point compute), $inputAttachments ([(AttachmentReference [$attachment (63), $layout (image layout depth attachment stencil read only optimal)]), (AttachmentReference [$attachment (66), $layout (image layout stencil attachment optimal)])]), $colorAttachments ([(AttachmentReference [$attachment (69), $layout (image layout attachment optimal)]), (AttachmentReference [$attachment (72), $layout (image layout general)])]), $resolveAttachments ([(AttachmentReference [$attachment (75), $layout (image layout depth stencil read only optimal)]), (AttachmentReference [$attachment (78), $layout (image layout transfer dst optimal)])]), $depthStencilAttachment (AttachmentReference? [$some (AttachmentReference [$attachment (81), $layout (image layout depth attachment stencil read only optimal)])]), $preserveAttachments ([(83), (84)])])]), $dependencies ([(SubpassDependency [$srcSubpass (86), $dstSubpass (87), $srcStageMask ([(pipeline stage vertex shader), (pipeline stage tessellation control shader)]), $dstStageMask ([(pipeline stage tessellation control shader), (pipeline stage tessellation evaluation shader)]), $srcAccessMask ([(access shader read), (access shader write)]), $dstAccessMask ([(access shader write), (access color attachment read)]), $dependencyFlags ([(dependency by region), (dependency view local)])]), (SubpassDependency [$srcSubpass (94), $dstSubpass (95), $srcStageMask ([(pipeline stage compute shader), (pipeline stage transfer)]), $dstStageMask ([(pipeline stage transfer), (pipeline stage bottom of pipe)]), $srcAccessMask ([(access host read), (access host write)]), $dstAccessMask ([(access host write), (access memory read)]), $dependencyFlags ([(dependency view local), (dependency device group)])])])])]
 }.
-input {comparison of render pass create info} (Validated of (integer32)) {
+input {comparison of render pass create info} (Result of (integer32)) {
   memory with (given render pass create info) → place.
   call "compare_VkRenderPassCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -120,7 +120,7 @@ input {comparison of render pass create info} (Validated of (integer32)) {
 core {given clear depth stencil value} (List of (List of CValue)) {
   [encoded (ClearDepthStencilValue [$depth (1.5), $stencil (2)])]
 }.
-input {comparison of clear depth stencil value} (Validated of (integer32)) {
+input {comparison of clear depth stencil value} (Result of (integer32)) {
   memory with (given clear depth stencil value) → place.
   call "compare_VkClearDepthStencilValue" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -163,7 +163,7 @@ shell {check written external memory properties} Boolean {
 core {given subpass dependency2} (List of (List of CValue)) {
   [encoded (SubpassDependency2 [$extensions ([(SubpassDependency2Extension [$memoryBarrier2 (MemoryBarrier2 [$srcStageMask ([(pipeline stage2 draw indirect), (pipeline stage2 vertex input)]), $srcAccessMask ([(access2 vertex attribute read), (access2 uniform read)]), $dstStageMask ([(pipeline stage2 vertex shader), (pipeline stage2 tessellation control shader)]), $dstAccessMask ([(access2 input attachment read), (access2 shader read)])])])]), $srcSubpass (5), $dstSubpass (6), $srcStageMask ([(pipeline stage fragment shader), (pipeline stage early fragment tests)]), $dstStageMask ([(pipeline stage early fragment tests), (pipeline stage late fragment tests)]), $srcAccessMask ([(access depth stencil attachment read), (access depth stencil attachment write)]), $dstAccessMask ([(access depth stencil attachment write), (access transfer read)]), $dependencyFlags ([(dependency by region), (dependency view local)]), $viewOffset (-12)])]
 }.
-input {comparison of subpass dependency2} (Validated of (integer32)) {
+input {comparison of subpass dependency2} (Result of (integer32)) {
   memory with (given subpass dependency2) → place.
   call "compare_VkSubpassDependency2" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -173,7 +173,7 @@ input {comparison of subpass dependency2} (Validated of (integer32)) {
 core {given image memory barrier2} (List of (List of CValue)) {
   [encoded (ImageMemoryBarrier2 [$srcStageMask ([(pipeline stage2 draw indirect), (pipeline stage2 vertex input)]), $srcAccessMask ([(access2 vertex attribute read), (access2 uniform read)]), $dstStageMask ([(pipeline stage2 vertex shader), (pipeline stage2 tessellation control shader)]), $dstAccessMask ([(access2 input attachment read), (access2 shader read)]), $oldLayout (image layout shader read only optimal), $newLayout (image layout transfer src optimal), $srcQueueFamilyIndex (7), $dstQueueFamilyIndex (8), $image (Image of (CAddress of (NaturalNumber of 144))), $subresourceRange (ImageSubresourceRange [$aspectMask ([(image aspect plane0), (image aspect plane1)]), $baseMipLevel (12), $levelCount (13), $baseArrayLayer (14), $layerCount (15)])])]
 }.
-input {comparison of image memory barrier2} (Validated of (integer32)) {
+input {comparison of image memory barrier2} (Result of (integer32)) {
   memory with (given image memory barrier2) → place.
   call "compare_VkImageMemoryBarrier2" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -183,7 +183,7 @@ input {comparison of image memory barrier2} (Validated of (integer32)) {
 core {given copy buffer to image info2} (List of (List of CValue)) {
   [encoded (CopyBufferToImageInfo2 [$srcBuffer (Buffer of (CAddress of (NaturalNumber of 16))), $dstImage (Image of (CAddress of (NaturalNumber of 32))), $dstImageLayout (image layout depth stencil attachment optimal), $regions ([(BufferImageCopy2 [$bufferOffset (5000000000), $bufferRowLength (6), $bufferImageHeight (7), $imageSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (10), $baseArrayLayer (11), $layerCount (12)]), $imageOffset (Offset3D [$x (-14), $y (-15), $z (-16)]), $imageExtent (Extent3D [$width (18), $height (19), $depth (20)])]), (BufferImageCopy2 [$bufferOffset (22000000000), $bufferRowLength (23), $bufferImageHeight (24), $imageSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect plane1), (image aspect plane2)]), $mipLevel (27), $baseArrayLayer (28), $layerCount (29)]), $imageOffset (Offset3D [$x (-31), $y (-32), $z (-33)]), $imageExtent (Extent3D [$width (35), $height (36), $depth (37)])])])])]
 }.
-input {comparison of copy buffer to image info2} (Validated of (integer32)) {
+input {comparison of copy buffer to image info2} (Result of (integer32)) {
   memory with (given copy buffer to image info2) → place.
   call "compare_VkCopyBufferToImageInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -204,7 +204,7 @@ shell {check written surface capabilities} Boolean {
 core {given debug utils label} (List of (List of CValue)) {
   [encoded (DebugUtilsLabel [$labelName ("text 1"), $color ([(2.5), (3.5), (4.5), (5.5)])])]
 }.
-input {comparison of debug utils label} (Validated of (integer32)) {
+input {comparison of debug utils label} (Result of (integer32)) {
   memory with (given debug utils label) → place.
   call "compare_VkDebugUtilsLabelEXT" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -214,7 +214,7 @@ input {comparison of debug utils label} (Validated of (integer32)) {
 core {given device group render pass begin info} (List of (List of CValue)) {
   [encoded (DeviceGroupRenderPassBeginInfo [$deviceMask (1), $deviceRenderAreas ([(Rect2D [$offset (Offset2D [$x (-4), $y (-5)]), $extent (Extent2D [$width (7), $height (8)])]), (Rect2D [$offset (Offset2D [$x (-11), $y (-12)]), $extent (Extent2D [$width (14), $height (15)])])])])]
 }.
-input {comparison of device group render pass begin info} (Validated of (integer32)) {
+input {comparison of device group render pass begin info} (Result of (integer32)) {
   memory with (given device group render pass begin info) → place.
   call "compare_VkDeviceGroupRenderPassBeginInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -224,7 +224,7 @@ input {comparison of device group render pass begin info} (Validated of (integer
 core {given image view usage create info} (List of (List of CValue)) {
   [encoded (ImageViewUsageCreateInfo [$usage ([(image usage transfer dst), (image usage sampled)])])]
 }.
-input {comparison of image view usage create info} (Validated of (integer32)) {
+input {comparison of image view usage create info} (Result of (integer32)) {
   memory with (given image view usage create info) → place.
   call "compare_VkImageViewUsageCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -234,7 +234,7 @@ input {comparison of image view usage create info} (Validated of (integer32)) {
 core {given bind image plane memory info} (List of (List of CValue)) {
   [encoded (BindImagePlaneMemoryInfo [$planeAspect (image aspect depth)])]
 }.
-input {comparison of bind image plane memory info} (Validated of (integer32)) {
+input {comparison of bind image plane memory info} (Result of (integer32)) {
   memory with (given bind image plane memory info) → place.
   call "compare_VkBindImagePlaneMemoryInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -244,7 +244,7 @@ input {comparison of bind image plane memory info} (Validated of (integer32)) {
 core {given export fence create info} (List of (List of CValue)) {
   [encoded (ExportFenceCreateInfo [$handleTypes ([(external fence handle type opaque win32), (external fence handle type opaque win32 kmt)])])]
 }.
-input {comparison of export fence create info} (Validated of (integer32)) {
+input {comparison of export fence create info} (Result of (integer32)) {
   memory with (given export fence create info) → place.
   call "compare_VkExportFenceCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -254,7 +254,7 @@ input {comparison of export fence create info} (Validated of (integer32)) {
 core {given physical device8 bit storage features} (List of (List of CValue)) {
   [encoded (PhysicalDevice8BitStorageFeatures [$storageBuffer8BitAccess (true), $uniformAndStorageBuffer8BitAccess (false), $storagePushConstant8 (true)])]
 }.
-input {comparison of physical device8 bit storage features} (Validated of (integer32)) {
+input {comparison of physical device8 bit storage features} (Result of (integer32)) {
   memory with (given physical device8 bit storage features) → place.
   call "compare_VkPhysicalDevice8BitStorageFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -275,7 +275,7 @@ shell {check written physical device8 bit storage features} Boolean {
 core {given subpass description depth stencil resolve} (List of (List of CValue)) {
   [encoded (SubpassDescriptionDepthStencilResolve [$depthResolveMode ((ResolveModeFlag?) [$some (resolve mode sample zero)]), $stencilResolveMode ((ResolveModeFlag?) [$some (resolve mode average)]), $depthStencilResolveAttachment (AttachmentReference2? [$some (AttachmentReference2 [$extensions ([]), $attachment (4), $layout (image layout shader read only optimal), $aspectMask ([(image aspect color), (image aspect plane2)])])])])]
 }.
-input {comparison of subpass description depth stencil resolve} (Validated of (integer32)) {
+input {comparison of subpass description depth stencil resolve} (Result of (integer32)) {
   memory with (given subpass description depth stencil resolve) → place.
   call "compare_VkSubpassDescriptionDepthStencilResolve" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -285,7 +285,7 @@ input {comparison of subpass description depth stencil resolve} (Validated of (i
 core {given physical device uniform buffer standard layout features} (List of (List of CValue)) {
   [encoded (PhysicalDeviceUniformBufferStandardLayoutFeatures [$uniformBufferStandardLayout (true)])]
 }.
-input {comparison of physical device uniform buffer standard layout features} (Validated of (integer32)) {
+input {comparison of physical device uniform buffer standard layout features} (Result of (integer32)) {
   memory with (given physical device uniform buffer standard layout features) → place.
   call "compare_VkPhysicalDeviceUniformBufferStandardLayoutFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -306,7 +306,7 @@ shell {check written physical device uniform buffer standard layout features} Bo
 core {given physical device buffer device address features} (List of (List of CValue)) {
   [encoded (PhysicalDeviceBufferDeviceAddressFeatures [$bufferDeviceAddress (true), $bufferDeviceAddressCaptureReplay (false), $bufferDeviceAddressMultiDevice (true)])]
 }.
-input {comparison of physical device buffer device address features} (Validated of (integer32)) {
+input {comparison of physical device buffer device address features} (Result of (integer32)) {
   memory with (given physical device buffer device address features) → place.
   call "compare_VkPhysicalDeviceBufferDeviceAddressFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -327,7 +327,7 @@ shell {check written physical device buffer device address features} Boolean {
 core {given physical device pipeline creation cache control features} (List of (List of CValue)) {
   [encoded (PhysicalDevicePipelineCreationCacheControlFeatures [$pipelineCreationCacheControl (true)])]
 }.
-input {comparison of physical device pipeline creation cache control features} (Validated of (integer32)) {
+input {comparison of physical device pipeline creation cache control features} (Result of (integer32)) {
   memory with (given physical device pipeline creation cache control features) → place.
   call "compare_VkPhysicalDevicePipelineCreationCacheControlFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
@@ -348,7 +348,7 @@ shell {check written physical device pipeline creation cache control features} B
 core {given descriptor pool inline uniform block create info} (List of (List of CValue)) {
   [encoded (DescriptorPoolInlineUniformBlockCreateInfo [$maxInlineUniformBlockBindings (1)])]
 }.
-input {comparison of descriptor pool inline uniform block create info} (Validated of (integer32)) {
+input {comparison of descriptor pool inline uniform block create info} (Result of (integer32)) {
   memory with (given descriptor pool inline uniform block create info) → place.
   call "compare_VkDescriptorPoolInlineUniformBlockCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.

@@ -10,9 +10,9 @@ import "streams" only [{text from _}].
 # there is nothing to point to: `$to` to structs one after another, `$text` to a text, `$texts` to an array of
 # pointers to texts, `$words` to numbers, `$bytes` to bytes and `$pointers` to an array of handles.
 Sum [
-  $natural8 (natural8),
-  $natural32 (natural32),
-  $integer32 (integer32),
+  $natural8 natural8,
+  $natural32 natural32,
+  $integer32 integer32,
   $natural64 NaturalNumber,
   $float CFloat,
   $address CAddress?,
@@ -20,17 +20,17 @@ Sum [
   $to (List of (List of CValue)),
   $text U8String?,
   $texts (List of U8String),
-  $words (List of (natural32)),
-  $bytes (List of (natural8)),
+  $words (List of natural32),
+  $bytes (List of natural8),
   $pointers (List of CAddress)
 ] → CValue.
 
 # Values whose pointers have their addresses, and the bytes that follow for those pointers.
-Struct [$members (List of CMember), $after (List of (natural8))] → PlacedValues.
+Struct [$members (List of CMember), $after (List of natural8)] → PlacedValues.
 
 # The bytes of structs, one after another, and of all that they point to, when they start at an address that is a
 # multiple of 16.
-core {bytes of structs (List of (List of CValue)) $structs at NaturalNumber $place} (List of (natural8)) {
+core {bytes of structs (List of (List of CValue)) $structs at NaturalNumber $place} (List of natural8) {
   padded (struct bytes of (structs map {CMember [$struct (_ map {without address _})]})) → empty.
   placed (structs map {CValue [$struct _]}) at (place plus (length of empty))! → placed.
   (padded (struct bytes of (placed $members))) followed by (placed $after)
@@ -80,15 +80,15 @@ core {placed CValue $value at NaturalNumber $place} PlacedValues {
 core {alone CMember $member} PlacedValues {PlacedValues [$members [member], $after []]}.
 
 # A pointer to bytes at an address, and a null one when there are none.
-core {pointer to (List of (natural8)) $bytes at NaturalNumber $place} PlacedValues {
+core {pointer to (List of natural8) $bytes at NaturalNumber $place} PlacedValues {
   ((length of bytes) equals 0) match [$true {null pointer}, $false {pointer to (CAddress of place)}] → address.
   PlacedValues [$members [CMember [$address address]], $after (padded bytes)]
 }.
 
 # Zeros up to a multiple of 16, the alignment of everything that a pointer points to.
-core {padded (List of (natural8)) $bytes} (List of (natural8)) {
+core {padded (List of natural8) $bytes} (List of natural8) {
   remainder of (16 minus (remainder of (length of bytes) divided by 16))! divided by 16 → count.
-  bytes followed by (first count of ((List of (natural8)) of [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))
+  bytes followed by (first count of ((List of natural8) of [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]))
 }.
 
 # The member that takes the room of a value whose address nobody knows yet.
@@ -112,7 +112,7 @@ core {without address CValue $value} CMember {
 
 core {empty pointer} CMember {CMember [$address (null pointer)]}.
 
-core {bytes of structs (List of (List of CValue)) $structs from CAddress $place} (List of (natural8)) {bytes of structs structs at (NaturalNumber of place)}.
+core {bytes of structs (List of (List of CValue)) $structs from CAddress $place} (List of natural8) {bytes of structs structs at (NaturalNumber of place)}.
 
 # How many bytes structs take with everything that they point to, if there are any structs.
 core {room of (List of (List of CValue)) $structs} NaturalNumber? {
@@ -128,7 +128,7 @@ shell {memory with (List of (List of CValue)) $structs} CAddress? {
     $some {
       _ → size.
       value from (new memory of size bytes) → place.
-      write (natural8) (bytes of structs structs from place) to place.
+      write natural8 (bytes of structs structs from place) to place.
       pointer to place
     }
   ]
@@ -137,31 +137,31 @@ shell {memory with (List of (List of CValue)) $structs} CAddress? {
 shell {free CAddress? $memory} Nothing {call "free" of (standard functions) with [memory].}.
 
 # The value of an input function, or an exception with why there is none.
-shell {value from (Validated of (Type $valueType)) $given} valueType {given match [$valid {_}, $invalid {throw (_ $message)}]}.
+shell {value from (Result of (Type $valueType)) $given} valueType {given match [$succeeded {_}, $failed {throw (_ $message)}]}.
 
 # What a call wrote in memory: the same bytes as numbers without a sign, with one, and alone.
 Struct [
-  $naturals (List of (natural32)),
-  $integers (List of (integer32)),
-  $bytes (List of (natural8))
+  $naturals (List of natural32),
+  $integers (List of integer32),
+  $bytes (List of natural8)
 ] → Written.
 
-input {written NaturalNumber $size bytes at CAddress $place} (Validated of Written) {
+input {written NaturalNumber $size bytes at CAddress $place} (Result of Written) {
   words in size bytes → words.
-  written numbers (read words of (natural32) at place) and (read words of (integer32) at place) and (read size of (natural8) at place)
+  written numbers (read words of natural32 at place) and (read words of integer32 at place) and (read size of natural8 at place)
 }.
 
 core {words in NaturalNumber $size bytes} NaturalNumber {size divided by 4}.
 
 core {
-  written numbers (List of (natural32)) $naturals and (List of (integer32)) $integers and (List of (natural8)) $bytes
-} (Validated of Written) {
-  (Validated of Written) [$valid (Written [$naturals naturals, $integers integers, $bytes bytes])]
+  written numbers (List of natural32) $naturals and (List of integer32) $integers and (List of natural8) $bytes
+} (Result of Written) {
+  [$succeeded (Written [$naturals naturals, $integers integers, $bytes bytes])]
 }.
 
 # ---- values for a call ----
 
-core {number of Boolean $holds} (natural32) {holds match [$true {1}, $false {0}]}.
+core {number of Boolean $holds} natural32 {holds match [$true {1}, $false {0}]}.
 
 core {single Float64 $number} CFloat {CFloat of number}.
 
@@ -173,15 +173,15 @@ core {NaturalNumber $count singles (List of Float64) $numbers} (List of CFloat) 
 }.
 
 # The number that has the bits of every flag of a list.
-core {combination of (List of (Type $flag)) $flags} (natural32) {
-  flags fold from ((natural32) of 0) {
+core {combination of (List of (Type $flag)) $flags} natural32 {
+  flags fold from (natural32 of 0) {
     _ → step.
-    (step $accumulated) bitwise or ((natural32) of (step $item))
+    (step $accumulated) bitwise or (natural32 of (step $item))
   }
 }.
 
 core {long combination of (List of (Type $flag)) $flags} NaturalNumber {
-  flags fold from (NaturalNumber of 0) {
+  flags fold from 0 {
     _ → step.
     (step $accumulated) bitwise or (NaturalNumber of (step $item))
   }
@@ -191,10 +191,10 @@ core {size of (List of (Type $itemType)) $items} NaturalNumber {length of items}
 
 core {size of (natural32) $count} NaturalNumber {(NaturalNumber of (Integer of count))!}.
 
-core {count of (List of (Type $itemType)) $items} (natural32) {((natural32) of (length of items))!}.
+core {count of (List of (Type $itemType)) $items} natural32 {(natural32 of (length of items))!}.
 
 # The count of lists that go together: each one has as many items as the others or none.
-core {shared count of (List of NaturalNumber) $sizes} (natural32) {
+core {shared count of (List of NaturalNumber) $sizes} natural32 {
   sizes fold from (NaturalNumber of 0) {
     _ → step.
     (maximum of [step $accumulated, step $item])!
@@ -203,22 +203,22 @@ core {shared count of (List of NaturalNumber) $sizes} (natural32) {
     _ → size.
     (size equals 0) or (size equals largest)
   }) because "Lists that Vulkan reads together must have as many items as each other, or none.".
-  ((natural32) of largest)!
+  (natural32 of largest)!
 }.
 
 core {
   shared count of NaturalNumber $first and NaturalNumber $second and NaturalNumber $third and NaturalNumber $fourth
-} (natural32) {shared count of [first, second, third, fourth]}.
+} natural32 {shared count of [first, second, third, fourth]}.
 
 core {NaturalNumber $size is nothing or (natural32) $count} Boolean {(size equals 0) or (size equals (size of count))}.
 
-core {some text U8String $text} U8String? {(U8String?) [$some text]}.
+core {some text U8String $text} U8String? {text}.
 
-core {bytes of code (List of (natural32)) $code} NaturalNumber {((length of code) times 4)!}.
+core {bytes of code (List of natural32) $code} NaturalNumber {((length of code) times 4)!}.
 
 core {text block U8String? $text} (List of (List of CValue)) {text match [$none {[]}, $some {[bytes block (bytes of terminated text _)]}]}.
 
-core {bytes block (List of (natural8)) $bytes} (List of CValue) {bytes map {CValue [$natural8 _]}}.
+core {bytes block (List of natural8) $bytes} (List of CValue) {bytes map {CValue [$natural8 _]}}.
 
 # Structs that extend another one, as Vulkan wants them: each one points to the next one with its second member.
 core {chain of (List of (List of CValue)) $structs} (List of (List of CValue)) {
@@ -257,7 +257,7 @@ core {pointed structs of CValue $value} (List of (List of CValue)) {
 
 core {
   places of NaturalNumber $count items of NaturalNumber $size bytes from NaturalNumber $start
-} (List of NaturalNumber) {((NaturalNumber of 0) until count) map {(start plus (_ times size)!)!}}.
+} (List of NaturalNumber) {(0 until count) map {(start plus (_ times size)!)!}}.
 
 core {items in Written $written of NaturalNumber $size bytes} NaturalNumber {(length of (written $bytes)) divided by size}.
 
@@ -266,11 +266,11 @@ core {room for NaturalNumber $count of NaturalNumber $size bytes} NaturalNumber 
 # How many bytes some items take, without the ones that an allocation of `room for _ of _ bytes` adds.
 core {bytes in NaturalNumber $count of NaturalNumber $size bytes} NaturalNumber {(count times size)!}.
 
-core {natural8 in Written $written at NaturalNumber $offset} (natural8) {(written $bytes) at offset}.
+core {natural8 in Written $written at NaturalNumber $offset} natural8 {(written $bytes) at offset}.
 
-core {natural32 in Written $written at NaturalNumber $offset} (natural32) {(written $naturals) at (offset divided by 4)}.
+core {natural32 in Written $written at NaturalNumber $offset} natural32 {(written $naturals) at (offset divided by 4)}.
 
-core {integer32 in Written $written at NaturalNumber $offset} (integer32) {(written $integers) at (offset divided by 4)}.
+core {integer32 in Written $written at NaturalNumber $offset} integer32 {(written $integers) at (offset divided by 4)}.
 
 core {float in Written $written at NaturalNumber $offset} Float64 {
   size of (natural32 in written at offset) → bits.
@@ -302,7 +302,7 @@ core {magnitude of NaturalNumber $bits} Float64 {
 # A number times a power of two.
 core {Float64 $number scaled by Integer $power} Float64 {
   (power less than 0) match [$true {0.5}, $false {2.0}] → factor.
-  ((NaturalNumber of 0) until (absolute value of power)) fold from number {
+  (0 until (absolute value of power)) fold from number {
     _ → step.
     ((step $accumulated) times factor)!
   }
@@ -326,7 +326,7 @@ core {optional address in Written $written at NaturalNumber $offset} CAddress? {
 }.
 
 core {optional Type $handle in Written $written at NaturalNumber $offset} handle? {
-  (optional address in written at offset) match [$none {nothing}, $some {(handle?) [$some (handle of _)]}]
+  (optional address in written at offset) match [$none {nothing}, $some {(handle of _)}]
 }.
 
 # The flags that a number holds, each one with a single bit.
@@ -339,11 +339,11 @@ core {NaturalNumber $number has NaturalNumber $bit} Boolean {not ((number bitwis
 
 core {natural32 flags in Written $written at NaturalNumber $offset} (List of (natural32)) {
   size of (natural32 in written at offset) → number.
-  (flag bits 32) keep {number has _}; map {((natural32) of _)!}
+  (flag bits 32) keep {number has _}; map {(natural32 of _)!}
 }.
 
 core {flag bits NaturalNumber $count} (List of NaturalNumber) {
-  ((NaturalNumber of 1) until count) fold from ((List of NaturalNumber) of [1]) {
+  (1 until count) fold from ((List of NaturalNumber) of [1]) {
     _ → step.
     (step $accumulated) followed by [(((step $accumulated) at ((step $item) minus 1)!) times 2)!]
   }

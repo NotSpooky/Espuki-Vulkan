@@ -45,7 +45,8 @@ The machine that builds a program needs the headers and the loader of Vulkan (`l
 ## From the names of C to the ones of Espuki
 
 - **Types** lose `Vk` and the letters of KHR and EXT: `VkSwapchainCreateInfoKHR` is `SwapchainCreateInfo`. A flag is a
-  type of its own: `VkImageUsageFlagBits` is `ImageUsageFlag`. `VkQueue` is `DeviceQueue`, since Espuki has a `Queue`.
+  type of its own: `VkImageUsageFlagBits` is `ImageUsageFlag`. `VkQueue` is `DeviceQueue` and `VkResult` is `VulkanResult`, since
+  Espuki has a `Queue` and a `Result`.
 - **Constants** are words: `VK_IMAGE_LAYOUT_GENERAL` is `(image layout general)`, and flags lose `BIT`. The results start
   with `result`, as in `(result error device lost)`. A part that starts with a digit joins the word before it:
   `VK_IMAGE_TYPE_2D` is `(image type2d)`. `name of _` gives the name in C of a value of an enum.
@@ -64,7 +65,7 @@ The machine that builds a program needs the headers and the loader of Vulkan (`l
   share a count must have as many items as each other, or none.
 - `$extensions` takes the place of `pNext`: a list of a sum with exactly the structs that can extend this one.
 - Arrays with a fixed length and texts are checked when the program runs.
-- A command that can fail gives `(Validated of T or VulkanProblem)`, so the program cannot ignore the problem. A command
+- A command that can fail gives `(Result of T or VulkanProblem)`, so the program cannot ignore the problem. A command
   that can succeed in several ways, such as `acquire next image`, gives `(answer with T)`, with its `$result`.
 
 A struct whose members can all stay out has a value to start from: `(no physical device vulkan13 features) with

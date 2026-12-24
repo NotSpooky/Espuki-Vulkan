@@ -99,65 +99,65 @@ core {whole size} NaturalNumber {18446744073709551615}.
 # ---- enums and flags ----
 
 # VkResult
-(integer32) → Result.
+(integer32) → VulkanResult.
 
-core {result success} Result {Result of 0}.
+core {result success} VulkanResult {VulkanResult of 0}.
 
-core {result not ready} Result {Result of 1}.
+core {result not ready} VulkanResult {VulkanResult of 1}.
 
-core {result timeout} Result {Result of 2}.
+core {result timeout} VulkanResult {VulkanResult of 2}.
 
-core {result event set} Result {Result of 3}.
+core {result event set} VulkanResult {VulkanResult of 3}.
 
-core {result event reset} Result {Result of 4}.
+core {result event reset} VulkanResult {VulkanResult of 4}.
 
-core {result incomplete} Result {Result of 5}.
+core {result incomplete} VulkanResult {VulkanResult of 5}.
 
-core {result error out of host memory} Result {Result of -1}.
+core {result error out of host memory} VulkanResult {VulkanResult of -1}.
 
-core {result error out of device memory} Result {Result of -2}.
+core {result error out of device memory} VulkanResult {VulkanResult of -2}.
 
-core {result error initialization failed} Result {Result of -3}.
+core {result error initialization failed} VulkanResult {VulkanResult of -3}.
 
-core {result error device lost} Result {Result of -4}.
+core {result error device lost} VulkanResult {VulkanResult of -4}.
 
-core {result error memory map failed} Result {Result of -5}.
+core {result error memory map failed} VulkanResult {VulkanResult of -5}.
 
-core {result error layer not present} Result {Result of -6}.
+core {result error layer not present} VulkanResult {VulkanResult of -6}.
 
-core {result error extension not present} Result {Result of -7}.
+core {result error extension not present} VulkanResult {VulkanResult of -7}.
 
-core {result error feature not present} Result {Result of -8}.
+core {result error feature not present} VulkanResult {VulkanResult of -8}.
 
-core {result error incompatible driver} Result {Result of -9}.
+core {result error incompatible driver} VulkanResult {VulkanResult of -9}.
 
-core {result error too many objects} Result {Result of -10}.
+core {result error too many objects} VulkanResult {VulkanResult of -10}.
 
-core {result error format not supported} Result {Result of -11}.
+core {result error format not supported} VulkanResult {VulkanResult of -11}.
 
-core {result error fragmented pool} Result {Result of -12}.
+core {result error fragmented pool} VulkanResult {VulkanResult of -12}.
 
-core {result error unknown} Result {Result of -13}.
+core {result error unknown} VulkanResult {VulkanResult of -13}.
 
-core {result error out of pool memory} Result {Result of -1000069000}.
+core {result error out of pool memory} VulkanResult {VulkanResult of -1000069000}.
 
-core {result error invalid external handle} Result {Result of -1000072003}.
+core {result error invalid external handle} VulkanResult {VulkanResult of -1000072003}.
 
-core {result error fragmentation} Result {Result of -1000161000}.
+core {result error fragmentation} VulkanResult {VulkanResult of -1000161000}.
 
-core {result error invalid opaque capture address} Result {Result of -1000257000}.
+core {result error invalid opaque capture address} VulkanResult {VulkanResult of -1000257000}.
 
-core {result pipeline compile required} Result {Result of 1000297000}.
+core {result pipeline compile required} VulkanResult {VulkanResult of 1000297000}.
 
-core {result error surface lost} Result {Result of -1000000000}.
+core {result error surface lost} VulkanResult {VulkanResult of -1000000000}.
 
-core {result error native window in use} Result {Result of -1000000001}.
+core {result error native window in use} VulkanResult {VulkanResult of -1000000001}.
 
-core {result suboptimal} Result {Result of 1000001003}.
+core {result suboptimal} VulkanResult {VulkanResult of 1000001003}.
 
-core {result error out of date} Result {Result of -1000001004}.
+core {result error out of date} VulkanResult {VulkanResult of -1000001004}.
 
-core {name of Result $value} U8String {
+core {name of VulkanResult $value} U8String {
   name of (Integer of value) among [
     NamedNumber [$number 0, $name "VK_SUCCESS"],
     NamedNumber [$number 1, $name "VK_NOT_READY"],
