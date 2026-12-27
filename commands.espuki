@@ -8,6 +8,8 @@ import "memory.espuki".
 
 import "problems.espuki".
 
+import "results" only [{succeeded with _}].
+
 import "structs.espuki".
 
 import "types.espuki".
@@ -1813,8 +1815,9 @@ core {memory requirements2 blocks for (List of StructureType) $extensions} (List
   [OutputBlock [$type (structure type memory requirements2), $size 40, $place 0]] followed by (extensions map {OutputBlock [$type _, $size (memory requirements2 extension size _), $place 0]}); placed blocks _
 }.
 
+# The struct with the extensions that the program asked for, which are in the blocks after its own.
 core {
-  get image memory requirements2 answer in Written $written and (List of OutputBlock) $blocks
+  memory requirements2 in Written $written with extensions in (List of OutputBlock) $blocks
 } MemoryRequirements2 {
   (memory requirements2 in written at 0) with [
     $extensions ((blocks after the first of blocks) map {memory requirements2 extension (_ $type) in written at (_ $place)})
@@ -1832,19 +1835,11 @@ shell {
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
   free infoPlace.
-  get image memory requirements2 answer in answered and blocks
+  memory requirements2 in answered with extensions in blocks
 }.
 
 # vkGetBufferMemoryRequirements2
 core {blocks of BufferMemoryRequirementsInfo2 $value} (List of (List of CValue)) {[encoded value]}.
-
-core {
-  get buffer memory requirements2 answer in Written $written and (List of OutputBlock) $blocks
-} MemoryRequirements2 {
-  (memory requirements2 in written at 0) with [
-    $extensions ((blocks after the first of blocks) map {memory requirements2 extension (_ $type) in written at (_ $place)})
-  ]
-}.
 
 shell {
   get buffer memory requirements2 Device $device info BufferMemoryRequirementsInfo2 $info with extensions (List of StructureType) $extensions
@@ -1857,7 +1852,7 @@ shell {
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
   free infoPlace.
-  get buffer memory requirements2 answer in answered and blocks
+  memory requirements2 in answered with extensions in blocks
 }.
 
 # vkGetImageSparseMemoryRequirements2
@@ -1891,8 +1886,9 @@ core {physical device features2 blocks for (List of StructureType) $extensions} 
   }); placed blocks _
 }.
 
+# The struct with the extensions that the program asked for, which are in the blocks after its own.
 core {
-  get physical device features2 answer in Written $written and (List of OutputBlock) $blocks
+  physical device features2 in Written $written with extensions in (List of OutputBlock) $blocks
 } PhysicalDeviceFeatures2 {
   (physical device features2 in written at 0) with [
     $extensions ((blocks after the first of blocks) map {physical device features2 extension (_ $type) in written at (_ $place)})
@@ -1908,7 +1904,7 @@ shell {
   call "vkGetPhysicalDeviceFeatures2" of (vulkan) with [physicalDevice, output].
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
-  get physical device features2 answer in answered and blocks
+  physical device features2 in answered with extensions in blocks
 }.
 
 # vkGetPhysicalDeviceProperties2
@@ -1920,8 +1916,9 @@ core {physical device properties2 blocks for (List of StructureType) $extensions
   }); placed blocks _
 }.
 
+# The struct with the extensions that the program asked for, which are in the blocks after its own.
 core {
-  get physical device properties2 answer in Written $written and (List of OutputBlock) $blocks
+  physical device properties2 in Written $written with extensions in (List of OutputBlock) $blocks
 } PhysicalDeviceProperties2 {
   (physical device properties2 in written at 0) with [
     $extensions ((blocks after the first of blocks) map {physical device properties2 extension (_ $type) in written at (_ $place)})
@@ -1937,7 +1934,7 @@ shell {
   call "vkGetPhysicalDeviceProperties2" of (vulkan) with [physicalDevice, output].
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
-  get physical device properties2 answer in answered and blocks
+  physical device properties2 in answered with extensions in blocks
 }.
 
 # vkGetPhysicalDeviceFormatProperties2
@@ -1945,8 +1942,9 @@ core {format properties2 blocks for (List of StructureType) $extensions} (List o
   [OutputBlock [$type (structure type format properties2), $size 32, $place 0]] followed by (extensions map {OutputBlock [$type _, $size (format properties2 extension size _), $place 0]}); placed blocks _
 }.
 
+# The struct with the extensions that the program asked for, which are in the blocks after its own.
 core {
-  get physical device format properties2 answer in Written $written and (List of OutputBlock) $blocks
+  format properties2 in Written $written with extensions in (List of OutputBlock) $blocks
 } FormatProperties2 {
   (format properties2 in written at 0) with [
     $extensions ((blocks after the first of blocks) map {format properties2 extension (_ $type) in written at (_ $place)})
@@ -1962,7 +1960,7 @@ shell {
   call "vkGetPhysicalDeviceFormatProperties2" of (vulkan) with [physicalDevice, format, output].
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
-  get physical device format properties2 answer in answered and blocks
+  format properties2 in answered with extensions in blocks
 }.
 
 # vkGetPhysicalDeviceImageFormatProperties2
@@ -1976,14 +1974,21 @@ core {image format properties2 blocks for (List of StructureType) $extensions} (
   }); placed blocks _
 }.
 
+# The struct with the extensions that the program asked for, which are in the blocks after its own.
+core {
+  image format properties2 in Written $written with extensions in (List of OutputBlock) $blocks
+} ImageFormatProperties2 {
+  (image format properties2 in written at 0) with [
+    $extensions ((blocks after the first of blocks) map {image format properties2 extension (_ $type) in written at (_ $place)})
+  ]
+}.
+
 core {
   get physical device image format properties2 answer from VulkanResult $result and Written $answered and (List of OutputBlock) $blocks
 } (Result of ImageFormatProperties2 or VulkanProblem) {
   ImageFormatProperties2 answer "vkGetPhysicalDeviceImageFormatProperties2" gave result in answered with {
     _ → written.
-    (image format properties2 in written at 0) with [
-      $extensions ((blocks after the first of blocks) map {image format properties2 extension (_ $type) in written at (_ $place)})
-    ]
+    image format properties2 in written with extensions in blocks
   }
 }.
 
@@ -2207,8 +2212,9 @@ core {descriptor set layout support blocks for (List of StructureType) $extensio
   }); placed blocks _
 }.
 
+# The struct with the extensions that the program asked for, which are in the blocks after its own.
 core {
-  get descriptor set layout support answer in Written $written and (List of OutputBlock) $blocks
+  descriptor set layout support in Written $written with extensions in (List of OutputBlock) $blocks
 } DescriptorSetLayoutSupport {
   (descriptor set layout support in written at 0) with [
     $extensions ((blocks after the first of blocks) map {descriptor set layout support extension (_ $type) in written at (_ $place)})
@@ -2226,7 +2232,7 @@ shell {
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
   free createInfoPlace.
-  get descriptor set layout support answer in answered and blocks
+  descriptor set layout support in answered with extensions in blocks
 }.
 
 # vkCmdDrawIndirectCount
@@ -2366,7 +2372,7 @@ input {get buffer device address Device $device info BufferDeviceAddressInfo $in
   memory with (blocks of info) → infoPlace.
   call "vkGetBufferDeviceAddress" of (vulkan) with [device, infoPlace] giving DeviceAddress → result.
   free infoPlace.
-  sound result
+  succeeded with result
 }.
 
 # vkGetBufferOpaqueCaptureAddress
@@ -2376,7 +2382,7 @@ input {
   memory with (blocks of info) → infoPlace.
   call "vkGetBufferOpaqueCaptureAddress" of (vulkan) with [device, infoPlace] giving NaturalNumber → result.
   free infoPlace.
-  sound result
+  succeeded with result
 }.
 
 # vkGetDeviceMemoryOpaqueCaptureAddress
@@ -2388,7 +2394,7 @@ input {
   memory with (blocks of info) → infoPlace.
   call "vkGetDeviceMemoryOpaqueCaptureAddress" of (vulkan) with [device, infoPlace] giving NaturalNumber → result.
   free infoPlace.
-  sound result
+  succeeded with result
 }.
 
 # vkGetPhysicalDeviceToolProperties
@@ -2719,14 +2725,6 @@ shell {
 # vkGetDeviceBufferMemoryRequirements
 core {blocks of DeviceBufferMemoryRequirements $value} (List of (List of CValue)) {[encoded value]}.
 
-core {
-  get device buffer memory requirements answer in Written $written and (List of OutputBlock) $blocks
-} MemoryRequirements2 {
-  (memory requirements2 in written at 0) with [
-    $extensions ((blocks after the first of blocks) map {memory requirements2 extension (_ $type) in written at (_ $place)})
-  ]
-}.
-
 shell {
   get device buffer memory requirements Device $device info DeviceBufferMemoryRequirements $info with extensions (List of StructureType) $extensions
 } MemoryRequirements2 {
@@ -2738,19 +2736,11 @@ shell {
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
   free infoPlace.
-  get device buffer memory requirements answer in answered and blocks
+  memory requirements2 in answered with extensions in blocks
 }.
 
 # vkGetDeviceImageMemoryRequirements
 core {blocks of DeviceImageMemoryRequirements $value} (List of (List of CValue)) {[encoded value]}.
-
-core {
-  get device image memory requirements answer in Written $written and (List of OutputBlock) $blocks
-} MemoryRequirements2 {
-  (memory requirements2 in written at 0) with [
-    $extensions ((blocks after the first of blocks) map {memory requirements2 extension (_ $type) in written at (_ $place)})
-  ]
-}.
 
 shell {
   get device image memory requirements Device $device info DeviceImageMemoryRequirements $info with extensions (List of StructureType) $extensions
@@ -2763,7 +2753,7 @@ shell {
   value from (written (room of blocks blocks) bytes at output) → answered.
   free (pointer to output).
   free infoPlace.
-  get device image memory requirements answer in answered and blocks
+  memory requirements2 in answered with extensions in blocks
 }.
 
 # vkGetDeviceImageSparseMemoryRequirements

@@ -4,6 +4,7 @@
 import "c".
 import "../memory.espuki".
 import "../problems.espuki".
+import "results" only [{succeeded with _}].
 import "../structs.espuki".
 import "../types.espuki".
 
@@ -33,7 +34,7 @@ input {comparison of submit info} (Result of (integer32)) {
   memory with (given submit info) → place.
   call "compare_VkSubmitInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given offset3 d} (List of (List of CValue)) {
@@ -43,7 +44,7 @@ input {comparison of offset3 d} (Result of (integer32)) {
   memory with (given offset3 d) → place.
   call "compare_VkOffset3D" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given image create info} (List of (List of CValue)) {
@@ -53,7 +54,7 @@ input {comparison of image create info} (Result of (integer32)) {
   memory with (given image create info) → place.
   call "compare_VkImageCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given vertex input binding description} (List of (List of CValue)) {
@@ -63,7 +64,7 @@ input {comparison of vertex input binding description} (Result of (integer32)) {
   memory with (given vertex input binding description) → place.
   call "compare_VkVertexInputBindingDescription" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given pipeline rasterization state create info} (List of (List of CValue)) {
@@ -73,7 +74,7 @@ input {comparison of pipeline rasterization state create info} (Result of (integ
   memory with (given pipeline rasterization state create info) → place.
   call "compare_VkPipelineRasterizationStateCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given pipeline layout create info} (List of (List of CValue)) {
@@ -83,7 +84,7 @@ input {comparison of pipeline layout create info} (Result of (integer32)) {
   memory with (given pipeline layout create info) → place.
   call "compare_VkPipelineLayoutCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given copy descriptor set} (List of (List of CValue)) {
@@ -93,7 +94,7 @@ input {comparison of copy descriptor set} (Result of (integer32)) {
   memory with (given copy descriptor set) → place.
   call "compare_VkCopyDescriptorSet" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given command buffer begin info} (List of (List of CValue)) {
@@ -103,7 +104,7 @@ input {comparison of command buffer begin info} (Result of (integer32)) {
   memory with (given command buffer begin info) → place.
   call "compare_VkCommandBufferBeginInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given memory barrier} (List of (List of CValue)) {
@@ -113,7 +114,7 @@ input {comparison of memory barrier} (Result of (integer32)) {
   memory with (given memory barrier) → place.
   call "compare_VkMemoryBarrier" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given image sparse memory requirements info2} (List of (List of CValue)) {
@@ -123,7 +124,7 @@ input {comparison of image sparse memory requirements info2} (Result of (integer
   memory with (given image sparse memory requirements info2) → place.
   call "compare_VkImageSparseMemoryRequirementsInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written sparse image format properties2 agrees Written $written} Boolean {
@@ -144,7 +145,7 @@ input {comparison of physical device external semaphore info} (Result of (intege
   memory with (given physical device external semaphore info) → place.
   call "compare_VkPhysicalDeviceExternalSemaphoreInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given semaphore signal info} (List of (List of CValue)) {
@@ -154,7 +155,7 @@ input {comparison of semaphore signal info} (Result of (integer32)) {
   memory with (given semaphore signal info) → place.
   call "compare_VkSemaphoreSignalInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given submit info2} (List of (List of CValue)) {
@@ -164,7 +165,7 @@ input {comparison of submit info2} (Result of (integer32)) {
   memory with (given submit info2) → place.
   call "compare_VkSubmitInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given image resolve2} (List of (List of CValue)) {
@@ -174,7 +175,7 @@ input {comparison of image resolve2} (Result of (integer32)) {
   memory with (given image resolve2) → place.
   call "compare_VkImageResolve2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written device group present capabilities agrees Written $written} Boolean {
@@ -195,7 +196,7 @@ input {comparison of bind buffer memory device group info} (Result of (integer32
   memory with (given bind buffer memory device group info) → place.
   call "compare_VkBindBufferMemoryDeviceGroupInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device multiview properties agrees Written $written} Boolean {
@@ -216,7 +217,7 @@ input {comparison of physical device external image format info} (Result of (int
   memory with (given physical device external image format info) → place.
   call "compare_VkPhysicalDeviceExternalImageFormatInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given physical device vulkan11 features} (List of (List of CValue)) {
@@ -226,7 +227,7 @@ input {comparison of physical device vulkan11 features} (Result of (integer32)) 
   memory with (given physical device vulkan11 features) → place.
   call "compare_VkPhysicalDeviceVulkan11Features" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device vulkan11 features agrees Written $written} Boolean {
@@ -269,7 +270,7 @@ input {comparison of attachment description stencil layout} (Result of (integer3
   memory with (given attachment description stencil layout) → place.
   call "compare_VkAttachmentDescriptionStencilLayout" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device vulkan13 properties agrees Written $written} Boolean {
@@ -290,7 +291,7 @@ input {comparison of physical device subgroup size control features} (Result of 
   memory with (given physical device subgroup size control features) → place.
   call "compare_VkPhysicalDeviceSubgroupSizeControlFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device subgroup size control features agrees Written $written} Boolean {
@@ -311,7 +312,7 @@ input {comparison of command buffer inheritance rendering info} (Result of (inte
   memory with (given command buffer inheritance rendering info) → place.
   call "compare_VkCommandBufferInheritanceRenderingInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given device group swapchain create info} (List of (List of CValue)) {
@@ -321,7 +322,7 @@ input {comparison of device group swapchain create info} (Result of (integer32))
   memory with (given device group swapchain create info) → place.
   call "compare_VkDeviceGroupSwapchainCreateInfoKHR" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 shell {main} Nothing {

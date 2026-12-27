@@ -4,6 +4,7 @@
 import "c".
 import "../memory.espuki".
 import "../problems.espuki".
+import "results" only [{succeeded with _}].
 import "../structs.espuki".
 import "../types.espuki".
 
@@ -22,7 +23,7 @@ input {comparison of instance create info} (Result of (integer32)) {
   memory with (given instance create info) → place.
   call "compare_VkInstanceCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written memory heap agrees Written $written} Boolean {
@@ -54,7 +55,7 @@ input {comparison of fence create info} (Result of (integer32)) {
   memory with (given fence create info) → place.
   call "compare_VkFenceCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given image view create info} (List of (List of CValue)) {
@@ -64,7 +65,7 @@ input {comparison of image view create info} (Result of (integer32)) {
   memory with (given image view create info) → place.
   call "compare_VkImageViewCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given pipeline tessellation state create info} (List of (List of CValue)) {
@@ -74,7 +75,7 @@ input {comparison of pipeline tessellation state create info} (Result of (intege
   memory with (given pipeline tessellation state create info) → place.
   call "compare_VkPipelineTessellationStateCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given pipeline color blend attachment state} (List of (List of CValue)) {
@@ -84,7 +85,7 @@ input {comparison of pipeline color blend attachment state} (Result of (integer3
   memory with (given pipeline color blend attachment state) → place.
   call "compare_VkPipelineColorBlendAttachmentState" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given descriptor pool size} (List of (List of CValue)) {
@@ -94,7 +95,7 @@ input {comparison of descriptor pool size} (Result of (integer32)) {
   memory with (given descriptor pool size) → place.
   call "compare_VkDescriptorPoolSize" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given subpass description} (List of (List of CValue)) {
@@ -104,7 +105,7 @@ input {comparison of subpass description} (Result of (integer32)) {
   memory with (given subpass description) → place.
   call "compare_VkSubpassDescription" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given image blit} (List of (List of CValue)) {
@@ -114,7 +115,7 @@ input {comparison of image blit} (Result of (integer32)) {
   memory with (given image blit) → place.
   call "compare_VkImageBlit" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given bind buffer memory info} (List of (List of CValue)) {
@@ -124,7 +125,7 @@ input {comparison of bind buffer memory info} (Result of (integer32)) {
   memory with (given bind buffer memory info) → place.
   call "compare_VkBindBufferMemoryInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written format properties2 agrees Written $written} Boolean {
@@ -145,7 +146,7 @@ input {comparison of descriptor update template create info} (Result of (integer
   memory with (given descriptor update template create info) → place.
   call "compare_VkDescriptorUpdateTemplateCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given attachment reference2} (List of (List of CValue)) {
@@ -155,7 +156,7 @@ input {comparison of attachment reference2} (Result of (integer32)) {
   memory with (given attachment reference2) → place.
   call "compare_VkAttachmentReference2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given memory barrier2} (List of (List of CValue)) {
@@ -165,7 +166,7 @@ input {comparison of memory barrier2} (Result of (integer32)) {
   memory with (given memory barrier2) → place.
   call "compare_VkMemoryBarrier2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given copy image info2} (List of (List of CValue)) {
@@ -175,7 +176,7 @@ input {comparison of copy image info2} (Result of (integer32)) {
   memory with (given copy image info2) → place.
   call "compare_VkCopyImageInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given device buffer memory requirements} (List of (List of CValue)) {
@@ -185,7 +186,7 @@ input {comparison of device buffer memory requirements} (Result of (integer32)) 
   memory with (given device buffer memory requirements) → place.
   call "compare_VkDeviceBufferMemoryRequirements" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given debug utils object name info} (List of (List of CValue)) {
@@ -195,7 +196,7 @@ input {comparison of debug utils object name info} (Result of (integer32)) {
   memory with (given debug utils object name info) → place.
   call "compare_VkDebugUtilsObjectNameInfoEXT" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given memory dedicated allocate info} (List of (List of CValue)) {
@@ -205,7 +206,7 @@ input {comparison of memory dedicated allocate info} (Result of (integer32)) {
   memory with (given memory dedicated allocate info) → place.
   call "compare_VkMemoryDedicatedAllocateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given input attachment aspect reference} (List of (List of CValue)) {
@@ -215,7 +216,7 @@ input {comparison of input attachment aspect reference} (Result of (integer32)) 
   memory with (given input attachment aspect reference) → place.
   call "compare_VkInputAttachmentAspectReference" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given protected submit info} (List of (List of CValue)) {
@@ -225,7 +226,7 @@ input {comparison of protected submit info} (Result of (integer32)) {
   memory with (given protected submit info) → place.
   call "compare_VkProtectedSubmitInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given external memory buffer create info} (List of (List of CValue)) {
@@ -235,7 +236,7 @@ input {comparison of external memory buffer create info} (Result of (integer32))
   memory with (given external memory buffer create info) → place.
   call "compare_VkExternalMemoryBufferCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device vulkan12 properties agrees Written $written} Boolean {
@@ -256,7 +257,7 @@ input {comparison of descriptor set variable descriptor count allocate info} (Re
   memory with (given descriptor set variable descriptor count allocate info) → place.
   call "compare_VkDescriptorSetVariableDescriptorCountAllocateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given framebuffer attachments create info} (List of (List of CValue)) {
@@ -266,7 +267,7 @@ input {comparison of framebuffer attachments create info} (Result of (integer32)
   memory with (given framebuffer attachments create info) → place.
   call "compare_VkFramebufferAttachmentsCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given semaphore type create info} (List of (List of CValue)) {
@@ -276,7 +277,7 @@ input {comparison of semaphore type create info} (Result of (integer32)) {
   memory with (given semaphore type create info) → place.
   call "compare_VkSemaphoreTypeCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given physical device private data features} (List of (List of CValue)) {
@@ -286,7 +287,7 @@ input {comparison of physical device private data features} (Result of (integer3
   memory with (given physical device private data features) → place.
   call "compare_VkPhysicalDevicePrivateDataFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device private data features agrees Written $written} Boolean {

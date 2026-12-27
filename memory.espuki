@@ -4,6 +4,7 @@
 import "c".
 
 import "streams" only [{text from _}].
+import "optionals" only [{_ has a value}].
 
 # A member of a struct of C. `$struct` is a struct inside another one, `$items` an array inside a struct, and
 # `$fixed` bytes that an array or a union has inside the struct. The others are pointers, which are null when
@@ -357,5 +358,3 @@ core {text of NaturalNumber $size bytes in Written $written at NaturalNumber $of
   assert (text has a value) because "Vulkan must give its texts in UTF-8.".
   text!
 }.
-
-core {(Type $valueType)? $value has a value} Boolean {value match [$none {false}, $some {true}]}.

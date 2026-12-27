@@ -5,6 +5,8 @@ import "c".
 import "memory.espuki".
 
 import "types.espuki".
+import "optionals" only [{_ has a value}].
+import "results" only [{succeeded with _}].
 
 # A command that failed. `(_ $result) equals (result error out of date)` tells one problem from another.
 Struct [$command U8String, $result VulkanResult] → VulkanProblem.
@@ -12,8 +14,6 @@ Struct [$command U8String, $result VulkanResult] → VulkanProblem.
 core {text of VulkanProblem $problem} U8String {[problem $command, " failed with ", name of (problem $result)] separated by ""}.
 
 # The value of a command, or an exception with the command and its result.
-shell {(Result of (Type $valueType) or VulkanProblem) $given or an exception} valueType {given match [$succeeded {_}, $failed {throw (text of _)}]}.
-
 shell {Type $value from (Result of value or VulkanProblem) $given} value {given match [$succeeded {_}, $failed {throw (text of _)}]}.
 
 # The answer of a command that can succeed in more than one way, such as a swapchain that still works but no longer
@@ -42,8 +42,6 @@ core {
     }
   ]
 }.
-
-core {sound (Type $value) $given} (Result of value) {[$succeeded given]}.
 
 # The address of a command that the driver has and the loader does not, such as the ones of VK_EXT_debug_utils.
 core {address of U8String $command or CAddress? $found} (Result of CAddress) {
@@ -173,6 +171,6 @@ core {VulkanResult $result is incomplete} Boolean {result equals (result incompl
 
 shell {item count at CAddress $place} NaturalNumber {value from (number at place)}.
 
-input {number at CAddress $place} (Result of NaturalNumber) {sound (only number in (read 1 of NaturalNumber at place))}.
+input {number at CAddress $place} (Result of NaturalNumber) {succeeded with (only number in (read 1 of NaturalNumber at place))}.
 
 core {only number in (List of NaturalNumber) $numbers} NaturalNumber {numbers at 0}.

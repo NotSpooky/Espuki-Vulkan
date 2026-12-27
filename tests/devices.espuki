@@ -14,6 +14,7 @@ import "../problems.espuki".
 import "../structs.espuki".
 
 import "../types.espuki".
+import "../memory.espuki" only [{value from _}].
 
 shell {check Boolean $holds that U8String $claim} Nothing {holds match [$true {}, $false {throw (false claim claim)}]}.
 
@@ -118,7 +119,7 @@ shell {main} Nothing {
         cmd copy image to buffer commands src image handle src image layout (image layout transfer src optimal) dst buffer (copy $handle) regions (whole image).
         record memory barrier in commands from (the copy) to (the program).
       }.
-      (List of (natural8)) given by (first 256 bytes of copy) → bytes.
+      value from (first 256 bytes of copy) → bytes.
       check (bytes bytes are the pattern) that "an image gives back the bytes that went into it".
       destroy image image on device.
       destroy buffer copy on device.

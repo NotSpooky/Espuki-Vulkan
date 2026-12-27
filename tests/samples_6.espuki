@@ -4,6 +4,7 @@
 import "c".
 import "../memory.espuki".
 import "../problems.espuki".
+import "results" only [{succeeded with _}].
 import "../structs.espuki".
 import "../types.espuki".
 
@@ -44,7 +45,7 @@ input {comparison of image subresource} (Result of (integer32)) {
   memory with (given image subresource) → place.
   call "compare_VkImageSubresource" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given buffer view create info} (List of (List of CValue)) {
@@ -54,7 +55,7 @@ input {comparison of buffer view create info} (Result of (integer32)) {
   memory with (given buffer view create info) → place.
   call "compare_VkBufferViewCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given pipeline shader stage create info} (List of (List of CValue)) {
@@ -64,7 +65,7 @@ input {comparison of pipeline shader stage create info} (Result of (integer32)) 
   memory with (given pipeline shader stage create info) → place.
   call "compare_VkPipelineShaderStageCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given pipeline viewport state create info} (List of (List of CValue)) {
@@ -74,7 +75,7 @@ input {comparison of pipeline viewport state create info} (Result of (integer32)
   memory with (given pipeline viewport state create info) → place.
   call "compare_VkPipelineViewportStateCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given push constant range} (List of (List of CValue)) {
@@ -84,7 +85,7 @@ input {comparison of push constant range} (Result of (integer32)) {
   memory with (given push constant range) → place.
   call "compare_VkPushConstantRange" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given write descriptor set} (List of (List of CValue)) {
@@ -94,7 +95,7 @@ input {comparison of write descriptor set} (Result of (integer32)) {
   memory with (given write descriptor set) → place.
   call "compare_VkWriteDescriptorSet" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given command buffer inheritance info} (List of (List of CValue)) {
@@ -104,7 +105,7 @@ input {comparison of command buffer inheritance info} (Result of (integer32)) {
   memory with (given command buffer inheritance info) → place.
   call "compare_VkCommandBufferInheritanceInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given image resolve} (List of (List of CValue)) {
@@ -114,7 +115,7 @@ input {comparison of image resolve} (Result of (integer32)) {
   memory with (given image resolve) → place.
   call "compare_VkImageResolve" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given buffer memory requirements info2} (List of (List of CValue)) {
@@ -124,7 +125,7 @@ input {comparison of buffer memory requirements info2} (Result of (integer32)) {
   memory with (given buffer memory requirements info2) → place.
   call "compare_VkBufferMemoryRequirementsInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given physical device sparse image format info2} (List of (List of CValue)) {
@@ -134,7 +135,7 @@ input {comparison of physical device sparse image format info2} (Result of (inte
   memory with (given physical device sparse image format info2) → place.
   call "compare_VkPhysicalDeviceSparseImageFormatInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written external fence properties agrees Written $written} Boolean {
@@ -155,7 +156,7 @@ input {comparison of semaphore wait info} (Result of (integer32)) {
   memory with (given semaphore wait info) → place.
   call "compare_VkSemaphoreWaitInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given command buffer submit info} (List of (List of CValue)) {
@@ -165,7 +166,7 @@ input {comparison of command buffer submit info} (Result of (integer32)) {
   memory with (given command buffer submit info) → place.
   call "compare_VkCommandBufferSubmitInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given blit image info2} (List of (List of CValue)) {
@@ -175,7 +176,7 @@ input {comparison of blit image info2} (Result of (integer32)) {
   memory with (given blit image info2) → place.
   call "compare_VkBlitImageInfo2" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given present info} (List of (List of CValue)) {
@@ -185,7 +186,7 @@ input {comparison of present info} (Result of (integer32)) {
   memory with (given present info) → place.
   call "compare_VkPresentInfoKHR" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given device group bind sparse info} (List of (List of CValue)) {
@@ -195,7 +196,7 @@ input {comparison of device group bind sparse info} (Result of (integer32)) {
   memory with (given device group bind sparse info) → place.
   call "compare_VkDeviceGroupBindSparseInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given physical device multiview features} (List of (List of CValue)) {
@@ -205,7 +206,7 @@ input {comparison of physical device multiview features} (Result of (integer32))
   memory with (given physical device multiview features) → place.
   call "compare_VkPhysicalDeviceMultiviewFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device multiview features agrees Written $written} Boolean {
@@ -237,7 +238,7 @@ input {comparison of physical device shader draw parameters features} (Result of
   memory with (given physical device shader draw parameters features) → place.
   call "compare_VkPhysicalDeviceShaderDrawParametersFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device shader draw parameters features agrees Written $written} Boolean {
@@ -258,7 +259,7 @@ input {comparison of physical device shader float16 int8 features} (Result of (i
   memory with (given physical device shader float16 int8 features) → place.
   call "compare_VkPhysicalDeviceShaderFloat16Int8Features" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device shader float16 int8 features agrees Written $written} Boolean {
@@ -279,7 +280,7 @@ input {comparison of sampler reduction mode create info} (Result of (integer32))
   memory with (given sampler reduction mode create info) → place.
   call "compare_VkSamplerReductionModeCreateInfo" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given attachment reference stencil layout} (List of (List of CValue)) {
@@ -289,7 +290,7 @@ input {comparison of attachment reference stencil layout} (Result of (integer32)
   memory with (given attachment reference stencil layout) → place.
   call "compare_VkAttachmentReferenceStencilLayout" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {given physical device vulkan13 features} (List of (List of CValue)) {
@@ -299,7 +300,7 @@ input {comparison of physical device vulkan13 features} (Result of (integer32)) 
   memory with (given physical device vulkan13 features) → place.
   call "compare_VkPhysicalDeviceVulkan13Features" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device vulkan13 features agrees Written $written} Boolean {
@@ -320,7 +321,7 @@ input {comparison of physical device image robustness features} (Result of (inte
   memory with (given physical device image robustness features) → place.
   call "compare_VkPhysicalDeviceImageRobustnessFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device image robustness features agrees Written $written} Boolean {
@@ -341,7 +342,7 @@ input {comparison of physical device dynamic rendering features} (Result of (int
   memory with (given physical device dynamic rendering features) → place.
   call "compare_VkPhysicalDeviceDynamicRenderingFeatures" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 core {written physical device dynamic rendering features agrees Written $written} Boolean {
@@ -362,7 +363,7 @@ input {comparison of device group present info} (Result of (integer32)) {
   memory with (given device group present info) → place.
   call "compare_VkDeviceGroupPresentInfoKHR" of (samples) with [place] giving (integer32) → line.
   free place.
-  sound line
+  succeeded with line
 }.
 
 shell {main} Nothing {

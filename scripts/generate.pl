@@ -567,6 +567,7 @@ my $commands_text = $header . <<'TEXT';
 import "c".
 import "memory.espuki".
 import "problems.espuki".
+import "results" only [{succeeded with _}].
 import "structs.espuki".
 import "types.espuki".
 
@@ -680,7 +681,7 @@ sub command_text {
     }
     if ($command->{gives} ne 'void') {
       my $one = value_kind($command->{gives}) // die "$name gives $command->{gives}\n";
-      return $text . "input {$signature} (Result of $one->{type}) {\n$setup  $call giving $one->{type} → result.\n${release}  sound result\n}.\n";
+      return $text . "input {$signature} (Result of $one->{type}) {\n$setup  $call giving $one->{type} → result.\n${release}  succeeded with result\n}.\n";
     }
     return $text . "shell {$signature} Nothing {\n$setup  $call.\n$release}.\n";
   }
@@ -711,8 +712,9 @@ sub command_text {
       if ($extended{ $struct->{name} }) {
         $signature .= ' with extensions (List of StructureType) $extensions';
         my $sized = "$struct_words blocks for";
-        $text .= "core {$sized (List of StructureType) \$extensions} (List of OutputBlock) {\n  [OutputBlock [\$type " . type_number($struct) . ", \$size $size, \$place 0]] followed by (extensions map {OutputBlock [\$type _, \$size ($struct_words extension size _), \$place 0]});\n  placed blocks _\n}.\n" unless $written_helpers{$sized}++;
-        $read = "($struct_words in written at 0) with [\$extensions ((blocks after the first of blocks) map {$struct_words extension (_ \$type) in written at (_ \$place)})]";
+        $text .= "core {$sized (List of StructureType) \$extensions} (List of OutputBlock) {\n  [OutputBlock [\$type " . type_number($struct) . ", \$size $size, \$place 0]] followed by (extensions map {OutputBlock [\$type _, \$size ($struct_words extension size _), \$place 0]});\n  placed blocks _\n}.\n"
+          . "# The struct with the extensions that the program asked for, which are in the blocks after its own.\ncore {$struct_words in Written \$written with extensions in (List of OutputBlock) \$blocks} $one->{type} {\n  ($struct_words in written at 0) with [\$extensions ((blocks after the first of blocks) map {$struct_words extension (_ \$type) in written at (_ \$place)})]\n}.\n" unless $written_helpers{$sized}++;
+        $read = "$struct_words in written with extensions in blocks";
         $prepare = "  $sized extensions → blocks.\n";
         $size = 'room of blocks blocks';
       } else {
@@ -738,11 +740,14 @@ sub command_text {
     return $text . answer_reader($words, $value, $name, $made, $extra->[0])
       . "input {$signature} (Result of $value or VulkanProblem) {\n$setup$prepare  $call giving VulkanResult → result.\n$after  $words answer from result and answered$extra->[1]\n}.\n";
   }
-  my $reader = "$words answer in";
-  my $extra = $read =~ /blocks after/ ? ' and (List of OutputBlock) $blocks' : '';
-  my $extra_argument = $extra ? ' and blocks' : '';
-  $text .= "core {$reader Written \$written$extra} $gives {$read}.\n";
-  return $text . "shell {$signature} $gives {\n$setup$prepare  $call.\n$after  $reader answered$extra_argument\n}.\n";
+  my $answer = "$words answer in answered";
+  # The function that reads the extensions of a struct is enough.
+  if ($read =~ /with extensions in blocks/) {
+    $answer = $read =~ s/ in written / in answered /r;
+  } else {
+    $text .= "core {$words answer in Written \$written} $gives {$read}.\n";
+  }
+  return $text . "shell {$signature} $gives {\n$setup$prepare  $call.\n$after  $answer\n}.\n";
 }
 # The function that turns what a command left in memory into its answer.
 sub answer_reader {
@@ -915,7 +920,7 @@ for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fie
   if ($given{$name}) {
     ($counter, @sampled) = (0);
     $samples[$part] .= "\ncore {given $words} (List of (List of CValue)) {\n  [encoded (" . sample_struct($struct, '(*given)', 0, 1) . ")]\n}.\n"
-      . "input {comparison of $words} (Result of (integer32)) {\n  memory with (given $words) → place.\n  call \"compare_$name\" of (samples) with [place] giving (integer32) → line.\n  free place.\n  sound line\n}.\n";
+      . "input {comparison of $words} (Result of (integer32)) {\n  memory with (given $words) → place.\n  call \"compare_$name\" of (samples) with [place] giving (integer32) → line.\n  free place.\n  succeeded with line\n}.\n";
     $samples_h .= "int compare_$name(const $name *given);\n";
     $samples_c .= "int compare_$name(const $name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  CHECK(' . (($kind // '') eq 'text' ? "!strcmp($place, $value)" : "$place == " . (($kind // '') && $kind ne 'text' ? "($kind)$value" : $value)) . ");\n" } @sampled) . "  return 0;\n}\n";
     push @{ $tests[$part] }, "  print (report on \"$name in C\" with (value from (comparison of $words))).";
@@ -933,7 +938,7 @@ for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fie
 
 sub sample_program {
   my ($part) = @_;
-  return $header . "# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh\n# builds tests/samples.c as the library that it calls.\nimport \"c\".\nimport \"../memory.espuki\".\nimport \"../problems.espuki\".\nimport \"../structs.espuki\".\nimport \"../types.espuki\".\n\ncore {samples} CLibrary {CLibrary [\$name \"samples\", \$headers [\"samples.h\"]]}.\n"
+  return $header . "# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh\n# builds tests/samples.c as the library that it calls.\nimport \"c\".\nimport \"../memory.espuki\".\nimport \"../problems.espuki\".\nimport \"results\" only [{succeeded with _}].\nimport \"../structs.espuki\".\nimport \"../types.espuki\".\n\ncore {samples} CLibrary {CLibrary [\$name \"samples\", \$headers [\"samples.h\"]]}.\n"
     . "core {report on U8String \$name with (integer32) \$line} TerminalText {\n  (line equals 0) match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name, \" at line \", U8String of (Integer of line)] separated by \"\")}]\n}.\ncore {report on U8String \$name with Boolean \$agrees} TerminalText {\n  agrees match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name] separated by \"\")}]\n}.\n"
     . "$samples[$part]\nshell {main} Nothing {\n" . join("\n", @{ $tests[$part] }) . "\n}.\n";
 }
