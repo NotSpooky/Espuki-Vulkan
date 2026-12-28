@@ -7,69 +7,69 @@ import "c".
 NaturalNumber → DeviceAddress.
 
 # ---- handles ----
-CAddress → Instance.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Instance.
 
-CAddress → PhysicalDevice.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → PhysicalDevice.
 
-CAddress → Device.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Device.
 
-CAddress → DeviceQueue.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DeviceQueue.
 
-CAddress → Semaphore.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Semaphore.
 
-CAddress → CommandBuffer.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → CommandBuffer.
 
-CAddress → Fence.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Fence.
 
-CAddress → DeviceMemory.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DeviceMemory.
 
-CAddress → Buffer.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Buffer.
 
-CAddress → Image.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Image.
 
-CAddress → Event.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Event.
 
-CAddress → QueryPool.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → QueryPool.
 
-CAddress → BufferView.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → BufferView.
 
-CAddress → ImageView.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → ImageView.
 
-CAddress → ShaderModule.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → ShaderModule.
 
-CAddress → PipelineCache.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → PipelineCache.
 
-CAddress → PipelineLayout.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → PipelineLayout.
 
-CAddress → RenderPass.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → RenderPass.
 
-CAddress → Pipeline.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Pipeline.
 
-CAddress → DescriptorSetLayout.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DescriptorSetLayout.
 
-CAddress → Sampler.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Sampler.
 
-CAddress → DescriptorPool.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DescriptorPool.
 
-CAddress → DescriptorSet.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DescriptorSet.
 
-CAddress → Framebuffer.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Framebuffer.
 
-CAddress → CommandPool.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → CommandPool.
 
-CAddress → SamplerYcbcrConversion.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → SamplerYcbcrConversion.
 
-CAddress → DescriptorUpdateTemplate.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DescriptorUpdateTemplate.
 
-CAddress → PrivateDataSlot.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → PrivateDataSlot.
 
-CAddress → Surface.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Surface.
 
-CAddress → Swapchain.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → Swapchain.
 
-CAddress → DebugUtilsMessengerCallback.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DebugUtilsMessengerCallback.
 
-CAddress → DebugUtilsMessenger.
+CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → DebugUtilsMessenger.
 
 # ---- numbers with a meaning of their own ----
 core {api version10} (natural32) {4194304}.

@@ -30,10 +30,9 @@ core {written memory type agrees Written $written} Boolean {
   (memory type in written at 0) equals (MemoryType [$propertyFlags ([(memory property host visible), (memory property host coherent)]), $heapIndex (2)])
 }.
 shell {check written memory type} Boolean {
-  value from (new memory of (memory type size) bytes) → place.
+  value from (memory of (memory type size) bytes) → place.
   call "write_VkMemoryType" of (samples) with [place].
   value from (written (memory type size) bytes at place) → written.
-  free (pointer to place).
   written memory type agrees written
 }.
 
@@ -41,10 +40,9 @@ core {written memory requirements agrees Written $written} Boolean {
   (memory requirements in written at 0) equals (MemoryRequirements [$size (1000000000), $alignment (2000000000), $memoryTypeBits (3)])
 }.
 shell {check written memory requirements} Boolean {
-  value from (new memory of (memory requirements size) bytes) → place.
+  value from (memory of (memory requirements size) bytes) → place.
   call "write_VkMemoryRequirements" of (samples) with [place].
   value from (written (memory requirements size) bytes at place) → written.
-  free (pointer to place).
   written memory requirements agrees written
 }.
 
@@ -132,10 +130,9 @@ core {written physical device properties2 agrees Written $written} Boolean {
   (physical device properties2 in written at 0) equals (PhysicalDeviceProperties2 [$extensions ([]), $properties (PhysicalDeviceProperties [$apiVersion (2), $driverVersion (3), $vendorID (4), $deviceID (5), $deviceType (physical device type integrated gpu), $deviceName ("text 7"), $pipelineCacheUUID ([(8), (9), (10), (11), (12), (13), (14), (15), (16), (17), (18), (19), (20), (21), (22), (23)]), $limits (PhysicalDeviceLimits [$maxImageDimension1D (25), $maxImageDimension2D (26), $maxImageDimension3D (27), $maxImageDimensionCube (28), $maxImageArrayLayers (29), $maxTexelBufferElements (30), $maxUniformBufferRange (31), $maxStorageBufferRange (32), $maxPushConstantsSize (33), $maxMemoryAllocationCount (34), $maxSamplerAllocationCount (35), $bufferImageGranularity (36000000000), $sparseAddressSpaceSize (37000000000), $maxBoundDescriptorSets (38), $maxPerStageDescriptorSamplers (39), $maxPerStageDescriptorUniformBuffers (40), $maxPerStageDescriptorStorageBuffers (41), $maxPerStageDescriptorSampledImages (42), $maxPerStageDescriptorStorageImages (43), $maxPerStageDescriptorInputAttachments (44), $maxPerStageResources (45), $maxDescriptorSetSamplers (46), $maxDescriptorSetUniformBuffers (47), $maxDescriptorSetUniformBuffersDynamic (48), $maxDescriptorSetStorageBuffers (49), $maxDescriptorSetStorageBuffersDynamic (50), $maxDescriptorSetSampledImages (51), $maxDescriptorSetStorageImages (52), $maxDescriptorSetInputAttachments (53), $maxVertexInputAttributes (54), $maxVertexInputBindings (55), $maxVertexInputAttributeOffset (56), $maxVertexInputBindingStride (57), $maxVertexOutputComponents (58), $maxTessellationGenerationLevel (59), $maxTessellationPatchSize (60), $maxTessellationControlPerVertexInputComponents (61), $maxTessellationControlPerVertexOutputComponents (62), $maxTessellationControlPerPatchOutputComponents (63), $maxTessellationControlTotalOutputComponents (64), $maxTessellationEvaluationInputComponents (65), $maxTessellationEvaluationOutputComponents (66), $maxGeometryShaderInvocations (67), $maxGeometryInputComponents (68), $maxGeometryOutputComponents (69), $maxGeometryOutputVertices (70), $maxGeometryTotalOutputComponents (71), $maxFragmentInputComponents (72), $maxFragmentOutputAttachments (73), $maxFragmentDualSrcAttachments (74), $maxFragmentCombinedOutputResources (75), $maxComputeSharedMemorySize (76), $maxComputeWorkGroupCount ([(77), (78), (79)]), $maxComputeWorkGroupInvocations (80), $maxComputeWorkGroupSize ([(81), (82), (83)]), $subPixelPrecisionBits (84), $subTexelPrecisionBits (85), $mipmapPrecisionBits (86), $maxDrawIndexedIndexValue (87), $maxDrawIndirectCount (88), $maxSamplerLodBias (89.5), $maxSamplerAnisotropy (90.5), $maxViewports (91), $maxViewportDimensions ([(92), (93)]), $viewportBoundsRange ([(94.5), (95.5)]), $viewportSubPixelBits (96), $minMemoryMapAlignment (97000000000), $minTexelBufferOffsetAlignment (98000000000), $minUniformBufferOffsetAlignment (99000000000), $minStorageBufferOffsetAlignment (100000000000), $minTexelOffset (-101), $maxTexelOffset (102), $minTexelGatherOffset (-103), $maxTexelGatherOffset (104), $minInterpolationOffset (105.5), $maxInterpolationOffset (106.5), $subPixelInterpolationOffsetBits (107), $maxFramebufferWidth (108), $maxFramebufferHeight (109), $maxFramebufferLayers (110), $framebufferColorSampleCounts ([(sample count1), (sample count64)]), $framebufferDepthSampleCounts ([(sample count1), (sample count2)]), $framebufferStencilSampleCounts ([(sample count2), (sample count4)]), $framebufferNoAttachmentsSampleCounts ([(sample count4), (sample count8)]), $maxColorAttachments (115), $sampledImageColorSampleCounts ([(sample count16), (sample count32)]), $sampledImageIntegerSampleCounts ([(sample count32), (sample count64)]), $sampledImageDepthSampleCounts ([(sample count1), (sample count64)]), $sampledImageStencilSampleCounts ([(sample count1), (sample count2)]), $storageImageSampleCounts ([(sample count2), (sample count4)]), $maxSampleMaskWords (121), $timestampComputeAndGraphics (false), $timestampPeriod (123.5), $maxClipDistances (124), $maxCullDistances (125), $maxCombinedClipAndCullDistances (126), $discreteQueuePriorities (127), $pointSizeRange ([(128.5), (129.5)]), $lineWidthRange ([(130.5), (131.5)]), $pointSizeGranularity (132.5), $lineWidthGranularity (133.5), $strictLines (false), $standardSampleLocations (true), $optimalBufferCopyOffsetAlignment (136000000000), $optimalBufferCopyRowPitchAlignment (137000000000), $nonCoherentAtomSize (138000000000)]), $sparseProperties (PhysicalDeviceSparseProperties [$residencyStandard2DBlockShape (false), $residencyStandard2DMultisampleBlockShape (true), $residencyStandard3DBlockShape (false), $residencyAlignedMipSize (true), $residencyNonResidentStrict (false)])])])
 }.
 shell {check written physical device properties2} Boolean {
-  value from (new memory of (physical device properties2 size) bytes) → place.
+  value from (memory of (physical device properties2 size) bytes) → place.
   call "write_VkPhysicalDeviceProperties2" of (samples) with [place].
   value from (written (physical device properties2 size) bytes at place) → written.
-  free (pointer to place).
   written physical device properties2 agrees written
 }.
 
@@ -163,10 +160,9 @@ core {written physical device tool properties agrees Written $written} Boolean {
   (physical device tool properties in written at 0) equals (PhysicalDeviceToolProperties [$name ("text 1"), $version ("text 2"), $purposes ([(tool purpose additional features), (tool purpose modifying features)]), $description ("text 4"), $layer ("text 5")])
 }.
 shell {check written physical device tool properties} Boolean {
-  value from (new memory of (physical device tool properties size) bytes) → place.
+  value from (memory of (physical device tool properties size) bytes) → place.
   call "write_VkPhysicalDeviceToolProperties" of (samples) with [place].
   value from (written (physical device tool properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device tool properties agrees written
 }.
 
@@ -204,10 +200,9 @@ core {written memory dedicated requirements agrees Written $written} Boolean {
   (memory dedicated requirements in written at 0) equals (MemoryDedicatedRequirements [$prefersDedicatedAllocation (true), $requiresDedicatedAllocation (false)])
 }.
 shell {check written memory dedicated requirements} Boolean {
-  value from (new memory of (memory dedicated requirements size) bytes) → place.
+  value from (memory of (memory dedicated requirements size) bytes) → place.
   call "write_VkMemoryDedicatedRequirements" of (samples) with [place].
   value from (written (memory dedicated requirements size) bytes at place) → written.
-  free (pointer to place).
   written memory dedicated requirements agrees written
 }.
 
@@ -215,10 +210,9 @@ core {written physical device point clipping properties agrees Written $written}
   (physical device point clipping properties in written at 0) equals (PhysicalDevicePointClippingProperties [$pointClippingBehavior (point clipping behavior user clip planes only)])
 }.
 shell {check written physical device point clipping properties} Boolean {
-  value from (new memory of (physical device point clipping properties size) bytes) → place.
+  value from (memory of (physical device point clipping properties size) bytes) → place.
   call "write_VkPhysicalDevicePointClippingProperties" of (samples) with [place].
   value from (written (physical device point clipping properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device point clipping properties agrees written
 }.
 
@@ -226,10 +220,9 @@ core {written physical device protected memory properties agrees Written $writte
   (physical device protected memory properties in written at 0) equals (PhysicalDeviceProtectedMemoryProperties [$protectedNoFault (true)])
 }.
 shell {check written physical device protected memory properties} Boolean {
-  value from (new memory of (physical device protected memory properties size) bytes) → place.
+  value from (memory of (physical device protected memory properties size) bytes) → place.
   call "write_VkPhysicalDeviceProtectedMemoryProperties" of (samples) with [place].
   value from (written (physical device protected memory properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device protected memory properties agrees written
 }.
 
@@ -247,10 +240,9 @@ core {written conformance version agrees Written $written} Boolean {
   (conformance version in written at 0) equals (ConformanceVersion [$major (1), $minor (2), $subminor (3), $patch (4)])
 }.
 shell {check written conformance version} Boolean {
-  value from (new memory of (conformance version size) bytes) → place.
+  value from (memory of (conformance version size) bytes) → place.
   call "write_VkConformanceVersion" of (samples) with [place].
   value from (written (conformance version size) bytes at place) → written.
-  free (pointer to place).
   written conformance version agrees written
 }.
 
@@ -258,10 +250,9 @@ core {written physical device descriptor indexing properties agrees Written $wri
   (physical device descriptor indexing properties in written at 0) equals (PhysicalDeviceDescriptorIndexingProperties [$maxUpdateAfterBindDescriptorsInAllPools (1), $shaderUniformBufferArrayNonUniformIndexingNative (false), $shaderSampledImageArrayNonUniformIndexingNative (true), $shaderStorageBufferArrayNonUniformIndexingNative (false), $shaderStorageImageArrayNonUniformIndexingNative (true), $shaderInputAttachmentArrayNonUniformIndexingNative (false), $robustBufferAccessUpdateAfterBind (true), $quadDivergentImplicitLod (false), $maxPerStageDescriptorUpdateAfterBindSamplers (9), $maxPerStageDescriptorUpdateAfterBindUniformBuffers (10), $maxPerStageDescriptorUpdateAfterBindStorageBuffers (11), $maxPerStageDescriptorUpdateAfterBindSampledImages (12), $maxPerStageDescriptorUpdateAfterBindStorageImages (13), $maxPerStageDescriptorUpdateAfterBindInputAttachments (14), $maxPerStageUpdateAfterBindResources (15), $maxDescriptorSetUpdateAfterBindSamplers (16), $maxDescriptorSetUpdateAfterBindUniformBuffers (17), $maxDescriptorSetUpdateAfterBindUniformBuffersDynamic (18), $maxDescriptorSetUpdateAfterBindStorageBuffers (19), $maxDescriptorSetUpdateAfterBindStorageBuffersDynamic (20), $maxDescriptorSetUpdateAfterBindSampledImages (21), $maxDescriptorSetUpdateAfterBindStorageImages (22), $maxDescriptorSetUpdateAfterBindInputAttachments (23)])
 }.
 shell {check written physical device descriptor indexing properties} Boolean {
-  value from (new memory of (physical device descriptor indexing properties size) bytes) → place.
+  value from (memory of (physical device descriptor indexing properties size) bytes) → place.
   call "write_VkPhysicalDeviceDescriptorIndexingProperties" of (samples) with [place].
   value from (written (physical device descriptor indexing properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device descriptor indexing properties agrees written
 }.
 
@@ -279,10 +270,9 @@ core {written physical device timeline semaphore properties agrees Written $writ
   (physical device timeline semaphore properties in written at 0) equals (PhysicalDeviceTimelineSemaphoreProperties [$maxTimelineSemaphoreValueDifference (1000000000)])
 }.
 shell {check written physical device timeline semaphore properties} Boolean {
-  value from (new memory of (physical device timeline semaphore properties size) bytes) → place.
+  value from (memory of (physical device timeline semaphore properties size) bytes) → place.
   call "write_VkPhysicalDeviceTimelineSemaphoreProperties" of (samples) with [place].
   value from (written (physical device timeline semaphore properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device timeline semaphore properties agrees written
 }.
 
@@ -300,10 +290,9 @@ core {written physical device shader demote to helper invocation features agrees
   (physical device shader demote to helper invocation features in written at 0) equals (PhysicalDeviceShaderDemoteToHelperInvocationFeatures [$shaderDemoteToHelperInvocation (true)])
 }.
 shell {check written physical device shader demote to helper invocation features} Boolean {
-  value from (new memory of (physical device shader demote to helper invocation features size) bytes) → place.
+  value from (memory of (physical device shader demote to helper invocation features size) bytes) → place.
   call "write_VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures" of (samples) with [place].
   value from (written (physical device shader demote to helper invocation features size) bytes at place) → written.
-  free (pointer to place).
   written physical device shader demote to helper invocation features agrees written
 }.
 
@@ -321,10 +310,9 @@ core {written physical device inline uniform block features agrees Written $writ
   (physical device inline uniform block features in written at 0) equals (PhysicalDeviceInlineUniformBlockFeatures [$inlineUniformBlock (true), $descriptorBindingInlineUniformBlockUpdateAfterBind (false)])
 }.
 shell {check written physical device inline uniform block features} Boolean {
-  value from (new memory of (physical device inline uniform block features size) bytes) → place.
+  value from (memory of (physical device inline uniform block features size) bytes) → place.
   call "write_VkPhysicalDeviceInlineUniformBlockFeatures" of (samples) with [place].
   value from (written (physical device inline uniform block features size) bytes at place) → written.
-  free (pointer to place).
   written physical device inline uniform block features agrees written
 }.
 
@@ -332,10 +320,9 @@ core {written physical device texel buffer alignment properties agrees Written $
   (physical device texel buffer alignment properties in written at 0) equals (PhysicalDeviceTexelBufferAlignmentProperties [$storageTexelBufferOffsetAlignmentBytes (1000000000), $storageTexelBufferOffsetSingleTexelAlignment (false), $uniformTexelBufferOffsetAlignmentBytes (3000000000), $uniformTexelBufferOffsetSingleTexelAlignment (false)])
 }.
 shell {check written physical device texel buffer alignment properties} Boolean {
-  value from (new memory of (physical device texel buffer alignment properties size) bytes) → place.
+  value from (memory of (physical device texel buffer alignment properties size) bytes) → place.
   call "write_VkPhysicalDeviceTexelBufferAlignmentProperties" of (samples) with [place].
   value from (written (physical device texel buffer alignment properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device texel buffer alignment properties agrees written
 }.
 

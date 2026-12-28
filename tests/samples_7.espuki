@@ -20,10 +20,9 @@ core {written physical device sparse properties agrees Written $written} Boolean
   (physical device sparse properties in written at 0) equals (PhysicalDeviceSparseProperties [$residencyStandard2DBlockShape (true), $residencyStandard2DMultisampleBlockShape (false), $residencyStandard3DBlockShape (true), $residencyAlignedMipSize (false), $residencyNonResidentStrict (true)])
 }.
 shell {check written physical device sparse properties} Boolean {
-  value from (new memory of (physical device sparse properties size) bytes) → place.
+  value from (memory of (physical device sparse properties size) bytes) → place.
   call "write_VkPhysicalDeviceSparseProperties" of (samples) with [place].
   value from (written (physical device sparse properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device sparse properties agrees written
 }.
 
@@ -131,10 +130,9 @@ core {written sparse image format properties2 agrees Written $written} Boolean {
   (sparse image format properties2 in written at 0) equals (SparseImageFormatProperties2 [$properties (SparseImageFormatProperties [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $imageGranularity (Extent3D [$width (4), $height (5), $depth (6)]), $flags ([(sparse image format aligned mip size), (sparse image format nonstandard block size)])])])
 }.
 shell {check written sparse image format properties2} Boolean {
-  value from (new memory of (sparse image format properties2 size) bytes) → place.
+  value from (memory of (sparse image format properties2 size) bytes) → place.
   call "write_VkSparseImageFormatProperties2" of (samples) with [place].
   value from (written (sparse image format properties2 size) bytes at place) → written.
-  free (pointer to place).
   written sparse image format properties2 agrees written
 }.
 
@@ -182,10 +180,9 @@ core {written device group present capabilities agrees Written $written} Boolean
   (device group present capabilities in written at 0) equals (DeviceGroupPresentCapabilities [$presentMask ([(1), (2), (3), (4), (5), (6), (7), (8), (9), (10), (11), (12), (13), (14), (15), (16), (17), (18), (19), (20), (21), (22), (23), (24), (25), (26), (27), (28), (29), (30), (31), (32)]), $modes ([(device group present mode remote), (device group present mode sum)])])
 }.
 shell {check written device group present capabilities} Boolean {
-  value from (new memory of (device group present capabilities size) bytes) → place.
+  value from (memory of (device group present capabilities size) bytes) → place.
   call "write_VkDeviceGroupPresentCapabilitiesKHR" of (samples) with [place].
   value from (written (device group present capabilities size) bytes at place) → written.
-  free (pointer to place).
   written device group present capabilities agrees written
 }.
 
@@ -203,10 +200,9 @@ core {written physical device multiview properties agrees Written $written} Bool
   (physical device multiview properties in written at 0) equals (PhysicalDeviceMultiviewProperties [$maxMultiviewViewCount (1), $maxMultiviewInstanceIndex (2)])
 }.
 shell {check written physical device multiview properties} Boolean {
-  value from (new memory of (physical device multiview properties size) bytes) → place.
+  value from (memory of (physical device multiview properties size) bytes) → place.
   call "write_VkPhysicalDeviceMultiviewProperties" of (samples) with [place].
   value from (written (physical device multiview properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device multiview properties agrees written
 }.
 
@@ -234,10 +230,9 @@ core {written physical device vulkan11 features agrees Written $written} Boolean
   (physical device vulkan11 features in written at 0) equals (PhysicalDeviceVulkan11Features [$storageBuffer16BitAccess (true), $uniformAndStorageBuffer16BitAccess (false), $storagePushConstant16 (true), $storageInputOutput16 (false), $multiview (true), $multiviewGeometryShader (false), $multiviewTessellationShader (true), $variablePointersStorageBuffer (false), $variablePointers (true), $protectedMemory (false), $samplerYcbcrConversion (true), $shaderDrawParameters (false)])
 }.
 shell {check written physical device vulkan11 features} Boolean {
-  value from (new memory of (physical device vulkan11 features size) bytes) → place.
+  value from (memory of (physical device vulkan11 features size) bytes) → place.
   call "write_VkPhysicalDeviceVulkan11Features" of (samples) with [place].
   value from (written (physical device vulkan11 features size) bytes at place) → written.
-  free (pointer to place).
   written physical device vulkan11 features agrees written
 }.
 
@@ -245,10 +240,9 @@ core {written physical device float controls properties agrees Written $written}
   (physical device float controls properties in written at 0) equals (PhysicalDeviceFloatControlsProperties [$denormBehaviorIndependence (shader float controls independence all), $roundingModeIndependence (shader float controls independence none), $shaderSignedZeroInfNanPreserveFloat16 (true), $shaderSignedZeroInfNanPreserveFloat32 (false), $shaderSignedZeroInfNanPreserveFloat64 (true), $shaderDenormPreserveFloat16 (false), $shaderDenormPreserveFloat32 (true), $shaderDenormPreserveFloat64 (false), $shaderDenormFlushToZeroFloat16 (true), $shaderDenormFlushToZeroFloat32 (false), $shaderDenormFlushToZeroFloat64 (true), $shaderRoundingModeRTEFloat16 (false), $shaderRoundingModeRTEFloat32 (true), $shaderRoundingModeRTEFloat64 (false), $shaderRoundingModeRTZFloat16 (true), $shaderRoundingModeRTZFloat32 (false), $shaderRoundingModeRTZFloat64 (true)])
 }.
 shell {check written physical device float controls properties} Boolean {
-  value from (new memory of (physical device float controls properties size) bytes) → place.
+  value from (memory of (physical device float controls properties size) bytes) → place.
   call "write_VkPhysicalDeviceFloatControlsProperties" of (samples) with [place].
   value from (written (physical device float controls properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device float controls properties agrees written
 }.
 
@@ -256,10 +250,9 @@ core {written physical device sampler filter minmax properties agrees Written $w
   (physical device sampler filter minmax properties in written at 0) equals (PhysicalDeviceSamplerFilterMinmaxProperties [$filterMinmaxSingleComponentFormats (true), $filterMinmaxImageComponentMapping (false)])
 }.
 shell {check written physical device sampler filter minmax properties} Boolean {
-  value from (new memory of (physical device sampler filter minmax properties size) bytes) → place.
+  value from (memory of (physical device sampler filter minmax properties size) bytes) → place.
   call "write_VkPhysicalDeviceSamplerFilterMinmaxProperties" of (samples) with [place].
   value from (written (physical device sampler filter minmax properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device sampler filter minmax properties agrees written
 }.
 
@@ -277,10 +270,9 @@ core {written physical device vulkan13 properties agrees Written $written} Boole
   (physical device vulkan13 properties in written at 0) equals (PhysicalDeviceVulkan13Properties [$minSubgroupSize (1), $maxSubgroupSize (2), $maxComputeWorkgroupSubgroups (3), $requiredSubgroupSizeStages ([(shader stage fragment), (shader stage compute)]), $maxInlineUniformBlockSize (5), $maxPerStageDescriptorInlineUniformBlocks (6), $maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks (7), $maxDescriptorSetInlineUniformBlocks (8), $maxDescriptorSetUpdateAfterBindInlineUniformBlocks (9), $maxInlineUniformTotalSize (10), $integerDotProduct8BitUnsignedAccelerated (true), $integerDotProduct8BitSignedAccelerated (false), $integerDotProduct8BitMixedSignednessAccelerated (true), $integerDotProduct4x8BitPackedUnsignedAccelerated (false), $integerDotProduct4x8BitPackedSignedAccelerated (true), $integerDotProduct4x8BitPackedMixedSignednessAccelerated (false), $integerDotProduct16BitUnsignedAccelerated (true), $integerDotProduct16BitSignedAccelerated (false), $integerDotProduct16BitMixedSignednessAccelerated (true), $integerDotProduct32BitUnsignedAccelerated (false), $integerDotProduct32BitSignedAccelerated (true), $integerDotProduct32BitMixedSignednessAccelerated (false), $integerDotProduct64BitUnsignedAccelerated (true), $integerDotProduct64BitSignedAccelerated (false), $integerDotProduct64BitMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating8BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating8BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated (false), $integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated (true), $integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated (false), $integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating16BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating16BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated (false), $integerDotProductAccumulatingSaturating32BitUnsignedAccelerated (true), $integerDotProductAccumulatingSaturating32BitSignedAccelerated (false), $integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating64BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating64BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated (false), $storageTexelBufferOffsetAlignmentBytes (41000000000), $storageTexelBufferOffsetSingleTexelAlignment (false), $uniformTexelBufferOffsetAlignmentBytes (43000000000), $uniformTexelBufferOffsetSingleTexelAlignment (false), $maxBufferSize (45000000000)])
 }.
 shell {check written physical device vulkan13 properties} Boolean {
-  value from (new memory of (physical device vulkan13 properties size) bytes) → place.
+  value from (memory of (physical device vulkan13 properties size) bytes) → place.
   call "write_VkPhysicalDeviceVulkan13Properties" of (samples) with [place].
   value from (written (physical device vulkan13 properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device vulkan13 properties agrees written
 }.
 
@@ -298,10 +290,9 @@ core {written physical device subgroup size control features agrees Written $wri
   (physical device subgroup size control features in written at 0) equals (PhysicalDeviceSubgroupSizeControlFeatures [$subgroupSizeControl (true), $computeFullSubgroups (false)])
 }.
 shell {check written physical device subgroup size control features} Boolean {
-  value from (new memory of (physical device subgroup size control features size) bytes) → place.
+  value from (memory of (physical device subgroup size control features size) bytes) → place.
   call "write_VkPhysicalDeviceSubgroupSizeControlFeatures" of (samples) with [place].
   value from (written (physical device subgroup size control features size) bytes at place) → written.
-  free (pointer to place).
   written physical device subgroup size control features agrees written
 }.
 

@@ -30,10 +30,9 @@ core {written memory heap agrees Written $written} Boolean {
   (memory heap in written at 0) equals (MemoryHeap [$size (1000000000), $flags ([(memory heap device local), (memory heap multi instance)])])
 }.
 shell {check written memory heap} Boolean {
-  value from (new memory of (memory heap size) bytes) → place.
+  value from (memory of (memory heap size) bytes) → place.
   call "write_VkMemoryHeap" of (samples) with [place].
   value from (written (memory heap size) bytes at place) → written.
-  free (pointer to place).
   written memory heap agrees written
 }.
 
@@ -41,10 +40,9 @@ core {written sparse image format properties agrees Written $written} Boolean {
   (sparse image format properties in written at 0) equals (SparseImageFormatProperties [$aspectMask ([(image aspect depth), (image aspect stencil)]), $imageGranularity (Extent3D [$width (3), $height (4), $depth (5)]), $flags ([(sparse image format single miptail), (sparse image format aligned mip size)])])
 }.
 shell {check written sparse image format properties} Boolean {
-  value from (new memory of (sparse image format properties size) bytes) → place.
+  value from (memory of (sparse image format properties size) bytes) → place.
   call "write_VkSparseImageFormatProperties" of (samples) with [place].
   value from (written (sparse image format properties size) bytes at place) → written.
-  free (pointer to place).
   written sparse image format properties agrees written
 }.
 
@@ -132,10 +130,9 @@ core {written format properties2 agrees Written $written} Boolean {
   (format properties2 in written at 0) equals (FormatProperties2 [$extensions ([]), $formatProperties (FormatProperties [$linearTilingFeatures ([(format feature storage image atomic), (format feature uniform texel buffer)]), $optimalTilingFeatures ([(format feature uniform texel buffer), (format feature storage texel buffer)]), $bufferFeatures ([(format feature storage texel buffer), (format feature storage texel buffer atomic)])])])
 }.
 shell {check written format properties2} Boolean {
-  value from (new memory of (format properties2 size) bytes) → place.
+  value from (memory of (format properties2 size) bytes) → place.
   call "write_VkFormatProperties2" of (samples) with [place].
   value from (written (format properties2 size) bytes at place) → written.
-  free (pointer to place).
   written format properties2 agrees written
 }.
 
@@ -243,10 +240,9 @@ core {written physical device vulkan12 properties agrees Written $written} Boole
   (physical device vulkan12 properties in written at 0) equals (PhysicalDeviceVulkan12Properties [$driverID (driver id amd open source), $driverName ("text 2"), $driverInfo ("text 3"), $conformanceVersion (ConformanceVersion [$major (5), $minor (6), $subminor (7), $patch (8)]), $denormBehaviorIndependence (shader float controls independence32 bit only), $roundingModeIndependence (shader float controls independence all), $shaderSignedZeroInfNanPreserveFloat16 (true), $shaderSignedZeroInfNanPreserveFloat32 (false), $shaderSignedZeroInfNanPreserveFloat64 (true), $shaderDenormPreserveFloat16 (false), $shaderDenormPreserveFloat32 (true), $shaderDenormPreserveFloat64 (false), $shaderDenormFlushToZeroFloat16 (true), $shaderDenormFlushToZeroFloat32 (false), $shaderDenormFlushToZeroFloat64 (true), $shaderRoundingModeRTEFloat16 (false), $shaderRoundingModeRTEFloat32 (true), $shaderRoundingModeRTEFloat64 (false), $shaderRoundingModeRTZFloat16 (true), $shaderRoundingModeRTZFloat32 (false), $shaderRoundingModeRTZFloat64 (true), $maxUpdateAfterBindDescriptorsInAllPools (26), $shaderUniformBufferArrayNonUniformIndexingNative (true), $shaderSampledImageArrayNonUniformIndexingNative (false), $shaderStorageBufferArrayNonUniformIndexingNative (true), $shaderStorageImageArrayNonUniformIndexingNative (false), $shaderInputAttachmentArrayNonUniformIndexingNative (true), $robustBufferAccessUpdateAfterBind (false), $quadDivergentImplicitLod (true), $maxPerStageDescriptorUpdateAfterBindSamplers (34), $maxPerStageDescriptorUpdateAfterBindUniformBuffers (35), $maxPerStageDescriptorUpdateAfterBindStorageBuffers (36), $maxPerStageDescriptorUpdateAfterBindSampledImages (37), $maxPerStageDescriptorUpdateAfterBindStorageImages (38), $maxPerStageDescriptorUpdateAfterBindInputAttachments (39), $maxPerStageUpdateAfterBindResources (40), $maxDescriptorSetUpdateAfterBindSamplers (41), $maxDescriptorSetUpdateAfterBindUniformBuffers (42), $maxDescriptorSetUpdateAfterBindUniformBuffersDynamic (43), $maxDescriptorSetUpdateAfterBindStorageBuffers (44), $maxDescriptorSetUpdateAfterBindStorageBuffersDynamic (45), $maxDescriptorSetUpdateAfterBindSampledImages (46), $maxDescriptorSetUpdateAfterBindStorageImages (47), $maxDescriptorSetUpdateAfterBindInputAttachments (48), $supportedDepthResolveModes ([(resolve mode average), (resolve mode min)]), $supportedStencilResolveModes ([(resolve mode min), (resolve mode max)]), $independentResolveNone (true), $independentResolve (false), $filterMinmaxSingleComponentFormats (true), $filterMinmaxImageComponentMapping (false), $maxTimelineSemaphoreValueDifference (55000000000), $framebufferIntegerColorSampleCounts ([(sample count1), (sample count2)])])
 }.
 shell {check written physical device vulkan12 properties} Boolean {
-  value from (new memory of (physical device vulkan12 properties size) bytes) → place.
+  value from (memory of (physical device vulkan12 properties size) bytes) → place.
   call "write_VkPhysicalDeviceVulkan12Properties" of (samples) with [place].
   value from (written (physical device vulkan12 properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device vulkan12 properties agrees written
 }.
 
@@ -294,10 +290,9 @@ core {written physical device private data features agrees Written $written} Boo
   (physical device private data features in written at 0) equals (PhysicalDevicePrivateDataFeatures [$privateData (true)])
 }.
 shell {check written physical device private data features} Boolean {
-  value from (new memory of (physical device private data features size) bytes) → place.
+  value from (memory of (physical device private data features size) bytes) → place.
   call "write_VkPhysicalDevicePrivateDataFeatures" of (samples) with [place].
   value from (written (physical device private data features size) bytes at place) → written.
-  free (pointer to place).
   written physical device private data features agrees written
 }.
 
@@ -305,10 +300,9 @@ core {written physical device inline uniform block properties agrees Written $wr
   (physical device inline uniform block properties in written at 0) equals (PhysicalDeviceInlineUniformBlockProperties [$maxInlineUniformBlockSize (1), $maxPerStageDescriptorInlineUniformBlocks (2), $maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks (3), $maxDescriptorSetInlineUniformBlocks (4), $maxDescriptorSetUpdateAfterBindInlineUniformBlocks (5)])
 }.
 shell {check written physical device inline uniform block properties} Boolean {
-  value from (new memory of (physical device inline uniform block properties size) bytes) → place.
+  value from (memory of (physical device inline uniform block properties size) bytes) → place.
   call "write_VkPhysicalDeviceInlineUniformBlockProperties" of (samples) with [place].
   value from (written (physical device inline uniform block properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device inline uniform block properties agrees written
 }.
 
@@ -316,10 +310,9 @@ core {written format properties3 agrees Written $written} Boolean {
   (format properties3 in written at 0) equals (FormatProperties3 [$linearTilingFeatures ([(format feature2 storage image), (format feature2 storage image atomic)]), $optimalTilingFeatures ([(format feature2 storage image atomic), (format feature2 uniform texel buffer)]), $bufferFeatures ([(format feature2 uniform texel buffer), (format feature2 storage texel buffer)])])
 }.
 shell {check written format properties3} Boolean {
-  value from (new memory of (format properties3 size) bytes) → place.
+  value from (memory of (format properties3 size) bytes) → place.
   call "write_VkFormatProperties3" of (samples) with [place].
   value from (written (format properties3 size) bytes at place) → written.
-  free (pointer to place).
   written format properties3 agrees written
 }.
 

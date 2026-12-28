@@ -30,10 +30,9 @@ core {written physical device features agrees Written $written} Boolean {
   (physical device features in written at 0) equals (PhysicalDeviceFeatures [$robustBufferAccess (true), $fullDrawIndexUint32 (false), $imageCubeArray (true), $independentBlend (false), $geometryShader (true), $tessellationShader (false), $sampleRateShading (true), $dualSrcBlend (false), $logicOp (true), $multiDrawIndirect (false), $drawIndirectFirstInstance (true), $depthClamp (false), $depthBiasClamp (true), $fillModeNonSolid (false), $depthBounds (true), $wideLines (false), $largePoints (true), $alphaToOne (false), $multiViewport (true), $samplerAnisotropy (false), $textureCompressionETC2 (true), $textureCompressionAstcLdr (false), $textureCompressionBC (true), $occlusionQueryPrecise (false), $pipelineStatisticsQuery (true), $vertexPipelineStoresAndAtomics (false), $fragmentStoresAndAtomics (true), $shaderTessellationAndGeometryPointSize (false), $shaderImageGatherExtended (true), $shaderStorageImageExtendedFormats (false), $shaderStorageImageMultisample (true), $shaderStorageImageReadWithoutFormat (false), $shaderStorageImageWriteWithoutFormat (true), $shaderUniformBufferArrayDynamicIndexing (false), $shaderSampledImageArrayDynamicIndexing (true), $shaderStorageBufferArrayDynamicIndexing (false), $shaderStorageImageArrayDynamicIndexing (true), $shaderClipDistance (false), $shaderCullDistance (true), $shaderFloat64 (false), $shaderInt64 (true), $shaderInt16 (false), $shaderResourceResidency (true), $shaderResourceMinLod (false), $sparseBinding (true), $sparseResidencyBuffer (false), $sparseResidencyImage2D (true), $sparseResidencyImage3D (false), $sparseResidency2Samples (true), $sparseResidency4Samples (false), $sparseResidency8Samples (true), $sparseResidency16Samples (false), $sparseResidencyAliased (true), $variableMultisampleRate (false), $inheritedQueries (true)])
 }.
 shell {check written physical device features} Boolean {
-  value from (new memory of (physical device features size) bytes) → place.
+  value from (memory of (physical device features size) bytes) → place.
   call "write_VkPhysicalDeviceFeatures" of (samples) with [place].
   value from (written (physical device features size) bytes at place) → written.
-  free (pointer to place).
   written physical device features agrees written
 }.
 
@@ -41,10 +40,9 @@ core {written physical device memory properties agrees Written $written} Boolean
   (physical device memory properties in written at 0) equals (PhysicalDeviceMemoryProperties [$memoryTypes ([(MemoryType [$propertyFlags ([(memory property host coherent), (memory property host cached)]), $heapIndex (3)]), (MemoryType [$propertyFlags ([(memory property device local), (memory property protected)]), $heapIndex (6)])]), $memoryHeaps ([(MemoryHeap [$size (8000000000), $flags ([(memory heap device local), (memory heap multi instance)])]), (MemoryHeap [$size (11000000000), $flags ([(memory heap device local), (memory heap multi instance)])])])])
 }.
 shell {check written physical device memory properties} Boolean {
-  value from (new memory of (physical device memory properties size) bytes) → place.
+  value from (memory of (physical device memory properties size) bytes) → place.
   call "write_VkPhysicalDeviceMemoryProperties" of (samples) with [place].
   value from (written (physical device memory properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device memory properties agrees written
 }.
 
@@ -52,10 +50,9 @@ core {written sparse image memory requirements agrees Written $written} Boolean 
   (sparse image memory requirements in written at 0) equals (SparseImageMemoryRequirements [$formatProperties (SparseImageFormatProperties [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $imageGranularity (Extent3D [$width (4), $height (5), $depth (6)]), $flags ([(sparse image format aligned mip size), (sparse image format nonstandard block size)])]), $imageMipTailFirstLod (8), $imageMipTailSize (9000000000), $imageMipTailOffset (10000000000), $imageMipTailStride (11000000000)])
 }.
 shell {check written sparse image memory requirements} Boolean {
-  value from (new memory of (sparse image memory requirements size) bytes) → place.
+  value from (memory of (sparse image memory requirements size) bytes) → place.
   call "write_VkSparseImageMemoryRequirements" of (samples) with [place].
   value from (written (sparse image memory requirements size) bytes at place) → written.
-  free (pointer to place).
   written sparse image memory requirements agrees written
 }.
 
@@ -263,10 +260,9 @@ core {written descriptor set variable descriptor count layout support agrees Wri
   (descriptor set variable descriptor count layout support in written at 0) equals (DescriptorSetVariableDescriptorCountLayoutSupport [$maxVariableDescriptorCount (1)])
 }.
 shell {check written descriptor set variable descriptor count layout support} Boolean {
-  value from (new memory of (descriptor set variable descriptor count layout support size) bytes) → place.
+  value from (memory of (descriptor set variable descriptor count layout support size) bytes) → place.
   call "write_VkDescriptorSetVariableDescriptorCountLayoutSupport" of (samples) with [place].
   value from (written (descriptor set variable descriptor count layout support size) bytes at place) → written.
-  free (pointer to place).
   written descriptor set variable descriptor count layout support agrees written
 }.
 
@@ -324,10 +320,9 @@ core {written physical device maintenance4 features agrees Written $written} Boo
   (physical device maintenance4 features in written at 0) equals (PhysicalDeviceMaintenance4Features [$maintenance4 (true)])
 }.
 shell {check written physical device maintenance4 features} Boolean {
-  value from (new memory of (physical device maintenance4 features size) bytes) → place.
+  value from (memory of (physical device maintenance4 features size) bytes) → place.
   call "write_VkPhysicalDeviceMaintenance4Features" of (samples) with [place].
   value from (written (physical device maintenance4 features size) bytes at place) → written.
-  free (pointer to place).
   written physical device maintenance4 features agrees written
 }.
 

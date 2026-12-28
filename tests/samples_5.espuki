@@ -20,10 +20,9 @@ core {written image format properties agrees Written $written} Boolean {
   (image format properties in written at 0) equals (ImageFormatProperties [$maxExtent (Extent3D [$width (2), $height (3), $depth (4)]), $maxMipLevels (5), $maxArrayLayers (6), $sampleCounts ([(sample count1), (sample count2)]), $maxResourceSize (8000000000)])
 }.
 shell {check written image format properties} Boolean {
-  value from (new memory of (image format properties size) bytes) → place.
+  value from (memory of (image format properties size) bytes) → place.
   call "write_VkImageFormatProperties" of (samples) with [place].
   value from (written (image format properties size) bytes at place) → written.
-  free (pointer to place).
   written image format properties agrees written
 }.
 
@@ -31,10 +30,9 @@ core {written extension properties agrees Written $written} Boolean {
   (extension properties in written at 0) equals (ExtensionProperties [$extensionName ("text 1"), $specVersion (2)])
 }.
 shell {check written extension properties} Boolean {
-  value from (new memory of (extension properties size) bytes) → place.
+  value from (memory of (extension properties size) bytes) → place.
   call "write_VkExtensionProperties" of (samples) with [place].
   value from (written (extension properties size) bytes at place) → written.
-  free (pointer to place).
   written extension properties agrees written
 }.
 
@@ -82,10 +80,9 @@ core {written rect2 d agrees Written $written} Boolean {
   (rect2 d in written at 0) equals (Rect2D [$offset (Offset2D [$x (-2), $y (-3)]), $extent (Extent2D [$width (5), $height (6)])])
 }.
 shell {check written rect2 d} Boolean {
-  value from (new memory of (rect2 d size) bytes) → place.
+  value from (memory of (rect2 d size) bytes) → place.
   call "write_VkRect2D" of (samples) with [place].
   value from (written (rect2 d size) bytes at place) → written.
-  free (pointer to place).
   written rect2 d agrees written
 }.
 
@@ -133,10 +130,9 @@ core {written memory requirements2 agrees Written $written} Boolean {
   (memory requirements2 in written at 0) equals (MemoryRequirements2 [$extensions ([]), $memoryRequirements (MemoryRequirements [$size (2000000000), $alignment (3000000000), $memoryTypeBits (4)])])
 }.
 shell {check written memory requirements2} Boolean {
-  value from (new memory of (memory requirements2 size) bytes) → place.
+  value from (memory of (memory requirements2 size) bytes) → place.
   call "write_VkMemoryRequirements2" of (samples) with [place].
   value from (written (memory requirements2 size) bytes at place) → written.
-  free (pointer to place).
   written memory requirements2 agrees written
 }.
 
@@ -144,10 +140,9 @@ core {written physical device memory properties2 agrees Written $written} Boolea
   (physical device memory properties2 in written at 0) equals (PhysicalDeviceMemoryProperties2 [$memoryProperties (PhysicalDeviceMemoryProperties [$memoryTypes ([(MemoryType [$propertyFlags ([(memory property host cached), (memory property lazily allocated)]), $heapIndex (4)]), (MemoryType [$propertyFlags ([(memory property device local), (memory property host visible)]), $heapIndex (7)])]), $memoryHeaps ([(MemoryHeap [$size (9000000000), $flags ([(memory heap device local), (memory heap multi instance)])]), (MemoryHeap [$size (12000000000), $flags ([(memory heap device local), (memory heap multi instance)])])])])])
 }.
 shell {check written physical device memory properties2} Boolean {
-  value from (new memory of (physical device memory properties2 size) bytes) → place.
+  value from (memory of (physical device memory properties2 size) bytes) → place.
   call "write_VkPhysicalDeviceMemoryProperties2" of (samples) with [place].
   value from (written (physical device memory properties2 size) bytes at place) → written.
-  free (pointer to place).
   written physical device memory properties2 agrees written
 }.
 
@@ -235,10 +230,9 @@ core {written physical device sampler ycbcr conversion features agrees Written $
   (physical device sampler ycbcr conversion features in written at 0) equals (PhysicalDeviceSamplerYcbcrConversionFeatures [$samplerYcbcrConversion (true)])
 }.
 shell {check written physical device sampler ycbcr conversion features} Boolean {
-  value from (new memory of (physical device sampler ycbcr conversion features size) bytes) → place.
+  value from (memory of (physical device sampler ycbcr conversion features size) bytes) → place.
   call "write_VkPhysicalDeviceSamplerYcbcrConversionFeatures" of (samples) with [place].
   value from (written (physical device sampler ycbcr conversion features size) bytes at place) → written.
-  free (pointer to place).
   written physical device sampler ycbcr conversion features agrees written
 }.
 
@@ -246,10 +240,9 @@ core {written physical device maintenance3 properties agrees Written $written} B
   (physical device maintenance3 properties in written at 0) equals (PhysicalDeviceMaintenance3Properties [$maxPerSetDescriptors (1), $maxMemoryAllocationSize (2000000000)])
 }.
 shell {check written physical device maintenance3 properties} Boolean {
-  value from (new memory of (physical device maintenance3 properties size) bytes) → place.
+  value from (memory of (physical device maintenance3 properties size) bytes) → place.
   call "write_VkPhysicalDeviceMaintenance3Properties" of (samples) with [place].
   value from (written (physical device maintenance3 properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device maintenance3 properties agrees written
 }.
 
@@ -267,10 +260,9 @@ core {written physical device shader atomic int64 features agrees Written $writt
   (physical device shader atomic int64 features in written at 0) equals (PhysicalDeviceShaderAtomicInt64Features [$shaderBufferInt64Atomics (true), $shaderSharedInt64Atomics (false)])
 }.
 shell {check written physical device shader atomic int64 features} Boolean {
-  value from (new memory of (physical device shader atomic int64 features size) bytes) → place.
+  value from (memory of (physical device shader atomic int64 features size) bytes) → place.
   call "write_VkPhysicalDeviceShaderAtomicInt64Features" of (samples) with [place].
   value from (written (physical device shader atomic int64 features size) bytes at place) → written.
-  free (pointer to place).
   written physical device shader atomic int64 features agrees written
 }.
 
@@ -298,10 +290,9 @@ core {written physical device separate depth stencil layouts features agrees Wri
   (physical device separate depth stencil layouts features in written at 0) equals (PhysicalDeviceSeparateDepthStencilLayoutsFeatures [$separateDepthStencilLayouts (true)])
 }.
 shell {check written physical device separate depth stencil layouts features} Boolean {
-  value from (new memory of (physical device separate depth stencil layouts features size) bytes) → place.
+  value from (memory of (physical device separate depth stencil layouts features size) bytes) → place.
   call "write_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures" of (samples) with [place].
   value from (written (physical device separate depth stencil layouts features size) bytes at place) → written.
-  free (pointer to place).
   written physical device separate depth stencil layouts features agrees written
 }.
 
@@ -329,10 +320,9 @@ core {written physical device zero initialize workgroup memory features agrees W
   (physical device zero initialize workgroup memory features in written at 0) equals (PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures [$shaderZeroInitializeWorkgroupMemory (true)])
 }.
 shell {check written physical device zero initialize workgroup memory features} Boolean {
-  value from (new memory of (physical device zero initialize workgroup memory features size) bytes) → place.
+  value from (memory of (physical device zero initialize workgroup memory features size) bytes) → place.
   call "write_VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures" of (samples) with [place].
   value from (written (physical device zero initialize workgroup memory features size) bytes at place) → written.
-  free (pointer to place).
   written physical device zero initialize workgroup memory features agrees written
 }.
 

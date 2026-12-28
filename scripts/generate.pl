@@ -427,7 +427,7 @@ $types_text .= section('handles');
 for my $type (grep { $_->{category} =~ /^(?:handle|funcpointer)$/ } @used) {
   next if $type->{name} =~ /^PFN_/ && $type->{name} !~ /DebugUtilsMessenger/;
   take_name(type_name($type->{name}), $type->{name});
-  $types_text .= 'CAddress → ' . type_name($type->{name}) . ".\n";
+  $types_text .= 'CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → ' . type_name($type->{name}) . ".\n";
 }
 $types_text .= section('numbers with a meaning of their own');
 $types_text .= "core {api version1$_} (natural32) {" . ((1 << 22) + ($_ << 12)) . "}.\n" for 0 .. 3;
@@ -575,10 +575,10 @@ core {vulkan} CLibrary {CLibrary [$name "vulkan", $headers ["vulkan/vulkan.h"]]}
 
 # The address of a command of an extension, which the driver has and the loader does not.
 input {instance command U8String $command of Instance $instance} (Result of CAddress) {
-  address of command or (call "vkGetInstanceProcAddr" of (vulkan) with [instance, bytes of terminated text command] giving (CAddress?))
+  address of command or (call "vkGetInstanceProcAddr" of (vulkan) with [instance, bytes of terminated text command] giving (DriverCommand?))
 }.
 input {device command U8String $command of Device $device} (Result of CAddress) {
-  address of command or (call "vkGetDeviceProcAddr" of (vulkan) with [device, bytes of terminated text command] giving (CAddress?))
+  address of command or (call "vkGetDeviceProcAddr" of (vulkan) with [device, bytes of terminated text command] giving (DriverCommand?))
 }.
 TEXT
 my %skipped = map { $_ => 1 } qw(vkGetInstanceProcAddr vkGetDeviceProcAddr);
@@ -724,10 +724,10 @@ sub command_text {
       $size = 'room of blocks blocks';
     }
   }
-  $prepare ||= "  value from (new memory of (" . ($size =~ /^\d+$/ ? "NaturalNumber of $size" : $size) . ") bytes) → output.\n";
+  $prepare ||= "  value from (memory of (" . ($size =~ /^\d+$/ ? "NaturalNumber of $size" : $size) . ") bytes) → output.\n";
   $prepare =~ s/\(\(bytes in a CAddress\)\)/(bytes in a CAddress)/;
-  $prepare =~ s/new memory of \((\w+)\) bytes/new memory of $1 bytes/;
-  my $after = "  value from (written (" . ($size =~ /^\d+$/ ? "NaturalNumber of $size" : $size) . ") bytes at output) → answered.\n  free (pointer to output).\n$release";
+  $prepare =~ s/memory of \((\w+)\) bytes/memory of $1 bytes/;
+  my $after = "  value from (written (" . ($size =~ /^\d+$/ ? "NaturalNumber of $size" : $size) . ") bytes at output) → answered.\n" . ($prepare =~ /new memory of/ ? "  free (pointer to output).\n" : "") . $release;
   $after =~ s/written \(\(bytes in a CAddress\)\)/written (bytes in a CAddress)/;
   $after =~ s/written \((\w+)\) bytes/written $1 bytes/;
   # An allocation has more room than a short list needs.
@@ -929,7 +929,7 @@ for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fie
     ($counter, @sampled) = (0);
     my $code = sample_struct($struct, '(*given)', 1, 1);
     $samples[$part] .= "\ncore {written $words agrees Written \$written} Boolean {\n  ($words in written at 0) equals ($code)\n}.\n"
-      . "shell {check written $words} Boolean {\n  value from (new memory of ($words size) bytes) → place.\n  call \"write_$name\" of (samples) with [place].\n  value from (written ($words size) bytes at place) → written.\n  free (pointer to place).\n  written $words agrees written\n}.\n";
+      . "shell {check written $words} Boolean {\n  value from (memory of ($words size) bytes) → place.\n  call \"write_$name\" of (samples) with [place].\n  value from (written ($words size) bytes at place) → written.\n  written $words agrees written\n}.\n";
     $samples_h .= "void write_$name($name *given);\n";
     $samples_c .= "void write_$name($name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  ' . (($kind // '') eq 'text' ? "strcpy($place, $value)" : "$place = " . ($kind ? "($kind)$value" : $value)) . ";\n" } @sampled) . "}\n";
     push @{ $tests[$part] }, "  print (report on \"$name from C\" with (check written $words)).";

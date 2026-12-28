@@ -18,11 +18,11 @@ core {vulkan} CLibrary {CLibrary [$name "vulkan", $headers ["vulkan/vulkan.h"]]}
 
 # The address of a command of an extension, which the driver has and the loader does not.
 input {instance command U8String $command of Instance $instance} (Result of CAddress) {
-  address of command or (call "vkGetInstanceProcAddr" of (vulkan) with [instance, bytes of terminated text command] giving (CAddress?))
+  address of command or (call "vkGetInstanceProcAddr" of (vulkan) with [instance, bytes of terminated text command] giving (DriverCommand?))
 }.
 
 input {device command U8String $command of Device $device} (Result of CAddress) {
-  address of command or (call "vkGetDeviceProcAddr" of (vulkan) with [device, bytes of terminated text command] giving (CAddress?))
+  address of command or (call "vkGetDeviceProcAddr" of (vulkan) with [device, bytes of terminated text command] giving (DriverCommand?))
 }.
 
 # vkCreateInstance
@@ -37,10 +37,9 @@ core {create instance answer from VulkanResult $result and Written $answered} (R
 
 input {create instance InstanceCreateInfo $createInfo} (Result of Instance or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateInstance" of (vulkan) with [createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create instance answer from result and answered
 }.
@@ -72,10 +71,9 @@ input {enumerate physical devices Instance $instance} (Result of (List of Physic
 core {get physical device features answer in Written $written} PhysicalDeviceFeatures {physical device features in written at 0}.
 
 shell {get physical device features PhysicalDevice $physicalDevice} PhysicalDeviceFeatures {
-  value from (new memory of (NaturalNumber of 220) bytes) → output.
+  value from (memory of (NaturalNumber of 220) bytes) → output.
   call "vkGetPhysicalDeviceFeatures" of (vulkan) with [physicalDevice, output].
   value from (written (NaturalNumber of 220) bytes at output) → answered.
-  free (pointer to output).
   get physical device features answer in answered
 }.
 
@@ -85,10 +83,9 @@ core {get physical device format properties answer in Written $written} FormatPr
 shell {
   get physical device format properties PhysicalDevice $physicalDevice format Format $format
 } FormatProperties {
-  value from (new memory of (NaturalNumber of 12) bytes) → output.
+  value from (memory of (NaturalNumber of 12) bytes) → output.
   call "vkGetPhysicalDeviceFormatProperties" of (vulkan) with [physicalDevice, format, output].
   value from (written (NaturalNumber of 12) bytes at output) → answered.
-  free (pointer to output).
   get physical device format properties answer in answered
 }.
 
@@ -105,7 +102,7 @@ core {
 input {
   get physical device image format properties PhysicalDevice $physicalDevice format Format $format type ImageType $type tiling ImageTiling $tiling usage (List of ImageUsageFlag) $usage flags (List of ImageCreateFlag) $flags
 } (Result of ImageFormatProperties or VulkanProblem) {
-  value from (new memory of (NaturalNumber of 32) bytes) → output.
+  value from (memory of (NaturalNumber of 32) bytes) → output.
   call "vkGetPhysicalDeviceImageFormatProperties" of (vulkan) with [
     physicalDevice,
     format,
@@ -116,7 +113,6 @@ input {
     output
   ] giving VulkanResult → result.
   value from (written (NaturalNumber of 32) bytes at output) → answered.
-  free (pointer to output).
   get physical device image format properties answer from result and answered
 }.
 
@@ -124,10 +120,9 @@ input {
 core {get physical device properties answer in Written $written} PhysicalDeviceProperties {physical device properties in written at 0}.
 
 shell {get physical device properties PhysicalDevice $physicalDevice} PhysicalDeviceProperties {
-  value from (new memory of (NaturalNumber of 824) bytes) → output.
+  value from (memory of (NaturalNumber of 824) bytes) → output.
   call "vkGetPhysicalDeviceProperties" of (vulkan) with [physicalDevice, output].
   value from (written (NaturalNumber of 824) bytes at output) → answered.
-  free (pointer to output).
   get physical device properties answer in answered
 }.
 
@@ -151,10 +146,9 @@ shell {get physical device queue family properties PhysicalDevice $physicalDevic
 core {get physical device memory properties answer in Written $written} PhysicalDeviceMemoryProperties {physical device memory properties in written at 0}.
 
 shell {get physical device memory properties PhysicalDevice $physicalDevice} PhysicalDeviceMemoryProperties {
-  value from (new memory of (NaturalNumber of 520) bytes) → output.
+  value from (memory of (NaturalNumber of 520) bytes) → output.
   call "vkGetPhysicalDeviceMemoryProperties" of (vulkan) with [physicalDevice, output].
   value from (written (NaturalNumber of 520) bytes at output) → answered.
-  free (pointer to output).
   get physical device memory properties answer in answered
 }.
 
@@ -172,10 +166,9 @@ input {
   create device PhysicalDevice $physicalDevice create info DeviceCreateInfo $createInfo
 } (Result of Device or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateDevice" of (vulkan) with [physicalDevice, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create device answer from result and answered
 }.
@@ -275,10 +268,9 @@ core {get device queue answer in Written $written} DeviceQueue {DeviceQueue of (
 shell {
   get device queue Device $device queue family index (natural32) $queueFamilyIndex queue index (natural32) $queueIndex
 } DeviceQueue {
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetDeviceQueue" of (vulkan) with [device, queueFamilyIndex, queueIndex, output].
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   get device queue answer in answered
 }.
 
@@ -318,10 +310,9 @@ core {allocate memory answer from VulkanResult $result and Written $answered} (R
 
 input {allocate memory Device $device allocate info MemoryAllocateInfo $allocateInfo} (Result of DeviceMemory or VulkanProblem) {
   memory with (blocks of allocateInfo) → allocateInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkAllocateMemory" of (vulkan) with [device, allocateInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free allocateInfoPlace.
   allocate memory answer from result and answered
 }.
@@ -340,10 +331,9 @@ core {map memory answer from VulkanResult $result and Written $answered} (Result
 input {
   map memory Device $device memory DeviceMemory $memory offset NaturalNumber $offset size NaturalNumber $size
 } (Result of CAddress or VulkanProblem) {
-  value from (new memory of (bytes in a CAddress) bytes) → output.
+  value from (memory of (bytes in a CAddress) bytes) → output.
   call "vkMapMemory" of (vulkan) with [device, memory, offset, size, (natural32) of 0, output] giving VulkanResult → result.
   value from (written (bytes in a CAddress) bytes at output) → answered.
-  free (pointer to output).
   map memory answer from result and answered
 }.
 
@@ -376,10 +366,9 @@ input {
 core {get device memory commitment answer in Written $written} NaturalNumber {natural64 in written at 0}.
 
 shell {get device memory commitment Device $device memory DeviceMemory $memory} NaturalNumber {
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetDeviceMemoryCommitment" of (vulkan) with [device, memory, output].
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   get device memory commitment answer in answered
 }.
 
@@ -403,10 +392,9 @@ input {
 core {get buffer memory requirements answer in Written $written} MemoryRequirements {memory requirements in written at 0}.
 
 shell {get buffer memory requirements Device $device buffer Buffer $buffer} MemoryRequirements {
-  value from (new memory of (NaturalNumber of 24) bytes) → output.
+  value from (memory of (NaturalNumber of 24) bytes) → output.
   call "vkGetBufferMemoryRequirements" of (vulkan) with [device, buffer, output].
   value from (written (NaturalNumber of 24) bytes at output) → answered.
-  free (pointer to output).
   get buffer memory requirements answer in answered
 }.
 
@@ -414,10 +402,9 @@ shell {get buffer memory requirements Device $device buffer Buffer $buffer} Memo
 core {get image memory requirements answer in Written $written} MemoryRequirements {memory requirements in written at 0}.
 
 shell {get image memory requirements Device $device image Image $image} MemoryRequirements {
-  value from (new memory of (NaturalNumber of 24) bytes) → output.
+  value from (memory of (NaturalNumber of 24) bytes) → output.
   call "vkGetImageMemoryRequirements" of (vulkan) with [device, image, output].
   value from (written (NaturalNumber of 24) bytes at output) → answered.
-  free (pointer to output).
   get image memory requirements answer in answered
 }.
 
@@ -488,10 +475,9 @@ core {create fence answer from VulkanResult $result and Written $answered} (Resu
 
 input {create fence Device $device create info FenceCreateInfo $createInfo} (Result of Fence or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateFence" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create fence answer from result and answered
 }.
@@ -531,10 +517,9 @@ core {create semaphore answer from VulkanResult $result and Written $answered} (
 
 input {create semaphore Device $device create info SemaphoreCreateInfo $createInfo} (Result of Semaphore or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateSemaphore" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create semaphore answer from result and answered
 }.
@@ -554,10 +539,9 @@ core {create event answer from VulkanResult $result and Written $answered} (Resu
 
 input {create event Device $device create info EventCreateInfo $createInfo} (Result of Event or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateEvent" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create event answer from result and answered
 }.
@@ -595,10 +579,9 @@ core {create query pool answer from VulkanResult $result and Written $answered} 
 
 input {create query pool Device $device create info QueryPoolCreateInfo $createInfo} (Result of QueryPool or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateQueryPool" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create query pool answer from result and answered
 }.
@@ -617,7 +600,7 @@ core {get query pool results answer from VulkanResult $result and Written $answe
 input {
   get query pool results Device $device query pool QueryPool $queryPool first query (natural32) $firstQuery query count (natural32) $queryCount data size NaturalNumber $dataSize stride NaturalNumber $stride flags (List of QueryResultFlag) $flags
 } (Result of (answer with (List of (natural8))) or VulkanProblem) {
-  value from (new memory of dataSize bytes) → output.
+  value from (memory of dataSize bytes) → output.
   call "vkGetQueryPoolResults" of (vulkan) with [
     device,
     queryPool,
@@ -629,7 +612,6 @@ input {
     combination of flags
   ] giving VulkanResult → result.
   value from (written dataSize bytes at output) → answered.
-  free (pointer to output).
   get query pool results answer from result and answered
 }.
 
@@ -645,10 +627,9 @@ core {create buffer answer from VulkanResult $result and Written $answered} (Res
 
 input {create buffer Device $device create info BufferCreateInfo $createInfo} (Result of Buffer or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateBuffer" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create buffer answer from result and answered
 }.
@@ -668,10 +649,9 @@ core {create buffer view answer from VulkanResult $result and Written $answered}
 
 input {create buffer view Device $device create info BufferViewCreateInfo $createInfo} (Result of BufferView or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateBufferView" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create buffer view answer from result and answered
 }.
@@ -693,10 +673,9 @@ core {create image answer from VulkanResult $result and Written $answered} (Resu
 
 input {create image Device $device create info ImageCreateInfo $createInfo} (Result of Image or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateImage" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create image answer from result and answered
 }.
@@ -713,10 +692,9 @@ shell {
   get image subresource layout Device $device image Image $image subresource ImageSubresource $subresource
 } SubresourceLayout {
   memory with (blocks of subresource) → subresourcePlace.
-  value from (new memory of (NaturalNumber of 40) bytes) → output.
+  value from (memory of (NaturalNumber of 40) bytes) → output.
   call "vkGetImageSubresourceLayout" of (vulkan) with [device, image, subresourcePlace, output].
   value from (written (NaturalNumber of 40) bytes at output) → answered.
-  free (pointer to output).
   free subresourcePlace.
   get image subresource layout answer in answered
 }.
@@ -733,10 +711,9 @@ core {create image view answer from VulkanResult $result and Written $answered} 
 
 input {create image view Device $device create info ImageViewCreateInfo $createInfo} (Result of ImageView or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateImageView" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create image view answer from result and answered
 }.
@@ -758,10 +735,9 @@ input {
   create shader module Device $device create info ShaderModuleCreateInfo $createInfo
 } (Result of ShaderModule or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateShaderModule" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create shader module answer from result and answered
 }.
@@ -785,10 +761,9 @@ input {
   create pipeline cache Device $device create info PipelineCacheCreateInfo $createInfo
 } (Result of PipelineCache or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreatePipelineCache" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create pipeline cache answer from result and answered
 }.
@@ -847,7 +822,7 @@ input {
   create graphics pipelines Device $device pipeline cache PipelineCache? $pipelineCache create infos (List of GraphicsPipelineCreateInfo) $createInfos
 } (Result of (answer with (List of Pipeline?)) or VulkanProblem) {
   memory with (blocks of createInfos) → createInfosPlace.
-  value from (new memory of (room for (size of createInfos) of 8 bytes) bytes) → output.
+  value from (memory of (room for (size of createInfos) of 8 bytes) bytes) → output.
   call "vkCreateGraphicsPipelines" of (vulkan) with [
     device,
     pipelineCache,
@@ -857,7 +832,6 @@ input {
     output
   ] giving VulkanResult → result.
   value from (written (bytes in (size of createInfos) of 8 bytes) bytes at output) → answered.
-  free (pointer to output).
   free createInfosPlace.
   create graphics pipelines answer from result and answered
 }.
@@ -881,7 +855,7 @@ input {
   create compute pipelines Device $device pipeline cache PipelineCache? $pipelineCache create infos (List of ComputePipelineCreateInfo) $createInfos
 } (Result of (answer with (List of Pipeline?)) or VulkanProblem) {
   memory with (blocks of createInfos) → createInfosPlace.
-  value from (new memory of (room for (size of createInfos) of 8 bytes) bytes) → output.
+  value from (memory of (room for (size of createInfos) of 8 bytes) bytes) → output.
   call "vkCreateComputePipelines" of (vulkan) with [
     device,
     pipelineCache,
@@ -891,7 +865,6 @@ input {
     output
   ] giving VulkanResult → result.
   value from (written (bytes in (size of createInfos) of 8 bytes) bytes at output) → answered.
-  free (pointer to output).
   free createInfosPlace.
   create compute pipelines answer from result and answered
 }.
@@ -913,10 +886,9 @@ input {
   create pipeline layout Device $device create info PipelineLayoutCreateInfo $createInfo
 } (Result of PipelineLayout or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreatePipelineLayout" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create pipeline layout answer from result and answered
 }.
@@ -940,10 +912,9 @@ core {create sampler answer from VulkanResult $result and Written $answered} (Re
 
 input {create sampler Device $device create info SamplerCreateInfo $createInfo} (Result of Sampler or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateSampler" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create sampler answer from result and answered
 }.
@@ -967,10 +938,9 @@ input {
   create descriptor set layout Device $device create info DescriptorSetLayoutCreateInfo $createInfo
 } (Result of DescriptorSetLayout or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateDescriptorSetLayout" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create descriptor set layout answer from result and answered
 }.
@@ -996,10 +966,9 @@ input {
   create descriptor pool Device $device create info DescriptorPoolCreateInfo $createInfo
 } (Result of DescriptorPool or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateDescriptorPool" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create descriptor pool answer from result and answered
 }.
@@ -1035,10 +1004,9 @@ input {
   allocate descriptor sets Device $device allocate info DescriptorSetAllocateInfo $allocateInfo
 } (Result of (List of DescriptorSet) or VulkanProblem) {
   memory with (blocks of allocateInfo) → allocateInfoPlace.
-  value from (new memory of (room for (size of (allocateInfo $setLayouts)) of 8 bytes) bytes) → output.
+  value from (memory of (room for (size of (allocateInfo $setLayouts)) of 8 bytes) bytes) → output.
   call "vkAllocateDescriptorSets" of (vulkan) with [device, allocateInfoPlace, output] giving VulkanResult → result.
   value from (written (bytes in (size of (allocateInfo $setLayouts)) of 8 bytes) bytes at output) → answered.
-  free (pointer to output).
   free allocateInfoPlace.
   allocate descriptor sets answer from result and answered
 }.
@@ -1086,10 +1054,9 @@ input {
   create framebuffer Device $device create info FramebufferCreateInfo $createInfo
 } (Result of Framebuffer or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateFramebuffer" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create framebuffer answer from result and answered
 }.
@@ -1111,10 +1078,9 @@ core {create render pass answer from VulkanResult $result and Written $answered}
 
 input {create render pass Device $device create info RenderPassCreateInfo $createInfo} (Result of RenderPass or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateRenderPass" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create render pass answer from result and answered
 }.
@@ -1128,10 +1094,9 @@ shell {destroy render pass Device $device render pass RenderPass? $renderPass} N
 core {get render area granularity answer in Written $written} Extent2D {extent2 d in written at 0}.
 
 shell {get render area granularity Device $device render pass RenderPass $renderPass} Extent2D {
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetRenderAreaGranularity" of (vulkan) with [device, renderPass, output].
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   get render area granularity answer in answered
 }.
 
@@ -1149,10 +1114,9 @@ input {
   create command pool Device $device create info CommandPoolCreateInfo $createInfo
 } (Result of CommandPool or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateCommandPool" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create command pool answer from result and answered
 }.
@@ -1186,10 +1150,9 @@ input {
   allocate command buffers Device $device allocate info CommandBufferAllocateInfo $allocateInfo
 } (Result of (List of CommandBuffer) or VulkanProblem) {
   memory with (blocks of allocateInfo) → allocateInfoPlace.
-  value from (new memory of (room for (size of (allocateInfo $commandBufferCount)) of 8 bytes) bytes) → output.
+  value from (memory of (room for (size of (allocateInfo $commandBufferCount)) of 8 bytes) bytes) → output.
   call "vkAllocateCommandBuffers" of (vulkan) with [device, allocateInfoPlace, output] giving VulkanResult → result.
   value from (written (bytes in (size of (allocateInfo $commandBufferCount)) of 8 bytes) bytes at output) → answered.
-  free (pointer to output).
   free allocateInfoPlace.
   allocate command buffers answer from result and answered
 }.
@@ -1724,10 +1687,9 @@ core {
 }.
 
 input {enumerate instance version} (Result of (natural32) or VulkanProblem) {
-  value from (new memory of (NaturalNumber of 4) bytes) → output.
+  value from (memory of (NaturalNumber of 4) bytes) → output.
   call "vkEnumerateInstanceVersion" of (vulkan) with [output] giving VulkanResult → result.
   value from (written (NaturalNumber of 4) bytes at output) → answered.
-  free (pointer to output).
   enumerate instance version answer from result and answered
 }.
 
@@ -1761,10 +1723,9 @@ core {get device group peer memory features answer in Written $written} (List of
 shell {
   get device group peer memory features Device $device heap index (natural32) $heapIndex local device index (natural32) $localDeviceIndex remote device index (natural32) $remoteDeviceIndex
 } (List of PeerMemoryFeatureFlag) {
-  value from (new memory of (NaturalNumber of 4) bytes) → output.
+  value from (memory of (NaturalNumber of 4) bytes) → output.
   call "vkGetDeviceGroupPeerMemoryFeatures" of (vulkan) with [device, heapIndex, localDeviceIndex, remoteDeviceIndex, output].
   value from (written (NaturalNumber of 4) bytes at output) → answered.
-  free (pointer to output).
   get device group peer memory features answer in answered
 }.
 
@@ -2069,10 +2030,9 @@ core {get device queue2 answer in Written $written} DeviceQueue {DeviceQueue of 
 
 shell {get device queue2 Device $device queue info DeviceQueueInfo2 $queueInfo} DeviceQueue {
   memory with (blocks of queueInfo) → queueInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetDeviceQueue2" of (vulkan) with [device, queueInfoPlace, output].
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free queueInfoPlace.
   get device queue2 answer in answered
 }.
@@ -2093,10 +2053,9 @@ input {
   create sampler ycbcr conversion Device $device create info SamplerYcbcrConversionCreateInfo $createInfo
 } (Result of SamplerYcbcrConversion or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateSamplerYcbcrConversion" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create sampler ycbcr conversion answer from result and answered
 }.
@@ -2124,10 +2083,9 @@ input {
   create descriptor update template Device $device create info DescriptorUpdateTemplateCreateInfo $createInfo
 } (Result of DescriptorUpdateTemplate or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateDescriptorUpdateTemplate" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create descriptor update template answer from result and answered
 }.
@@ -2279,10 +2237,9 @@ input {
   create render pass2 Device $device create info RenderPassCreateInfo2 $createInfo
 } (Result of RenderPass or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateRenderPass2" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create render pass2 answer from result and answered
 }.
@@ -2336,10 +2293,9 @@ core {
 }.
 
 input {get semaphore counter value Device $device semaphore Semaphore $semaphore} (Result of NaturalNumber or VulkanProblem) {
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetSemaphoreCounterValue" of (vulkan) with [device, semaphore, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   get semaphore counter value answer from result and answered
 }.
 
@@ -2429,10 +2385,9 @@ core {
 
 input {create private data slot Device $device} (Result of PrivateDataSlot or VulkanProblem) {
   memory with (private data slot create info blocks) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreatePrivateDataSlot" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create private data slot answer from result and answered
 }.
@@ -2458,10 +2413,9 @@ core {get private data answer in Written $written} NaturalNumber {natural64 in w
 shell {
   get private data Device $device object type ObjectType $objectType object handle NaturalNumber $objectHandle private data slot PrivateDataSlot $privateDataSlot
 } NaturalNumber {
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetPrivateData" of (vulkan) with [device, objectType, objectHandle, privateDataSlot, output].
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   get private data answer in answered
 }.
 
@@ -2792,10 +2746,9 @@ core {
 input {
   get physical device surface support PhysicalDevice $physicalDevice queue family index (natural32) $queueFamilyIndex surface Surface $surface
 } (Result of Boolean or VulkanProblem) {
-  value from (new memory of (NaturalNumber of 4) bytes) → output.
+  value from (memory of (NaturalNumber of 4) bytes) → output.
   call "vkGetPhysicalDeviceSurfaceSupportKHR" of (vulkan) with [physicalDevice, queueFamilyIndex, surface, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 4) bytes at output) → answered.
-  free (pointer to output).
   get physical device surface support answer from result and answered
 }.
 
@@ -2812,10 +2765,9 @@ core {
 input {
   get physical device surface capabilities PhysicalDevice $physicalDevice surface Surface $surface
 } (Result of SurfaceCapabilities or VulkanProblem) {
-  value from (new memory of (NaturalNumber of 52) bytes) → output.
+  value from (memory of (NaturalNumber of 52) bytes) → output.
   call "vkGetPhysicalDeviceSurfaceCapabilitiesKHR" of (vulkan) with [physicalDevice, surface, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 52) bytes at output) → answered.
-  free (pointer to output).
   get physical device surface capabilities answer from result and answered
 }.
 
@@ -2875,10 +2827,9 @@ core {create swapchain answer from VulkanResult $result and Written $answered} (
 
 input {create swapchain Device $device create info SwapchainCreateInfo $createInfo} (Result of Swapchain or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkCreateSwapchainKHR" of (vulkan) with [device, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create swapchain answer from result and answered
 }.
@@ -2917,10 +2868,9 @@ core {acquire next image answer from VulkanResult $result and Written $answered}
 input {
   acquire next image Device $device swapchain Swapchain $swapchain timeout NaturalNumber $timeout semaphore Semaphore? $semaphore fence Fence? $fence
 } (Result of (answer with (natural32)) or VulkanProblem) {
-  value from (new memory of (NaturalNumber of 4) bytes) → output.
+  value from (memory of (NaturalNumber of 4) bytes) → output.
   call "vkAcquireNextImageKHR" of (vulkan) with [device, swapchain, timeout, semaphore, fence, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 4) bytes at output) → answered.
-  free (pointer to output).
   acquire next image answer from result and answered
 }.
 
@@ -2965,10 +2915,9 @@ core {
 }.
 
 input {get device group surface present modes Device $device surface Surface $surface} (Result of (List of DeviceGroupPresentModeFlag) or VulkanProblem) {
-  value from (new memory of (NaturalNumber of 4) bytes) → output.
+  value from (memory of (NaturalNumber of 4) bytes) → output.
   call "vkGetDeviceGroupSurfacePresentModesKHR" of (vulkan) with [device, surface, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 4) bytes at output) → answered.
-  free (pointer to output).
   get device group surface present modes answer from result and answered
 }.
 
@@ -3008,10 +2957,9 @@ input {
   acquire next image2 Device $device acquire info AcquireNextImageInfo $acquireInfo
 } (Result of (answer with (natural32)) or VulkanProblem) {
   memory with (blocks of acquireInfo) → acquireInfoPlace.
-  value from (new memory of (NaturalNumber of 4) bytes) → output.
+  value from (memory of (NaturalNumber of 4) bytes) → output.
   call "vkAcquireNextImage2KHR" of (vulkan) with [device, acquireInfoPlace, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 4) bytes at output) → answered.
-  free (pointer to output).
   free acquireInfoPlace.
   acquire next image2 answer from result and answered
 }.
@@ -3132,10 +3080,9 @@ input {
 } (Result of DebugUtilsMessenger or VulkanProblem) {
   memory with (blocks of createInfo) → createInfoPlace.
   value from (instance command "vkCreateDebugUtilsMessengerEXT" of instance) → command.
-  value from (new memory of (NaturalNumber of 8) bytes) → output.
+  value from (memory of (NaturalNumber of 8) bytes) → output.
   call "PFN_vkCreateDebugUtilsMessengerEXT" of (vulkan) at command with [instance, createInfoPlace, null pointer, output] giving VulkanResult → result.
   value from (written (NaturalNumber of 8) bytes at output) → answered.
-  free (pointer to output).
   free createInfoPlace.
   create debug utils messenger answer from result and answered
 }.

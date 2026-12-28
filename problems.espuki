@@ -44,9 +44,12 @@ core {
 }.
 
 # The address of a command that the driver has and the loader does not, such as the ones of VK_EXT_debug_utils.
-core {address of U8String $command or CAddress? $found} (Result of CAddress) {
+# A function of the driver.
+CAddress ended by nothing because "the driver keeps its functions until the program ends" → DriverCommand.
+
+core {address of U8String $command or DriverCommand? $found} (Result of CAddress) {
   found match [
-    $some {[$succeeded _]},
+    $some {[$succeeded (CAddress of _)]},
     $none {
       [
         $failed (ValidationError [

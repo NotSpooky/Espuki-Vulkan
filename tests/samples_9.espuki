@@ -20,10 +20,9 @@ core {written queue family properties agrees Written $written} Boolean {
   (queue family properties in written at 0) equals (QueueFamilyProperties [$queueFlags ([(queue compute), (queue transfer)]), $queueCount (2), $timestampValidBits (3), $minImageTransferGranularity (Extent3D [$width (5), $height (6), $depth (7)])])
 }.
 shell {check written queue family properties} Boolean {
-  value from (new memory of (queue family properties size) bytes) → place.
+  value from (memory of (queue family properties size) bytes) → place.
   call "write_VkQueueFamilyProperties" of (samples) with [place].
   value from (written (queue family properties size) bytes at place) → written.
-  free (pointer to place).
   written queue family properties agrees written
 }.
 
@@ -131,10 +130,9 @@ core {written physical device features2 agrees Written $written} Boolean {
   (physical device features2 in written at 0) equals (PhysicalDeviceFeatures2 [$extensions ([]), $features (PhysicalDeviceFeatures [$robustBufferAccess (false), $fullDrawIndexUint32 (true), $imageCubeArray (false), $independentBlend (true), $geometryShader (false), $tessellationShader (true), $sampleRateShading (false), $dualSrcBlend (true), $logicOp (false), $multiDrawIndirect (true), $drawIndirectFirstInstance (false), $depthClamp (true), $depthBiasClamp (false), $fillModeNonSolid (true), $depthBounds (false), $wideLines (true), $largePoints (false), $alphaToOne (true), $multiViewport (false), $samplerAnisotropy (true), $textureCompressionETC2 (false), $textureCompressionAstcLdr (true), $textureCompressionBC (false), $occlusionQueryPrecise (true), $pipelineStatisticsQuery (false), $vertexPipelineStoresAndAtomics (true), $fragmentStoresAndAtomics (false), $shaderTessellationAndGeometryPointSize (true), $shaderImageGatherExtended (false), $shaderStorageImageExtendedFormats (true), $shaderStorageImageMultisample (false), $shaderStorageImageReadWithoutFormat (true), $shaderStorageImageWriteWithoutFormat (false), $shaderUniformBufferArrayDynamicIndexing (true), $shaderSampledImageArrayDynamicIndexing (false), $shaderStorageBufferArrayDynamicIndexing (true), $shaderStorageImageArrayDynamicIndexing (false), $shaderClipDistance (true), $shaderCullDistance (false), $shaderFloat64 (true), $shaderInt64 (false), $shaderInt16 (true), $shaderResourceResidency (false), $shaderResourceMinLod (true), $sparseBinding (false), $sparseResidencyBuffer (true), $sparseResidencyImage2D (false), $sparseResidencyImage3D (true), $sparseResidency2Samples (false), $sparseResidency4Samples (true), $sparseResidency8Samples (false), $sparseResidency16Samples (true), $sparseResidencyAliased (false), $variableMultisampleRate (true), $inheritedQueries (false)])])
 }.
 shell {check written physical device features2} Boolean {
-  value from (new memory of (physical device features2 size) bytes) → place.
+  value from (memory of (physical device features2 size) bytes) → place.
   call "write_VkPhysicalDeviceFeatures2" of (samples) with [place].
   value from (written (physical device features2 size) bytes at place) → written.
-  free (pointer to place).
   written physical device features2 agrees written
 }.
 
@@ -152,10 +150,9 @@ core {written descriptor set layout support agrees Written $written} Boolean {
   (descriptor set layout support in written at 0) equals (DescriptorSetLayoutSupport [$extensions ([]), $supported (true)])
 }.
 shell {check written descriptor set layout support} Boolean {
-  value from (new memory of (descriptor set layout support size) bytes) → place.
+  value from (memory of (descriptor set layout support size) bytes) → place.
   call "write_VkDescriptorSetLayoutSupport" of (samples) with [place].
   value from (written (descriptor set layout support size) bytes at place) → written.
-  free (pointer to place).
   written descriptor set layout support agrees written
 }.
 
@@ -213,10 +210,9 @@ core {written physical device16 bit storage features agrees Written $written} Bo
   (physical device16 bit storage features in written at 0) equals (PhysicalDevice16BitStorageFeatures [$storageBuffer16BitAccess (true), $uniformAndStorageBuffer16BitAccess (false), $storagePushConstant16 (true), $storageInputOutput16 (false)])
 }.
 shell {check written physical device16 bit storage features} Boolean {
-  value from (new memory of (physical device16 bit storage features size) bytes) → place.
+  value from (memory of (physical device16 bit storage features size) bytes) → place.
   call "write_VkPhysicalDevice16BitStorageFeatures" of (samples) with [place].
   value from (written (physical device16 bit storage features size) bytes at place) → written.
-  free (pointer to place).
   written physical device16 bit storage features agrees written
 }.
 
@@ -244,10 +240,9 @@ core {written physical device protected memory features agrees Written $written}
   (physical device protected memory features in written at 0) equals (PhysicalDeviceProtectedMemoryFeatures [$protectedMemory (true)])
 }.
 shell {check written physical device protected memory features} Boolean {
-  value from (new memory of (physical device protected memory features size) bytes) → place.
+  value from (memory of (physical device protected memory features size) bytes) → place.
   call "write_VkPhysicalDeviceProtectedMemoryFeatures" of (samples) with [place].
   value from (written (physical device protected memory features size) bytes at place) → written.
-  free (pointer to place).
   written physical device protected memory features agrees written
 }.
 
@@ -255,10 +250,9 @@ core {written physical device id properties agrees Written $written} Boolean {
   (physical device id properties in written at 0) equals (PhysicalDeviceIDProperties [$deviceUUID ([(1), (2), (3), (4), (5), (6), (7), (8), (9), (10), (11), (12), (13), (14), (15), (16)]), $driverUUID ([(17), (18), (19), (20), (21), (22), (23), (24), (25), (26), (27), (28), (29), (30), (31), (32)]), $deviceLUID ([(33), (34), (35), (36), (37), (38), (39), (40)]), $deviceNodeMask (41), $deviceLUIDValid (false)])
 }.
 shell {check written physical device id properties} Boolean {
-  value from (new memory of (physical device id properties size) bytes) → place.
+  value from (memory of (physical device id properties size) bytes) → place.
   call "write_VkPhysicalDeviceIDProperties" of (samples) with [place].
   value from (written (physical device id properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device id properties agrees written
 }.
 
@@ -276,10 +270,9 @@ core {written physical device vulkan12 features agrees Written $written} Boolean
   (physical device vulkan12 features in written at 0) equals (PhysicalDeviceVulkan12Features [$samplerMirrorClampToEdge (true), $drawIndirectCount (false), $storageBuffer8BitAccess (true), $uniformAndStorageBuffer8BitAccess (false), $storagePushConstant8 (true), $shaderBufferInt64Atomics (false), $shaderSharedInt64Atomics (true), $shaderFloat16 (false), $shaderInt8 (true), $descriptorIndexing (false), $shaderInputAttachmentArrayDynamicIndexing (true), $shaderUniformTexelBufferArrayDynamicIndexing (false), $shaderStorageTexelBufferArrayDynamicIndexing (true), $shaderUniformBufferArrayNonUniformIndexing (false), $shaderSampledImageArrayNonUniformIndexing (true), $shaderStorageBufferArrayNonUniformIndexing (false), $shaderStorageImageArrayNonUniformIndexing (true), $shaderInputAttachmentArrayNonUniformIndexing (false), $shaderUniformTexelBufferArrayNonUniformIndexing (true), $shaderStorageTexelBufferArrayNonUniformIndexing (false), $descriptorBindingUniformBufferUpdateAfterBind (true), $descriptorBindingSampledImageUpdateAfterBind (false), $descriptorBindingStorageImageUpdateAfterBind (true), $descriptorBindingStorageBufferUpdateAfterBind (false), $descriptorBindingUniformTexelBufferUpdateAfterBind (true), $descriptorBindingStorageTexelBufferUpdateAfterBind (false), $descriptorBindingUpdateUnusedWhilePending (true), $descriptorBindingPartiallyBound (false), $descriptorBindingVariableDescriptorCount (true), $runtimeDescriptorArray (false), $samplerFilterMinmax (true), $scalarBlockLayout (false), $imagelessFramebuffer (true), $uniformBufferStandardLayout (false), $shaderSubgroupExtendedTypes (true), $separateDepthStencilLayouts (false), $hostQueryReset (true), $timelineSemaphore (false), $bufferDeviceAddress (true), $bufferDeviceAddressCaptureReplay (false), $bufferDeviceAddressMultiDevice (true), $vulkanMemoryModel (false), $vulkanMemoryModelDeviceScope (true), $vulkanMemoryModelAvailabilityVisibilityChains (false), $shaderOutputViewportIndex (true), $shaderOutputLayer (false), $subgroupBroadcastDynamicId (true)])
 }.
 shell {check written physical device vulkan12 features} Boolean {
-  value from (new memory of (physical device vulkan12 features size) bytes) → place.
+  value from (memory of (physical device vulkan12 features size) bytes) → place.
   call "write_VkPhysicalDeviceVulkan12Features" of (samples) with [place].
   value from (written (physical device vulkan12 features size) bytes at place) → written.
-  free (pointer to place).
   written physical device vulkan12 features agrees written
 }.
 
@@ -297,10 +290,9 @@ core {written physical device descriptor indexing features agrees Written $writt
   (physical device descriptor indexing features in written at 0) equals (PhysicalDeviceDescriptorIndexingFeatures [$shaderInputAttachmentArrayDynamicIndexing (true), $shaderUniformTexelBufferArrayDynamicIndexing (false), $shaderStorageTexelBufferArrayDynamicIndexing (true), $shaderUniformBufferArrayNonUniformIndexing (false), $shaderSampledImageArrayNonUniformIndexing (true), $shaderStorageBufferArrayNonUniformIndexing (false), $shaderStorageImageArrayNonUniformIndexing (true), $shaderInputAttachmentArrayNonUniformIndexing (false), $shaderUniformTexelBufferArrayNonUniformIndexing (true), $shaderStorageTexelBufferArrayNonUniformIndexing (false), $descriptorBindingUniformBufferUpdateAfterBind (true), $descriptorBindingSampledImageUpdateAfterBind (false), $descriptorBindingStorageImageUpdateAfterBind (true), $descriptorBindingStorageBufferUpdateAfterBind (false), $descriptorBindingUniformTexelBufferUpdateAfterBind (true), $descriptorBindingStorageTexelBufferUpdateAfterBind (false), $descriptorBindingUpdateUnusedWhilePending (true), $descriptorBindingPartiallyBound (false), $descriptorBindingVariableDescriptorCount (true), $runtimeDescriptorArray (false)])
 }.
 shell {check written physical device descriptor indexing features} Boolean {
-  value from (new memory of (physical device descriptor indexing features size) bytes) → place.
+  value from (memory of (physical device descriptor indexing features size) bytes) → place.
   call "write_VkPhysicalDeviceDescriptorIndexingFeatures" of (samples) with [place].
   value from (written (physical device descriptor indexing features size) bytes at place) → written.
-  free (pointer to place).
   written physical device descriptor indexing features agrees written
 }.
 
@@ -318,10 +310,9 @@ core {written physical device imageless framebuffer features agrees Written $wri
   (physical device imageless framebuffer features in written at 0) equals (PhysicalDeviceImagelessFramebufferFeatures [$imagelessFramebuffer (true)])
 }.
 shell {check written physical device imageless framebuffer features} Boolean {
-  value from (new memory of (physical device imageless framebuffer features size) bytes) → place.
+  value from (memory of (physical device imageless framebuffer features size) bytes) → place.
   call "write_VkPhysicalDeviceImagelessFramebufferFeatures" of (samples) with [place].
   value from (written (physical device imageless framebuffer features size) bytes at place) → written.
-  free (pointer to place).
   written physical device imageless framebuffer features agrees written
 }.
 
@@ -339,10 +330,9 @@ core {written physical device timeline semaphore features agrees Written $writte
   (physical device timeline semaphore features in written at 0) equals (PhysicalDeviceTimelineSemaphoreFeatures [$timelineSemaphore (true)])
 }.
 shell {check written physical device timeline semaphore features} Boolean {
-  value from (new memory of (physical device timeline semaphore features size) bytes) → place.
+  value from (memory of (physical device timeline semaphore features size) bytes) → place.
   call "write_VkPhysicalDeviceTimelineSemaphoreFeatures" of (samples) with [place].
   value from (written (physical device timeline semaphore features size) bytes at place) → written.
-  free (pointer to place).
   written physical device timeline semaphore features agrees written
 }.
 
@@ -360,10 +350,9 @@ core {written physical device shader terminate invocation features agrees Writte
   (physical device shader terminate invocation features in written at 0) equals (PhysicalDeviceShaderTerminateInvocationFeatures [$shaderTerminateInvocation (true)])
 }.
 shell {check written physical device shader terminate invocation features} Boolean {
-  value from (new memory of (physical device shader terminate invocation features size) bytes) → place.
+  value from (memory of (physical device shader terminate invocation features size) bytes) → place.
   call "write_VkPhysicalDeviceShaderTerminateInvocationFeatures" of (samples) with [place].
   value from (written (physical device shader terminate invocation features size) bytes at place) → written.
-  free (pointer to place).
   written physical device shader terminate invocation features agrees written
 }.
 
@@ -381,10 +370,9 @@ core {written physical device shader integer dot product properties agrees Writt
   (physical device shader integer dot product properties in written at 0) equals (PhysicalDeviceShaderIntegerDotProductProperties [$integerDotProduct8BitUnsignedAccelerated (true), $integerDotProduct8BitSignedAccelerated (false), $integerDotProduct8BitMixedSignednessAccelerated (true), $integerDotProduct4x8BitPackedUnsignedAccelerated (false), $integerDotProduct4x8BitPackedSignedAccelerated (true), $integerDotProduct4x8BitPackedMixedSignednessAccelerated (false), $integerDotProduct16BitUnsignedAccelerated (true), $integerDotProduct16BitSignedAccelerated (false), $integerDotProduct16BitMixedSignednessAccelerated (true), $integerDotProduct32BitUnsignedAccelerated (false), $integerDotProduct32BitSignedAccelerated (true), $integerDotProduct32BitMixedSignednessAccelerated (false), $integerDotProduct64BitUnsignedAccelerated (true), $integerDotProduct64BitSignedAccelerated (false), $integerDotProduct64BitMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating8BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating8BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated (false), $integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated (true), $integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated (false), $integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating16BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating16BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated (false), $integerDotProductAccumulatingSaturating32BitUnsignedAccelerated (true), $integerDotProductAccumulatingSaturating32BitSignedAccelerated (false), $integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated (true), $integerDotProductAccumulatingSaturating64BitUnsignedAccelerated (false), $integerDotProductAccumulatingSaturating64BitSignedAccelerated (true), $integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated (false)])
 }.
 shell {check written physical device shader integer dot product properties} Boolean {
-  value from (new memory of (physical device shader integer dot product properties size) bytes) → place.
+  value from (memory of (physical device shader integer dot product properties size) bytes) → place.
   call "write_VkPhysicalDeviceShaderIntegerDotProductProperties" of (samples) with [place].
   value from (written (physical device shader integer dot product properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device shader integer dot product properties agrees written
 }.
 

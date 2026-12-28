@@ -40,7 +40,7 @@ Bounded [$minimum 0, $maximum 4_294_967_295] → MessageBits.
 # instances, because the function that Vulkan calls stays until the program ends.
 shell {validation watcher with (ShellBlock [$input ValidationMessage, $result Nothing]) $report} ValidationWatcher {
   value from (new memory of 8 bytes) → errors.
-  callback "PFN_vkDebugUtilsMessengerCallbackEXT" of vulkan taking [$severity MessageBits, $kinds MessageBits, $data CAddress?, $user CAddress?] {
+  callback "PFN_vkDebugUtilsMessengerCallbackEXT" of vulkan taking [$severity MessageBits, $kinds MessageBits, $data DriverMemory?, $user DriverMemory?] {
     _ → given.
     value from (address of the text in (given $data)) → place.
     message (value from (text at place)) of severity (given $severity) → message.
@@ -57,15 +57,18 @@ core {watcher calling CAddress $callback and counting at CAddress $errors} Valid
   ValidationWatcher [$callback (DebugUtilsMessengerCallback of callback), $errors errors]
 }.
 
+# What the driver lends to the watcher during a call.
+CAddress ended by nothing because "the driver has it and lends it during the call" → DriverMemory.
+
 # The text of VkDebugUtilsMessengerCallbackDataEXT is its member `pMessage`.
-input {address of the text in CAddress? $data} (Result of CAddress) {
-  read 1 of CAddress at (place of the text in data) → addresses.
+input {address of the text in DriverMemory? $data} (Result of CAddress) {
+  read 1 of DriverMemory at (place of the text in data) → addresses.
   succeeded with (only address in addresses)
 }.
 
-core {place of the text in CAddress? $data} CAddress {data! moved by 40 bytes}.
+core {place of the text in DriverMemory? $data} CAddress {CAddress of data!; _ moved by 40 bytes}.
 
-core {only address in (List of CAddress) $addresses} CAddress {addresses at 0}.
+core {only address in (List of DriverMemory) $addresses} CAddress {CAddress of (addresses at 0)}.
 
 core {message U8String $text of severity MessageBits $severity} ValidationMessage {
   ValidationMessage [

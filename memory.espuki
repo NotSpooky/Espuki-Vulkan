@@ -147,7 +147,8 @@ Struct [
   $bytes (List of natural8)
 ] → Written.
 
-input {written NaturalNumber $size bytes at CAddress $place} (Result of Written) {
+# The bytes at a place, which is memory of `memory of _ bytes`, or an address when the structs there hold addresses of it.
+input {written NaturalNumber $size bytes at (Type $placeType) $place} (Result of Written) {
   words in size bytes → words.
   written numbers (read words of natural32 at place) and (read words of integer32 at place) and (read size of natural8 at place)
 }.

@@ -20,10 +20,9 @@ core {written format properties agrees Written $written} Boolean {
   (format properties in written at 0) equals (FormatProperties [$linearTilingFeatures ([(format feature storage image), (format feature storage image atomic)]), $optimalTilingFeatures ([(format feature storage image atomic), (format feature uniform texel buffer)]), $bufferFeatures ([(format feature uniform texel buffer), (format feature storage texel buffer)])])
 }.
 shell {check written format properties} Boolean {
-  value from (new memory of (format properties size) bytes) → place.
+  value from (memory of (format properties size) bytes) → place.
   call "write_VkFormatProperties" of (samples) with [place].
   value from (written (format properties size) bytes at place) → written.
-  free (pointer to place).
   written format properties agrees written
 }.
 
@@ -81,10 +80,9 @@ core {written offset2 d agrees Written $written} Boolean {
   (offset2 d in written at 0) equals (Offset2D [$x (-1), $y (-2)])
 }.
 shell {check written offset2 d} Boolean {
-  value from (new memory of (offset2 d size) bytes) → place.
+  value from (memory of (offset2 d size) bytes) → place.
   call "write_VkOffset2D" of (samples) with [place].
   value from (written (offset2 d size) bytes at place) → written.
-  free (pointer to place).
   written offset2 d agrees written
 }.
 
@@ -132,10 +130,9 @@ core {written physical device group properties agrees Written $written} Boolean 
   (physical device group properties in written at 0) equals (PhysicalDeviceGroupProperties [$physicalDevices ([(PhysicalDevice of (CAddress of (NaturalNumber of 16))), (PhysicalDevice of (CAddress of (NaturalNumber of 32)))]), $subsetAllocation (true)])
 }.
 shell {check written physical device group properties} Boolean {
-  value from (new memory of (physical device group properties size) bytes) → place.
+  value from (memory of (physical device group properties size) bytes) → place.
   call "write_VkPhysicalDeviceGroupProperties" of (samples) with [place].
   value from (written (physical device group properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device group properties agrees written
 }.
 
@@ -143,10 +140,9 @@ core {written image format properties2 agrees Written $written} Boolean {
   (image format properties2 in written at 0) equals (ImageFormatProperties2 [$extensions ([]), $imageFormatProperties (ImageFormatProperties [$maxExtent (Extent3D [$width (3), $height (4), $depth (5)]), $maxMipLevels (6), $maxArrayLayers (7), $sampleCounts ([(sample count2), (sample count4)]), $maxResourceSize (9000000000)])])
 }.
 shell {check written image format properties2} Boolean {
-  value from (new memory of (image format properties2 size) bytes) → place.
+  value from (memory of (image format properties2 size) bytes) → place.
   call "write_VkImageFormatProperties2" of (samples) with [place].
   value from (written (image format properties2 size) bytes at place) → written.
-  free (pointer to place).
   written image format properties2 agrees written
 }.
 
@@ -154,10 +150,9 @@ core {written external memory properties agrees Written $written} Boolean {
   (external memory properties in written at 0) equals (ExternalMemoryProperties [$externalMemoryFeatures ([(external memory feature exportable), (external memory feature importable)]), $exportFromImportedHandleTypes ([(external memory handle type opaque win32 kmt), (external memory handle type d3d11 texture)]), $compatibleHandleTypes ([(external memory handle type d3d11 texture), (external memory handle type d3d11 texture kmt)])])
 }.
 shell {check written external memory properties} Boolean {
-  value from (new memory of (external memory properties size) bytes) → place.
+  value from (memory of (external memory properties size) bytes) → place.
   call "write_VkExternalMemoryProperties" of (samples) with [place].
   value from (written (external memory properties size) bytes at place) → written.
-  free (pointer to place).
   written external memory properties agrees written
 }.
 
@@ -195,10 +190,9 @@ core {written surface capabilities agrees Written $written} Boolean {
   (surface capabilities in written at 0) equals (SurfaceCapabilities [$minImageCount (1), $maxImageCount (2), $currentExtent (Extent2D [$width (4), $height (5)]), $minImageExtent (Extent2D [$width (7), $height (8)]), $maxImageExtent (Extent2D [$width (10), $height (11)]), $maxImageArrayLayers (12), $supportedTransforms ([(surface transform horizontal mirror), (surface transform horizontal mirror rotate90)]), $currentTransform (surface transform horizontal mirror rotate90), $supportedCompositeAlpha ([(composite alpha opaque), (composite alpha inherit)]), $supportedUsageFlags ([(image usage transfer src), (image usage transfer dst)])])
 }.
 shell {check written surface capabilities} Boolean {
-  value from (new memory of (surface capabilities size) bytes) → place.
+  value from (memory of (surface capabilities size) bytes) → place.
   call "write_VkSurfaceCapabilitiesKHR" of (samples) with [place].
   value from (written (surface capabilities size) bytes at place) → written.
-  free (pointer to place).
   written surface capabilities agrees written
 }.
 
@@ -266,10 +260,9 @@ core {written physical device8 bit storage features agrees Written $written} Boo
   (physical device8 bit storage features in written at 0) equals (PhysicalDevice8BitStorageFeatures [$storageBuffer8BitAccess (true), $uniformAndStorageBuffer8BitAccess (false), $storagePushConstant8 (true)])
 }.
 shell {check written physical device8 bit storage features} Boolean {
-  value from (new memory of (physical device8 bit storage features size) bytes) → place.
+  value from (memory of (physical device8 bit storage features size) bytes) → place.
   call "write_VkPhysicalDevice8BitStorageFeatures" of (samples) with [place].
   value from (written (physical device8 bit storage features size) bytes at place) → written.
-  free (pointer to place).
   written physical device8 bit storage features agrees written
 }.
 
@@ -297,10 +290,9 @@ core {written physical device uniform buffer standard layout features agrees Wri
   (physical device uniform buffer standard layout features in written at 0) equals (PhysicalDeviceUniformBufferStandardLayoutFeatures [$uniformBufferStandardLayout (true)])
 }.
 shell {check written physical device uniform buffer standard layout features} Boolean {
-  value from (new memory of (physical device uniform buffer standard layout features size) bytes) → place.
+  value from (memory of (physical device uniform buffer standard layout features size) bytes) → place.
   call "write_VkPhysicalDeviceUniformBufferStandardLayoutFeatures" of (samples) with [place].
   value from (written (physical device uniform buffer standard layout features size) bytes at place) → written.
-  free (pointer to place).
   written physical device uniform buffer standard layout features agrees written
 }.
 
@@ -318,10 +310,9 @@ core {written physical device buffer device address features agrees Written $wri
   (physical device buffer device address features in written at 0) equals (PhysicalDeviceBufferDeviceAddressFeatures [$bufferDeviceAddress (true), $bufferDeviceAddressCaptureReplay (false), $bufferDeviceAddressMultiDevice (true)])
 }.
 shell {check written physical device buffer device address features} Boolean {
-  value from (new memory of (physical device buffer device address features size) bytes) → place.
+  value from (memory of (physical device buffer device address features size) bytes) → place.
   call "write_VkPhysicalDeviceBufferDeviceAddressFeatures" of (samples) with [place].
   value from (written (physical device buffer device address features size) bytes at place) → written.
-  free (pointer to place).
   written physical device buffer device address features agrees written
 }.
 
@@ -339,10 +330,9 @@ core {written physical device pipeline creation cache control features agrees Wr
   (physical device pipeline creation cache control features in written at 0) equals (PhysicalDevicePipelineCreationCacheControlFeatures [$pipelineCreationCacheControl (true)])
 }.
 shell {check written physical device pipeline creation cache control features} Boolean {
-  value from (new memory of (physical device pipeline creation cache control features size) bytes) → place.
+  value from (memory of (physical device pipeline creation cache control features size) bytes) → place.
   call "write_VkPhysicalDevicePipelineCreationCacheControlFeatures" of (samples) with [place].
   value from (written (physical device pipeline creation cache control features size) bytes at place) → written.
-  free (pointer to place).
   written physical device pipeline creation cache control features agrees written
 }.
 
@@ -360,10 +350,9 @@ core {written physical device maintenance4 properties agrees Written $written} B
   (physical device maintenance4 properties in written at 0) equals (PhysicalDeviceMaintenance4Properties [$maxBufferSize (1000000000)])
 }.
 shell {check written physical device maintenance4 properties} Boolean {
-  value from (new memory of (physical device maintenance4 properties size) bytes) → place.
+  value from (memory of (physical device maintenance4 properties size) bytes) → place.
   call "write_VkPhysicalDeviceMaintenance4Properties" of (samples) with [place].
   value from (written (physical device maintenance4 properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device maintenance4 properties agrees written
 }.
 

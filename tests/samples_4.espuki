@@ -30,10 +30,9 @@ core {written extent3 d agrees Written $written} Boolean {
   (extent3 d in written at 0) equals (Extent3D [$width (1), $height (2), $depth (3)])
 }.
 shell {check written extent3 d} Boolean {
-  value from (new memory of (extent3 d size) bytes) → place.
+  value from (memory of (extent3 d size) bytes) → place.
   call "write_VkExtent3D" of (samples) with [place].
   value from (written (extent3 d size) bytes at place) → written.
-  free (pointer to place).
   written extent3 d agrees written
 }.
 
@@ -91,10 +90,9 @@ core {written extent2 d agrees Written $written} Boolean {
   (extent2 d in written at 0) equals (Extent2D [$width (1), $height (2)])
 }.
 shell {check written extent2 d} Boolean {
-  value from (new memory of (extent2 d size) bytes) → place.
+  value from (memory of (extent2 d size) bytes) → place.
   call "write_VkExtent2D" of (samples) with [place].
   value from (written (extent2 d size) bytes at place) → written.
-  free (pointer to place).
   written extent2 d agrees written
 }.
 
@@ -152,10 +150,9 @@ core {written queue family properties2 agrees Written $written} Boolean {
   (queue family properties2 in written at 0) equals (QueueFamilyProperties2 [$queueFamilyProperties (QueueFamilyProperties [$queueFlags ([(queue transfer), (queue sparse binding)]), $queueCount (3), $timestampValidBits (4), $minImageTransferGranularity (Extent3D [$width (6), $height (7), $depth (8)])])])
 }.
 shell {check written queue family properties2} Boolean {
-  value from (new memory of (queue family properties2 size) bytes) → place.
+  value from (memory of (queue family properties2 size) bytes) → place.
   call "write_VkQueueFamilyProperties2" of (samples) with [place].
   value from (written (queue family properties2 size) bytes at place) → written.
-  free (pointer to place).
   written queue family properties2 agrees written
 }.
 
@@ -163,10 +160,9 @@ core {written external buffer properties agrees Written $written} Boolean {
   (external buffer properties in written at 0) equals (ExternalBufferProperties [$externalMemoryProperties (ExternalMemoryProperties [$externalMemoryFeatures ([(external memory feature dedicated only), (external memory feature importable)]), $exportFromImportedHandleTypes ([(external memory handle type d3d11 texture), (external memory handle type d3d11 texture kmt)]), $compatibleHandleTypes ([(external memory handle type d3d11 texture kmt), (external memory handle type d3d12 heap)])])])
 }.
 shell {check written external buffer properties} Boolean {
-  value from (new memory of (external buffer properties size) bytes) → place.
+  value from (memory of (external buffer properties size) bytes) → place.
   call "write_VkExternalBufferProperties" of (samples) with [place].
   value from (written (external buffer properties size) bytes at place) → written.
-  free (pointer to place).
   written external buffer properties agrees written
 }.
 
@@ -204,10 +200,9 @@ core {written surface format agrees Written $written} Boolean {
   (surface format in written at 0) equals (SurfaceFormat [$format (format r4g4 unorm pack8), $colorSpace (color space extended srgb linear)])
 }.
 shell {check written surface format} Boolean {
-  value from (new memory of (surface format size) bytes) → place.
+  value from (memory of (surface format size) bytes) → place.
   call "write_VkSurfaceFormatKHR" of (samples) with [place].
   value from (written (surface format size) bytes at place) → written.
-  free (pointer to place).
   written surface format agrees written
 }.
 
@@ -265,10 +260,9 @@ core {written physical device driver properties agrees Written $written} Boolean
   (physical device driver properties in written at 0) equals (PhysicalDeviceDriverProperties [$driverID (driver id amd open source), $driverName ("text 2"), $driverInfo ("text 3"), $conformanceVersion (ConformanceVersion [$major (5), $minor (6), $subminor (7), $patch (8)])])
 }.
 shell {check written physical device driver properties} Boolean {
-  value from (new memory of (physical device driver properties size) bytes) → place.
+  value from (memory of (physical device driver properties size) bytes) → place.
   call "write_VkPhysicalDeviceDriverProperties" of (samples) with [place].
   value from (written (physical device driver properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device driver properties agrees written
 }.
 
@@ -276,10 +270,9 @@ core {written physical device depth stencil resolve properties agrees Written $w
   (physical device depth stencil resolve properties in written at 0) equals (PhysicalDeviceDepthStencilResolveProperties [$supportedDepthResolveModes ([(resolve mode average), (resolve mode min)]), $supportedStencilResolveModes ([(resolve mode min), (resolve mode max)]), $independentResolveNone (true), $independentResolve (false)])
 }.
 shell {check written physical device depth stencil resolve properties} Boolean {
-  value from (new memory of (physical device depth stencil resolve properties size) bytes) → place.
+  value from (memory of (physical device depth stencil resolve properties size) bytes) → place.
   call "write_VkPhysicalDeviceDepthStencilResolveProperties" of (samples) with [place].
   value from (written (physical device depth stencil resolve properties size) bytes at place) → written.
-  free (pointer to place).
   written physical device depth stencil resolve properties agrees written
 }.
 
@@ -297,10 +290,9 @@ core {written physical device shader subgroup extended types features agrees Wri
   (physical device shader subgroup extended types features in written at 0) equals (PhysicalDeviceShaderSubgroupExtendedTypesFeatures [$shaderSubgroupExtendedTypes (true)])
 }.
 shell {check written physical device shader subgroup extended types features} Boolean {
-  value from (new memory of (physical device shader subgroup extended types features size) bytes) → place.
+  value from (memory of (physical device shader subgroup extended types features size) bytes) → place.
   call "write_VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures" of (samples) with [place].
   value from (written (physical device shader subgroup extended types features size) bytes at place) → written.
-  free (pointer to place).
   written physical device shader subgroup extended types features agrees written
 }.
 
@@ -328,10 +320,9 @@ core {written physical device synchronization2 features agrees Written $written}
   (physical device synchronization2 features in written at 0) equals (PhysicalDeviceSynchronization2Features [$synchronization2 (true)])
 }.
 shell {check written physical device synchronization2 features} Boolean {
-  value from (new memory of (physical device synchronization2 features size) bytes) → place.
+  value from (memory of (physical device synchronization2 features size) bytes) → place.
   call "write_VkPhysicalDeviceSynchronization2Features" of (samples) with [place].
   value from (written (physical device synchronization2 features size) bytes at place) → written.
-  free (pointer to place).
   written physical device synchronization2 features agrees written
 }.
 
@@ -349,10 +340,9 @@ core {written physical device texture compression astchdr features agrees Writte
   (physical device texture compression astchdr features in written at 0) equals (PhysicalDeviceTextureCompressionASTCHDRFeatures [$textureCompressionAstcHdr (true)])
 }.
 shell {check written physical device texture compression astchdr features} Boolean {
-  value from (new memory of (physical device texture compression astchdr features size) bytes) → place.
+  value from (memory of (physical device texture compression astchdr features size) bytes) → place.
   call "write_VkPhysicalDeviceTextureCompressionASTCHDRFeatures" of (samples) with [place].
   value from (written (physical device texture compression astchdr features size) bytes at place) → written.
-  free (pointer to place).
   written physical device texture compression astchdr features agrees written
 }.
 
