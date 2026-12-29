@@ -1,12 +1,20 @@
 # Vulkan for Espuki
 
-With this library, Espuki programs can use Vulkan 1.3 with Espuki types. The calls go to the Vulkan loader of the system
-(`libvulkan`), and `espuki build` checks every call against the Vulkan headers.
+With this library you can use Vulkan 1.3 in Espuki. Handles, enums, flags and structs are all Espuki types, and most mistakes with them are
+compile errors.
 
-## Use
+## Getting started
 
-Copy the library into a project with `espuki library add <folder> vulkan <address of this repository> <commit>`. Then
-import the files that you need:
+You will need the Vulkan headers and loader. On Debian, install `libvulkan-dev`. If you have them in another folder, set `CPATH` and
+`LIBRARY_PATH`.
+
+Add the library to your project:
+
+```sh
+espuki library add <folder> vulkan <address of this repository> <commit>
+```
+
+Then import the files that you need:
 
 ```text
 import "vulkan:commands.espuki".
@@ -30,84 +38,87 @@ shell {make storage on Device $device} Buffer {
 }.
 ```
 
-To build a program, you need the Vulkan headers and loader (`libvulkan-dev` on Debian). If they are in other folders,
-set `CPATH` and `LIBRARY_PATH`.
-
-| File | What it has |
+| File | Contents |
 | --- | --- |
-| `types.espuki` | The handles, the enums, the flags and the numbers with a meaning of their own. |
-| `structs.espuki` | The structs, and the sums of the structs that can extend each one. |
-| `commands.espuki` | The commands. |
-| `problems.espuki` | The answers of the commands, and `T from _`, which throws the problem of a command that failed. |
-| `devices.espuki` | What most programs need: an instance with the messages of the validation layer, the cards as values to choose from, a device with its queue, and buffers, images, shader modules and barriers. |
-| `memory.espuki` | The bytes of structs. Only the other files use it. |
+| `types.espuki` | handles, enums, flags and special numbers |
+| `structs.espuki` | structs and their extensions |
+| `commands.espuki` | commands |
+| `problems.espuki` | results of commands, and `T from _`, to throw an exception when a command fails |
+| `devices.espuki` | the basics for most programs: an instance with validation messages, choosing a graphics card, a device with its queue, buffers, images, shader modules and barriers |
+| `memory.espuki` | conversion of structs to bytes, for the other files |
 
-## Names in C and in Espuki
+## Finding the right name
 
-- Types lose `Vk` and the letters of KHR and EXT: `VkSwapchainCreateInfoKHR` is `SwapchainCreateInfo`. A flag is a type
-  of its own: `VkImageUsageFlagBits` is `ImageUsageFlag`. `VkQueue` is `DeviceQueue` and `VkResult` is `VulkanResult`,
-  since Espuki has a `Queue` and a `Result`.
-- Constants are words: `VK_IMAGE_LAYOUT_GENERAL` is `(image layout general)`, and flags lose `BIT`. The results start
-  with `result`, as in `(result error device lost)`. A part that starts with a digit joins the word before it:
-  `VK_IMAGE_TYPE_2D` is `(image type2d)`. For the C name of an enum value, use `name of _`.
-- Fields keep their names without the letters for pointers: `pQueueFamilyIndices` is `$queueFamilyIndices`.
-- Commands are words, with the first parameter after them and each other one after its own name. `vkCreateBuffer(device,
-  pCreateInfo, ...)` is `create buffer device create info info`.
+The names are close to those in C:
 
-## What the types check
+* For types, remove `Vk` and the letters of KHR and EXT. `VkSwapchainCreateInfoKHR` is `SwapchainCreateInfo`. For a flag, the type is
+  `ImageUsageFlag`, from `VkImageUsageFlagBits`. There are two exceptions, because Espuki already has a `Queue` and a `Result`: `VkQueue` is
+  `DeviceQueue`, and `VkResult` is `VulkanResult`.
+* For constants, use words. `VK_IMAGE_LAYOUT_GENERAL` is `(image layout general)`. Leave out `BIT` in flags. Results start with `result`, as in
+  `(result error device lost)`. If a part starts with a digit, join it with the word before: `VK_IMAGE_TYPE_2D` is `(image type2d)`.
+* For fields, remove the letters for pointers. `pQueueFamilyIndices` is `$queueFamilyIndices`.
+* For commands, use words too. Write the first parameter right after the command, and each of the others after its name.
+  `vkCreateBuffer(device, pCreateInfo, ...)` is `create buffer device create info info`.
 
-- Each handle, enum and set of flags is a type of its own. A `Format` where Vulkan wants an `ImageLayout` does not
-  compile, and neither does a number. A newer driver can still give a value that the library does not know.
-- A handle that can be absent is optional, such as `Fence?`, and the others are not. A command that gives a null handle
-  in place of one that it made stops the program.
-- Flags are lists of flags, `VkBool32` is Boolean and `float` is Float64.
-- The library fills `sType`, the counts of the lists, the sizes of data and the members that Vulkan reserves. Lists that
-  share a count must have as many items as each other, or none.
-- `$extensions` takes the place of `pNext`: a list of a sum with exactly the structs that can extend this one.
-- Arrays with a fixed length and texts are checked when the program runs.
-- A command that can fail gives `(Result of T or VulkanProblem)`, so the program cannot ignore the problem. A command
-  that can succeed in several ways, such as `acquire next image`, gives `(answer with T)`, with its `$result`.
+To get the C name of an enum value, use `name of _`.
 
-When every member of a struct is optional, there is a value to start from: `(no physical device vulkan13 features) with
-[$synchronization2 true]`. For a command that fills a struct with extensions, give the types to fill, and then look for
-the one that you want in the list:
+## Working with the types
+
+* You can't mix up types. If you use a `Format` or a number where an `ImageLayout` is needed, you will get a compile error. Keep in mind that
+  you can still receive unknown values from a newer driver.
+* Handles that can be missing are optional, like `Fence?`. All others are always there. If a command returns a null handle by mistake, the
+  program stops.
+* Write flags as a list. Use Boolean for `VkBool32` and Float64 for `float`.
+* You don't need to fill in `sType`, the number of items in a list, data sizes or reserved fields. If two lists share the same count in C, they
+  must have the same length, or one of them must be empty.
+* Use `$extensions` for `pNext`. It's a list, and only the structs that are allowed there will compile.
+* Arrays with a fixed length and texts are checked at run time.
+* For a command that can fail, you get a `(Result of T or VulkanProblem)`. If there is more than one kind of success, like in `acquire next
+  image`, you get an `(answer with T)` with its `$result`.
+
+If all the fields of a struct are optional, start with the empty one and add what you need: `(no physical device vulkan13 features) with
+[$synchronization2 true]`.
+
+Some commands fill in structs with extensions. Say which extensions you want, and then find them in the list:
 
 ```text
 get physical device features2 card with extensions [structure type physical device vulkan13 features] → features.
 physical device vulkan13 features among (features $extensions) → found.
 ```
 
-## What it covers
+## What's included
 
-Vulkan 1.0 to 1.3 (240 commands and 288 structs), with `VK_KHR_surface`, `VK_KHR_swapchain`, `VK_EXT_debug_utils`,
-`VK_EXT_swapchain_colorspace`, `VK_EXT_hdr_metadata` and `VK_EXT_shader_atomic_float`. These lists are in the first
-lines of `scripts/generate.pl`.
+You can use everything in Vulkan 1.0 to 1.3 (240 commands and 288 structs), and these extensions: `VK_KHR_surface`, `VK_KHR_swapchain`,
+`VK_EXT_debug_utils`, `VK_EXT_swapchain_colorspace`, `VK_EXT_hdr_metadata` and `VK_EXT_shader_atomic_float`. To add more, look at the lists at
+the top of `scripts/generate.pl`.
 
-The library does not have:
+There are a few exceptions:
 
-- Functions for the memory of the host (`VkAllocationCallbacks`): the commands always give a null pointer.
-- `VkPipelineCreationFeedbackCreateInfo`, whose places the driver fills after the call that reads them.
-- `$results` of `PresentInfo`: `queue present` gives the worst result of all the swapchains.
-- `VkWriteDescriptorSetInlineUniformBlock` needs a `$descriptorCount` that no list has, so writes of inline uniform
-  blocks do not work yet. Buffers and push constants do.
-- Surfaces come from a library for windows, such as GLFW: `Surface of address` makes one from its address.
+* You can't use your own memory functions (`VkAllocationCallbacks`).
+* `VkPipelineCreationFeedbackCreateInfo` isn't available, because the driver writes to it after the call.
+* `PresentInfo` has no `$results`. You get the worst result of all the swapchains from `queue present`.
+* Writes of inline uniform blocks don't work yet, because `VkWriteDescriptorSetInlineUniformBlock` needs a `$descriptorCount` that isn't the
+  length of any list. Use buffers or push constants.
+* There are no functions to create a surface. Use a window library like GLFW, and then `Surface of address`.
 
-In Vulkan, the program is responsible for the lifetime of objects and for the order of the work on the card, and the
-types do not check either. While you write a program, turn on the layer `VK_LAYER_KHRONOS_validation`.
+As always in Vulkan, you are responsible for the lifetime of your objects and for synchronization. These aren't checked. Turn on the
+validation layer, `VK_LAYER_KHRONOS_validation`, during development.
 
-## Generated files
+## Development
 
-`types.espuki`, `structs.espuki`, `commands.espuki` and most of `tests/` are generated from the Vulkan registry,
-`vk.xml` in <https://github.com/KhronosGroup/Vulkan-Docs> (Copyright 2015-2025 The Khronos Group Inc., Apache-2.0 or
-MIT). The current ones are from version 1.4.309. To generate them again:
+Most of the code is generated from the Vulkan registry (`vk.xml`, version 1.4.309). You can find it in
+<https://github.com/KhronosGroup/Vulkan-Docs> (Copyright 2015-2025 The Khronos Group Inc., Apache-2.0 or MIT). This includes `types.espuki`,
+`structs.espuki`, `commands.espuki` and most of `tests/`. To generate it again:
 
 ```text
 scripts/generate.sh <espuki> <vk.xml>
 ```
 
-## Tests
+To run the tests, you will need clang and the Vulkan headers, but not a graphics card:
 
-For `tests/run.sh <espuki>` you need clang and the Vulkan headers, but no graphics card. It compares every constant,
-size and place of a member with the headers. It also gives a sample of every struct to C code, which compares each
-member, and reads the samples that C code writes. A program for `devices.espuki` runs with `tests/stand_in.c`, a
-stand-in for the Vulkan library that checks what it receives and draws nothing.
+```sh
+tests/run.sh <espuki>
+```
+
+All constants, sizes and field positions are compared with the C headers. There is also a sample of every struct, which is converted to C and
+back. For `devices.espuki`, the tests use a fake Vulkan library, `tests/stand_in.c`, which doesn't draw anything.
