@@ -11,7 +11,7 @@ You will need the Vulkan headers and loader. On Debian, install `libvulkan-dev`.
 Add the library to your project:
 
 ```sh
-espuki library add <folder> vulkan <address of this repository> <commit>
+espuki library add <folder> vulkan https://github.com/NotSpooky/Espuki-Vulkan.git <commit>
 ```
 
 Then import the files that you need:
@@ -122,3 +122,8 @@ tests/run.sh <espuki>
 
 All constants, sizes and field positions are compared with the C headers. There is also a sample of every struct, which is converted to C and
 back. For `devices.espuki`, the tests use a fake Vulkan library, `tests/stand_in.c`, which doesn't draw anything.
+
+## License
+
+BSD 2-Clause. See [LICENSE](LICENSE). For the files generated from the Vulkan registry, see also
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
