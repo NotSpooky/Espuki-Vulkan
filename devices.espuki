@@ -17,11 +17,11 @@ import "results" only [{succeeded with _}].
 import "memory.espuki" only [{value from _}].
 
 # The value of a command, or an exception that also says what the value was for, such as "vertices".
-shell {Type $value from (Result of value or VulkanProblem) $given for U8String $purpose} value {
+To {Type $value from (Result of value or VulkanProblem) $given for U8String $purpose} value {
   given match [$succeeded {_}, $failed {throw (text of _ for purpose)}]
 }.
 
-core {text of VulkanProblem $problem for U8String $purpose} U8String {
+The {text of VulkanProblem $problem for U8String $purpose} U8String {
   [problem $command, " for ", purpose, " failed with ", name of (problem $result)] separated by ""
 }.
 
@@ -38,7 +38,7 @@ Bounded [$minimum 0, $maximum 4_294_967_295] → MessageBits.
 
 # Makes a watcher that gives each warning and error to a block. A program makes it once and shares it between its
 # instances, because the function that Vulkan calls stays until the program ends.
-shell {validation watcher with (ShellBlock [$input ValidationMessage, $result Nothing]) $report} ValidationWatcher {
+To {validation watcher with (ShellBlock [$input ValidationMessage, $result Nothing]) $report} ValidationWatcher {
   value from (new memory of 8 bytes) → errors.
   callback "PFN_vkDebugUtilsMessengerCallbackEXT" of vulkan taking [$severity MessageBits, $kinds MessageBits, $data DriverMemory?, $user DriverMemory?] {
     _ → given.
@@ -53,7 +53,7 @@ shell {validation watcher with (ShellBlock [$input ValidationMessage, $result No
   watcher calling callback and counting at errors
 }.
 
-core {watcher calling CAddress $callback and counting at CAddress $errors} ValidationWatcher {
+The {watcher calling CAddress $callback and counting at CAddress $errors} ValidationWatcher {
   ValidationWatcher [$callback (DebugUtilsMessengerCallback of callback), $errors errors]
 }.
 
@@ -66,11 +66,11 @@ input {address of the text in DriverMemory? $data} (Result of CAddress) {
   succeeded with (only address in addresses)
 }.
 
-core {place of the text in DriverMemory? $data} CAddress {CAddress of data!; _ moved by 40 bytes}.
+The {place of the text in DriverMemory? $data} CAddress {CAddress of data!; _ moved by 40 bytes}.
 
-core {only address in (List of DriverMemory) $addresses} CAddress {CAddress of (addresses at 0)}.
+The {only address in (List of DriverMemory) $addresses} CAddress {CAddress of (addresses at 0)}.
 
-core {message U8String $text of severity MessageBits $severity} ValidationMessage {
+The {message U8String $text of severity MessageBits $severity} ValidationMessage {
   ValidationMessage [
     $text text,
     $isError ((natural32 of severity) at least (natural32 of (debug utils message severity error)))
@@ -82,12 +82,12 @@ input {count at CAddress $place} (Result of NaturalNumber) {
   succeeded with (only count in counts)
 }.
 
-core {only count in (List of NaturalNumber) $counts} NaturalNumber {counts at 0}.
+The {only count in (List of NaturalNumber) $counts} NaturalNumber {counts at 0}.
 
-core {one more than NaturalNumber $count} (List of NaturalNumber) {[(count plus 1)!]}.
+The {one more than NaturalNumber $count} (List of NaturalNumber) {[(count plus 1)!]}.
 
 # How many errors a watcher received.
-shell {errors seen by ValidationWatcher $watcher} NaturalNumber {value from (count at (watcher $errors))}.
+To {errors seen by ValidationWatcher $watcher} NaturalNumber {value from (count at (watcher $errors))}.
 
 # ---- the instance ----
 
@@ -103,13 +103,13 @@ Struct [
 Struct [$handle Instance, $messenger DebugUtilsMessenger?] → OpenInstance.
 
 # The names of the extensions that the system has for instances.
-shell {instance extensions of the system} (List of U8String) {
+To {instance extensions of the system} (List of U8String) {
   names of ((List of ExtensionProperties) from (enumerate instance extension properties nothing))
 }.
 
-core {names of (List of ExtensionProperties) $extensions} (List of U8String) {extensions map {_ $extensionName}}.
+The {names of (List of ExtensionProperties) $extensions} (List of U8String) {extensions map {_ $extensionName}}.
 
-core {info of InstanceChoice $choice} InstanceCreateInfo {
+The {info of InstanceChoice $choice} InstanceCreateInfo {
   (choice $watcher) match [$none {(List of U8String) of []}, $some {["VK_LAYER_KHRONOS_validation"]}] → watchedLayers.
   (choice $watcher) match [$none {(List of U8String) of []}, $some {["VK_EXT_debug_utils"]}] → watchedExtensions.
   (no instance create info) with [
@@ -143,19 +143,19 @@ input {opened instance InstanceChoice $choice} (Result of OpenInstance or Vulkan
   ]
 }.
 
-core {refused instance VulkanProblem $problem} (Result of OpenInstance or VulkanProblem) {
+The {refused instance VulkanProblem $problem} (Result of OpenInstance or VulkanProblem) {
   [$failed problem]
 }.
 
-core {instance Instance $handle with DebugUtilsMessenger? $messenger} (Result of OpenInstance or VulkanProblem) {
+The {instance Instance $handle with DebugUtilsMessenger? $messenger} (Result of OpenInstance or VulkanProblem) {
   [$succeeded (OpenInstance [$handle handle, $messenger messenger])]
 }.
 
-core {no messenger} DebugUtilsMessenger? {nothing}.
+The {no messenger} DebugUtilsMessenger? {nothing}.
 
-core {some messenger DebugUtilsMessenger $messenger} DebugUtilsMessenger? {messenger}.
+The {some messenger DebugUtilsMessenger $messenger} DebugUtilsMessenger? {messenger}.
 
-core {messages for ValidationWatcher $watcher} DebugUtilsMessengerCreateInfo {
+The {messages for ValidationWatcher $watcher} DebugUtilsMessengerCreateInfo {
   DebugUtilsMessengerCreateInfo [
     $messageSeverity [debug utils message severity warning, debug utils message severity error],
     $messageType [
@@ -169,7 +169,7 @@ core {messages for ValidationWatcher $watcher} DebugUtilsMessengerCreateInfo {
 }.
 
 # Destroys an instance. Everything made with it must be gone.
-shell {close instance OpenInstance $instance} Nothing {
+To {close instance OpenInstance $instance} Nothing {
   (instance $messenger) match [$none {}, $some {destroy debug utils messenger (instance $handle) messenger _}].
   destroy instance (instance $handle).
 }.
@@ -195,14 +195,14 @@ Struct [
 
 # The cards of the system. The structs of features and properties come as the numbers of their types, such as
 # `structure type physical device vulkan13 features`.
-shell {
+To {
   graphics cards of OpenInstance $instance for Surface? $surface with features (List of StructureType) $features and properties (List of StructureType) $properties
 } (List of GraphicsCard) {
   (List of PhysicalDevice) from (enumerate physical devices (instance $handle)) → devices.
   await (all of (devices map async {card _ for surface with features and properties}))
 }.
 
-shell {
+To {
   card PhysicalDevice $device for Surface? $surface with (List of StructureType) $features and (List of StructureType) $properties
 } GraphicsCard {
   get physical device properties device → basic.
@@ -232,13 +232,13 @@ shell {
 }.
 
 # Vulkan 1.1 is the first version with the commands that fill extended structs.
-core {extends its structs PhysicalDeviceProperties $properties} Boolean {(properties $apiVersion) at least (api version11)}.
+The {extends its structs PhysicalDeviceProperties $properties} Boolean {(properties $apiVersion) at least (api version11)}.
 
-core {no extended properties} (List of PhysicalDeviceProperties2Extension) {[]}.
+The {no extended properties} (List of PhysicalDeviceProperties2Extension) {[]}.
 
-core {no extended features} (List of PhysicalDeviceFeatures2Extension) {[]}.
+The {no extended features} (List of PhysicalDeviceFeatures2Extension) {[]}.
 
-core {
+The {
   card PhysicalDevice $device has PhysicalDeviceProperties $properties and PhysicalDeviceFeatures $features and (List of PhysicalDeviceProperties2Extension) $extendedProperties and (List of PhysicalDeviceFeatures2Extension) $extendedFeatures and PhysicalDeviceMemoryProperties $memory and (List of QueueFamily) $families and (List of U8String) $extensions
 } GraphicsCard {
   GraphicsCard [
@@ -253,13 +253,13 @@ core {
   ]
 }.
 
-core {numbered families (List of QueueFamilyProperties) $families} (List of QueueFamily) {
+The {numbered families (List of QueueFamilyProperties) $families} (List of QueueFamily) {
   (families numbered) map {
     QueueFamily [$index (natural32 of (_ $index))!, $properties (_ $item), $presents true]
   }
 }.
 
-core {QueueFamily $family that presents Boolean $presents} QueueFamily {family with [$presents presents]}.
+The {QueueFamily $family that presents Boolean $presents} QueueFamily {family with [$presents presents]}.
 
 # ---- the device ----
 
@@ -273,12 +273,12 @@ Struct [
 
 Struct [$handle Device, $card GraphicsCard, $family natural32, $queue DeviceQueue] → OpenDevice.
 
-shell {opened device DeviceChoice $choice} OpenDevice {
+To {opened device DeviceChoice $choice} OpenDevice {
   Device from (create device ((choice $card) $handle) create info (info of choice)) → handle.
   device handle of choice with (get device queue handle queue family index (choice $family) queue index 0)
 }.
 
-core {info of DeviceChoice $choice} DeviceCreateInfo {
+The {info of DeviceChoice $choice} DeviceCreateInfo {
   DeviceCreateInfo [
     $extensions (choice $features),
     $queueCreateInfos [
@@ -290,21 +290,21 @@ core {info of DeviceChoice $choice} DeviceCreateInfo {
   ]
 }.
 
-core {device Device $handle of DeviceChoice $choice with DeviceQueue $queue} OpenDevice {
+The {device Device $handle of DeviceChoice $choice with DeviceQueue $queue} OpenDevice {
   OpenDevice [$handle handle, $card (choice $card), $family (choice $family), $queue queue]
 }.
 
 # Waits until the card has no work of a device, while the whole program stands still.
-shell {wait until OpenDevice $device is idle} Nothing {done (VulkanResult from (device wait idle (device $handle)))}.
+To {wait until OpenDevice $device is idle} Nothing {done (VulkanResult from (device wait idle (device $handle)))}.
 
 # The end of a command whose result says nothing more than that it worked.
-core {done VulkanResult $result} Nothing {
+The {done VulkanResult $result} Nothing {
   assert (result is a success) because "A command that failed must not give its result as a value.".
   nothing
 }.
 
 # Destroys a device. Everything on it must be gone.
-shell {close device OpenDevice $device} Nothing {destroy device (device $handle)}.
+To {close device OpenDevice $device} Nothing {destroy device (device $handle)}.
 
 # ---- memory ----
 
@@ -315,7 +315,7 @@ Sum [$gpuOnly Nothing, $upload Nothing, $readback Nothing] → MemoryUse.
 # The properties that memory must have, and the ones that make it faster.
 Struct [$required (List of MemoryPropertyFlag), $preferred (List of MemoryPropertyFlag)] → MemoryWish.
 
-core {memory for MemoryUse $use} MemoryWish {
+The {memory for MemoryUse $use} MemoryWish {
   [memory property host visible, memory property host coherent] → host.
   use match [
     $gpuOnly {MemoryWish [$required [memory property device local], $preferred []]},
@@ -325,7 +325,7 @@ core {memory for MemoryUse $use} MemoryWish {
 }.
 
 # The first type of memory that a resource allows with all of the wished properties, or else with the required ones.
-core {
+The {
   type of memory among (List of MemoryType) $types for MemoryRequirements $needs with MemoryWish $wish
 } (Result of (natural32)) {
   (types numbered) keep {(needs $memoryTypeBits) has bit (_ $index)} → allowed.
@@ -354,22 +354,22 @@ core {
   ]
 }.
 
-core {MemoryType $type has (List of MemoryPropertyFlag) $flags} Boolean {flags all {(type $propertyFlags) contains _}}.
+The {MemoryType $type has (List of MemoryPropertyFlag) $flags} Boolean {flags all {(type $propertyFlags) contains _}}.
 
-core {(natural32) $bits has bit NaturalNumber $index} Boolean {
+The {(natural32) $bits has bit NaturalNumber $index} Boolean {
   (NaturalNumber of (Integer of bits))! → number.
   (0 until index) fold from number {(_ $accumulated) divided by 2} → shifted.
   (remainder of shifted divided by 2) equals 1
 }.
 
-shell {
+To {
   new memory for MemoryRequirements $needs with MemoryWish $wish called U8String $purpose on OpenDevice $device
 } DeviceMemory {
   value from (type of memory among (((device $card) $memory) $memoryTypes) for needs with wish) → type.
   DeviceMemory from (allocate memory (device $handle) allocate info (allocation of (needs $size) bytes in type)) for purpose
 }.
 
-core {allocation of NaturalNumber $size bytes in (natural32) $type} MemoryAllocateInfo {
+The {allocation of NaturalNumber $size bytes in (natural32) $type} MemoryAllocateInfo {
   MemoryAllocateInfo [$extensions [], $allocationSize size, $memoryTypeIndex type]
 }.
 
@@ -379,7 +379,7 @@ core {allocation of NaturalNumber $size bytes in (natural32) $type} MemoryAlloca
 Struct [$handle Buffer, $memory DeviceMemory, $size NaturalNumber, $mapped CAddress?] → DeviceBuffer.
 
 # Makes a buffer whose memory suits its use, which the program can read and write unless only the card uses it.
-shell {
+To {
   buffer of NaturalNumber $size bytes for (List of BufferUsageFlag) $usage as MemoryUse $use called U8String $purpose on OpenDevice $device
 } DeviceBuffer {
   device $handle → handle.
@@ -406,7 +406,7 @@ shell {
   }
 }.
 
-core {buffer info of NaturalNumber $size bytes for (List of BufferUsageFlag) $usage} BufferCreateInfo {
+The {buffer info of NaturalNumber $size bytes for (List of BufferUsageFlag) $usage} BufferCreateInfo {
   assert (size greater than 0) because "A buffer must not be empty.".
   BufferCreateInfo [
     $extensions [],
@@ -418,22 +418,22 @@ core {buffer info of NaturalNumber $size bytes for (List of BufferUsageFlag) $us
   ]
 }.
 
-shell {mapped DeviceMemory $memory of NaturalNumber $size bytes called U8String $purpose on OpenDevice $device} CAddress? {
+To {mapped DeviceMemory $memory of NaturalNumber $size bytes called U8String $purpose on OpenDevice $device} CAddress? {
   pointer to (CAddress from (map memory (device $handle) memory memory offset 0 size size) for purpose)
 }.
 
-core {
+The {
   buffer Buffer $handle in DeviceMemory $memory of NaturalNumber $size bytes at CAddress? $mapped
 } DeviceBuffer {DeviceBuffer [$handle handle, $memory memory, $size size, $mapped mapped]}.
 
 # Destroys a buffer and its memory, which the card must no longer use.
-shell {destroy buffer DeviceBuffer $buffer on OpenDevice $device} Nothing {
+To {destroy buffer DeviceBuffer $buffer on OpenDevice $device} Nothing {
   destroy buffer (device $handle) buffer (buffer $handle).
   free memory (device $handle) memory (buffer $memory).
 }.
 
 # Where the program reads and writes a buffer, which must have room for some bytes.
-core {place of DeviceBuffer $buffer with room for NaturalNumber $size bytes} CAddress {
+The {place of DeviceBuffer $buffer with room for NaturalNumber $size bytes} CAddress {
   (buffer $mapped) match [$some {true}, $none {false}] → isMapped.
   assert isMapped because "Only a buffer for uploads or readbacks is in the memory of the program.".
   assert (size at most (buffer $size)) because "A buffer cannot hold more bytes than it was made with.".
@@ -441,7 +441,7 @@ core {place of DeviceBuffer $buffer with room for NaturalNumber $size bytes} CAd
 }.
 
 # Copies items to the start of a buffer for uploads.
-shell {write Type $item (List of item) $values to DeviceBuffer $buffer} Nothing {
+To {write Type $item (List of item) $values to DeviceBuffer $buffer} Nothing {
   write item values to (place of buffer with room for (size of item items in values) bytes).
 }.
 
@@ -464,7 +464,7 @@ Struct [
 ] → DeviceImage.
 
 # Makes an image of colors in the memory of the card, and its view.
-shell {
+To {
   image of NaturalNumber $width by NaturalNumber $height in Format $format for (List of ImageUsageFlag) $usage called U8String $purpose on OpenDevice $device
 } DeviceImage {
   device $handle → handle.
@@ -486,9 +486,9 @@ shell {
   }
 }.
 
-core {only for the card} MemoryUse {MemoryUse [$gpuOnly nothing]}.
+The {only for the card} MemoryUse {MemoryUse [$gpuOnly nothing]}.
 
-core {
+The {
   image info of NaturalNumber $width by NaturalNumber $height in Format $format for (List of ImageUsageFlag) $usage
 } ImageCreateInfo {
   assert ((width greater than 0) and (height greater than 0)) because "An image must not be empty.".
@@ -509,26 +509,26 @@ core {
   ]
 }.
 
-core {size of NaturalNumber $width by NaturalNumber $height with one layer} Extent3D {
+The {size of NaturalNumber $width by NaturalNumber $height with one layer} Extent3D {
   Extent3D [$width (natural32 of width)!, $height (natural32 of height)!, $depth 1]
 }.
 
-core {size of NaturalNumber $width by NaturalNumber $height} Extent2D {
+The {size of NaturalNumber $width by NaturalNumber $height} Extent2D {
   Extent2D [$width (natural32 of width)!, $height (natural32 of height)!]
 }.
 
-core {
+The {
   image Image $handle in DeviceMemory $memory seen by ImageView $view in Format $format of NaturalNumber $width by NaturalNumber $height
 } DeviceImage {
   DeviceImage [$handle handle, $memory memory, $view view, $format format, $width width, $height height]
 }.
 
 # Makes a view of the only level and layer of an image of colors, such as one of a swapchain.
-shell {view of Image $image in Format $format called U8String $purpose on OpenDevice $device} ImageView {
+To {view of Image $image in Format $format called U8String $purpose on OpenDevice $device} ImageView {
   ImageView from (create image view (device $handle) create info (view info of image in format)) for purpose
 }.
 
-core {view info of Image $image in Format $format} ImageViewCreateInfo {
+The {view info of Image $image in Format $format} ImageViewCreateInfo {
   ImageViewCreateInfo [
     $extensions [],
     $image image,
@@ -545,7 +545,7 @@ core {view info of Image $image in Format $format} ImageViewCreateInfo {
 }.
 
 # The only level and layer of an image of colors.
-core {color range} ImageSubresourceRange {
+The {color range} ImageSubresourceRange {
   ImageSubresourceRange [
     $aspectMask [image aspect color],
     $baseMipLevel 0,
@@ -556,7 +556,7 @@ core {color range} ImageSubresourceRange {
 }.
 
 # Destroys an image with its view and its memory, which the card must no longer use.
-shell {destroy image DeviceImage $image on OpenDevice $device} Nothing {
+To {destroy image DeviceImage $image on OpenDevice $device} Nothing {
   device $handle → handle.
   destroy image view handle image view (image $view).
   destroy image handle image (image $handle).
@@ -564,7 +564,7 @@ shell {destroy image DeviceImage $image on OpenDevice $device} Nothing {
 }.
 
 # A copy between a buffer with rows without gaps and an image of the same size.
-core {copy of NaturalNumber $width by NaturalNumber $height} BufferImageCopy {
+The {copy of NaturalNumber $width by NaturalNumber $height} BufferImageCopy {
   BufferImageCopy [
     $bufferOffset 0,
     $bufferRowLength 0,
@@ -583,18 +583,18 @@ core {copy of NaturalNumber $width by NaturalNumber $height} BufferImageCopy {
 # ---- shaders ----
 
 # A shader module from the bytes of a file of SPIR-V.
-shell {shader module of (List of natural8) $code called U8String $purpose on OpenDevice $device} ShaderModule {
+To {shader module of (List of natural8) $code called U8String $purpose on OpenDevice $device} ShaderModule {
   ShaderModule from (create shader module (device $handle) create info (shader info of code)) for purpose
 }.
 
-core {shader info of (List of natural8) $code} ShaderModuleCreateInfo {
+The {shader info of (List of natural8) $code} ShaderModuleCreateInfo {
   length of code → size.
   assert ((size at least 20) and ((remainder of size divided by 4) equals 0)) because "SPIR-V has at least 5 words of 4 bytes.".
   ShaderModuleCreateInfo [$code ((0 until (size divided by 4)) map {word _ of code})]
 }.
 
 # Four bytes as a number, the lowest byte first.
-core {word NaturalNumber $index of (List of natural8) $bytes} natural32 {
+The {word NaturalNumber $index of (List of natural8) $bytes} natural32 {
   (index times 4)! → start.
   [(start plus 3)!, (start plus 2)!, (start plus 1)!, start] fold from (NaturalNumber of 0) {
     _ → step.
@@ -609,11 +609,11 @@ core {word NaturalNumber $index of (List of natural8) $bytes} natural32 {
 Struct [$stages (List of PipelineStageFlag2), $accesses (List of AccessFlag2)] → WorkScope.
 
 # Makes what some work wrote in memory ready for other work.
-shell {record memory barrier in CommandBuffer $commands from WorkScope $before to WorkScope $after} Nothing {
+To {record memory barrier in CommandBuffer $commands from WorkScope $before to WorkScope $after} Nothing {
   cmd pipeline barrier2 commands dependency info (memory barrier from before to after)
 }.
 
-core {memory barrier from WorkScope $before to WorkScope $after} DependencyInfo {
+The {memory barrier from WorkScope $before to WorkScope $after} DependencyInfo {
   (no dependency info) with [
     $memoryBarriers [
       MemoryBarrier2 [
@@ -627,13 +627,13 @@ core {memory barrier from WorkScope $before to WorkScope $after} DependencyInfo 
 }.
 
 # Changes the layout of an image of colors between two pieces of work.
-shell {
+To {
   record change of Image $image from ImageLayout $oldLayout to ImageLayout $newLayout in CommandBuffer $commands from WorkScope $before to WorkScope $after
 } Nothing {
   cmd pipeline barrier2 commands dependency info (change of image from oldLayout to newLayout between before and after)
 }.
 
-core {
+The {
   change of Image $image from ImageLayout $oldLayout to ImageLayout $newLayout between WorkScope $before and WorkScope $after
 } DependencyInfo {
   (no dependency info) with [
@@ -655,30 +655,30 @@ core {
 }.
 
 # Makes a buffer for commands.
-shell {new commands from CommandPool $pool on OpenDevice $device} CommandBuffer {
+To {new commands from CommandPool $pool on OpenDevice $device} CommandBuffer {
   (List of CommandBuffer) from (allocate command buffers (device $handle) allocate info (one buffer from pool)) → made.
   only commands in made
 }.
 
-core {one buffer from CommandPool $pool} CommandBufferAllocateInfo {
+The {one buffer from CommandPool $pool} CommandBufferAllocateInfo {
   CommandBufferAllocateInfo [$commandPool pool, $level (command buffer level primary), $commandBufferCount 1]
 }.
 
-core {only commands in (List of CommandBuffer) $commands} CommandBuffer {commands at 0}.
+The {only commands in (List of CommandBuffer) $commands} CommandBuffer {commands at 0}.
 
 # Starts to record commands that the program submits once before it records them again.
-shell {begin CommandBuffer $commands} Nothing {
+To {begin CommandBuffer $commands} Nothing {
   done (VulkanResult from (begin command buffer commands begin info (for one submission))).
 }.
 
-core {for one submission} CommandBufferBeginInfo {
+The {for one submission} CommandBufferBeginInfo {
   (no command buffer begin info) with [$flags [command buffer usage one time submit]]
 }.
 
-shell {end CommandBuffer $commands} Nothing {done (VulkanResult from (end command buffer commands))}.
+To {end CommandBuffer $commands} Nothing {done (VulkanResult from (end command buffer commands))}.
 
 # Commands for a queue, with the semaphores that they wait for and the ones that they signal.
-core {
+The {
   submission of CommandBuffer $commands after (List of SemaphoreSubmitInfo) $waits and then (List of SemaphoreSubmitInfo) $signals
 } (List of SubmitInfo2) {
   [
@@ -691,12 +691,12 @@ core {
   ]
 }.
 
-core {Semaphore $semaphore at (List of PipelineStageFlag2) $stages} SemaphoreSubmitInfo {
+The {Semaphore $semaphore at (List of PipelineStageFlag2) $stages} SemaphoreSubmitInfo {
   SemaphoreSubmitInfo [$semaphore semaphore, $value 0, $stageMask stages, $deviceIndex 0]
 }.
 
 # Records commands with a block and waits until the card has run them, while the whole program stands still.
-shell {
+To {
   run once from CommandPool $pool on OpenDevice $device (ShellBlock [$input CommandBuffer, $result Nothing]) $record
 } Nothing {
   new commands from pool on device → commands.
@@ -709,6 +709,6 @@ shell {
   } finally {free command buffers (device $handle) command pool pool command buffers (just commands)}
 }.
 
-core {just CommandBuffer $commands} (List of CommandBuffer) {[commands]}.
+The {just CommandBuffer $commands} (List of CommandBuffer) {[commands]}.
 
-core {no semaphores} (List of SemaphoreSubmitInfo) {[]}.
+The {no semaphores} (List of SemaphoreSubmitInfo) {[]}.

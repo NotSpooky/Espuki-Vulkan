@@ -16,11 +16,11 @@ import "../structs.espuki".
 import "../types.espuki".
 import "../memory.espuki" only [{value from _}].
 
-shell {check Boolean $holds that U8String $claim} Nothing {holds match [$true {}, $false {throw (false claim claim)}]}.
+To {check Boolean $holds that U8String $claim} Nothing {holds match [$true {}, $false {throw (false claim claim)}]}.
 
-core {false claim U8String $claim} U8String {"This does not hold: " joined with claim}.
+The {false claim U8String $claim} U8String {"This does not hold: " joined with claim}.
 
-core {trial} ApplicationInfo {
+The {trial} ApplicationInfo {
   ApplicationInfo [
     $applicationName "Test of devices.espuki",
     $applicationVersion 1,
@@ -30,20 +30,20 @@ core {trial} ApplicationInfo {
   ]
 }.
 
-core {instance choice with ValidationWatcher $watcher} InstanceChoice {
+The {instance choice with ValidationWatcher $watcher} InstanceChoice {
   InstanceChoice [$application (trial), $layers [], $extensions [], $watcher watcher]
 }.
 
-core {wished features} (List of StructureType) {[structure type physical device vulkan13 features]}.
+The {wished features} (List of StructureType) {[structure type physical device vulkan13 features]}.
 
-core {wished properties} (List of StructureType) {[structure type physical device vulkan13 properties]}.
+The {wished properties} (List of StructureType) {[structure type physical device vulkan13 properties]}.
 
-core {is new enough GraphicsCard $card} Boolean {
+The {is new enough GraphicsCard $card} Boolean {
   (physical device vulkan13 features among (card $extendedFeatures)) match [$none {false}, $some {(_ $synchronization2) and (_ $dynamicRendering)}]
 }.
 
 # A queue for graphics of the first card that can be used.
-core {device choice among (List of GraphicsCard) $cards} DeviceChoice? {
+The {device choice among (List of GraphicsCard) $cards} DeviceChoice? {
   (first of cards where {is new enough _}) match [
     $none {nothing},
     $some {
@@ -65,38 +65,38 @@ core {device choice among (List of GraphicsCard) $cards} DeviceChoice? {
   ]
 }.
 
-core {pool info for OpenDevice $device} CommandPoolCreateInfo {CommandPoolCreateInfo [$flags [], $queueFamilyIndex (device $family)]}.
+The {pool info for OpenDevice $device} CommandPoolCreateInfo {CommandPoolCreateInfo [$flags [], $queueFamilyIndex (device $family)]}.
 
-core {readback} MemoryUse {MemoryUse [$readback (nothing)]}.
+The {readback} MemoryUse {MemoryUse [$readback (nothing)]}.
 
-core {upload} MemoryUse {MemoryUse [$upload (nothing)]}.
+The {upload} MemoryUse {MemoryUse [$upload (nothing)]}.
 
 # One byte after another, from 0 to 255 for an image of 8 by 8.
-core {pattern} (List of (natural8)) {((NaturalNumber of 0) until 256) map {((natural8) of _)!}}.
+The {pattern} (List of (natural8)) {((NaturalNumber of 0) until 256) map {((natural8) of _)!}}.
 
-core {before the copy} WorkScope {WorkScope [$stages [], $accesses []]}.
+The {before the copy} WorkScope {WorkScope [$stages [], $accesses []]}.
 
-core {the copy} WorkScope {
+The {the copy} WorkScope {
   WorkScope [
     $stages [pipeline stage2 copy],
     $accesses [access2 transfer read, access2 transfer write]
   ]
 }.
 
-core {the program} WorkScope {
+The {the program} WorkScope {
   WorkScope [$stages [pipeline stage2 host], $accesses [access2 host read]]
 }.
 
-core {whole image} (List of BufferImageCopy) {[copy of 8 by 8]}.
+The {whole image} (List of BufferImageCopy) {[copy of 8 by 8]}.
 
-core {usage of the image} (List of ImageUsageFlag) {[image usage sampled, image usage transfer dst, image usage transfer src]}.
+The {usage of the image} (List of ImageUsageFlag) {[image usage sampled, image usage transfer dst, image usage transfer src]}.
 
-core {none at all NaturalNumber $count} Boolean {count equals 0}.
+The {none at all NaturalNumber $count} Boolean {count equals 0}.
 
-core {bytes (List of (natural8)) $bytes are the pattern} Boolean {bytes equals (pattern)}.
+The {bytes (List of (natural8)) $bytes are the pattern} Boolean {bytes equals (pattern)}.
 
 
-shell {main} Nothing {
+To {main} Nothing {
   validation watcher with {print (line of _)} → watcher.
   OpenInstance from (opened instance (instance choice with watcher)) → instance.
   errors seen by watcher → errorsAtStart.
@@ -132,8 +132,8 @@ shell {main} Nothing {
   print (last line).
 }.
 
-core {new errors NaturalNumber $now after NaturalNumber $before} NaturalNumber {(now minus before)!}.
+The {new errors NaturalNumber $now after NaturalNumber $before} NaturalNumber {(now minus before)!}.
 
-core {last line} TerminalText {TerminalText of "The trial of devices.espuki passed.\n"}.
+The {last line} TerminalText {TerminalText of "The trial of devices.espuki passed.\n"}.
 
-core {line of ValidationMessage $message} TerminalText {TerminalText of (["Validation: ", message $text, "\n"] separated by "")}.
+The {line of ValidationMessage $message} TerminalText {TerminalText of (["Validation: ", message $text, "\n"] separated by "")}.

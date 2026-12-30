@@ -430,14 +430,14 @@ for my $type (grep { $_->{category} =~ /^(?:handle|funcpointer)$/ } @used) {
   $types_text .= 'CAddress ended by nothing because "the code destroys it with its command, and structs of Vulkan have its address" → ' . type_name($type->{name}) . ".\n";
 }
 $types_text .= section('numbers with a meaning of their own');
-$types_text .= "core {api version1$_} (natural32) {" . ((1 << 22) + ($_ << 12)) . "}.\n" for 0 .. 3;
+$types_text .= "The {api version1$_} (natural32) {" . ((1 << 22) + ($_ << 12)) . "}.\n" for 0 .. 3;
 for my $name (sort grep { $wanted_constant{$_} } keys %constants) {
   my $value = $constants{$name};
   my ($type, $number) = $value =~ /^\(~(\d+)ULL\)$/ ? ('NaturalNumber', '18446744073709551615') : $value =~ /^\(~(\d+)U\)$/ ? ('(natural32)', 4294967295 - $1)
     : $value =~ /^([\d.]+)F$/ ? ('Float64', $1) : next;
   my $words = words_of_constant($name, '');
   take_name($words, $name);
-  $types_text .= "core {$words} $type {$number}.\n";
+  $types_text .= "The {$words} $type {$number}.\n";
   push @checks, "$name == $number" . ($type eq 'Float64' ? '' : 'ULL');
 }
 $types_text .= section('enums and flags');
@@ -451,18 +451,18 @@ for my $type (grep { $_->{category} eq 'enum' } @used) {
   for my $value (@{ $enum->{values} }) {
     my $words = words_of_constant($value->{name}, $name);
     take_name($words, $value->{name});
-    $types_text .= "core {$words} $espuki {$espuki of $value->{number}}.\n";
+    $types_text .= "The {$words} $espuki {$espuki of $value->{number}}.\n";
     push @names, "NamedNumber [\$number $value->{number}, \$name \"$value->{name}\"]";
     push @checks, "(long long)$value->{name} == $value->{number}" . ($enum->{wide} ? 'LL' : '');
   }
   next if $enum->{bits};
-  $types_text .= "core {name of $espuki \$value} U8String {\n  name of (Integer of value) among [\n    " . join(",\n    ", @names) . "\n  ]\n}.\n";
+  $types_text .= "The {name of $espuki \$value} U8String {\n  name of (Integer of value) among [\n    " . join(",\n    ", @names) . "\n  ]\n}.\n";
 }
 $types_text .= <<'TEXT';
 
 # ---- names ----
 Struct [$number Integer, $name U8String] → NamedNumber.
-core {name of Integer $number among (List of NamedNumber) $known} U8String {
+The {name of Integer $number among (List of NamedNumber) $known} U8String {
   (first of known where {(_ $number) equals number}) match [$none {U8String of number}, $some {_ $name}]
 }.
 TEXT
@@ -487,14 +487,14 @@ for my $struct (@structs) {
   my @fields = @{ $plan->{fields} };
   # A struct without anything to say has no type: the commands that need one take it from here.
   if (!@fields) {
-    $structs_text .= "\n# $name\ncore {$words blocks} (List of (List of CValue)) {\n  [[" . join(', ', @{ $plan->{encoded} }) . "]]\n}.\n";
+    $structs_text .= "\n# $name\nThe {$words blocks} (List of (List of CValue)) {\n  [[" . join(', ', @{ $plan->{encoded} }) . "]]\n}.\n";
     next;
   }
   $structs_text .= "\n# $name\n" . ($struct->{category} eq 'union' ? 'Sum' : 'Struct') . " [\n" . join(",\n", map { "  \$$_->[0] $_->[1]" } @fields) . "\n] → $espuki.\n";
   if ($extended{$name}) {
     my @variants = map { type_name($_->{name}) } @{ $extended{$name} };
     $structs_text .= "Sum [\n" . join(",\n", map { "  \$" . lcfirst($_) . " $_" } @variants) . "\n] → ${espuki}Extension.\n";
-    $structs_text .= "core {encoded ${espuki}Extension \$value} (List of CValue) {\n  value match [\n" . join(",\n", map { "    \$" . lcfirst($_) . ' {encoded _}' } @variants) . "\n  ]\n}.\n" if $given{$name};
+    $structs_text .= "The {encoded ${espuki}Extension \$value} (List of CValue) {\n  value match [\n" . join(",\n", map { "    \$" . lcfirst($_) . ' {encoded _}' } @variants) . "\n  ]\n}.\n" if $given{$name};
   }
   if ($given{$name}) {
     if ($struct->{category} eq 'union') {
@@ -508,14 +508,14 @@ for my $struct (@structs) {
         $code =~ s/ _ / items /, $code =~ s/\(_ map/(items map/, $check =~ s/\{\n/{\n      _ → items.\n/, $check =~ s/of _\)/of items)/ if $check;
         push @arms, $check ? "$check      [" . join(', ', grep { $_ } $code, $padding) . "]\n    }" : "    \$$fields[$index][0] {[" . join(', ', grep { $_ } $code, $padding) . ']}';
       }
-      $structs_text .= "core {encoded $espuki \$value} (List of CValue) {\n  value match [\n" . join(",\n", @arms) . "\n  ]\n}.\n";
+      $structs_text .= "The {encoded $espuki \$value} (List of CValue) {\n  value match [\n" . join(",\n", @arms) . "\n  ]\n}.\n";
     } else {
       die "$name has a member that no program can give\n" if grep { !defined } @{ $plan->{encoded} };
-      $structs_text .= "core {encoded $espuki \$value} (List of CValue) {\n" . join('', map { "  $_->[0]\n" } @{ $plan->{assertions} }) . "  [\n" . join(",\n", map { "    $_" } @{ $plan->{encoded} }) . "\n  ]\n}.\n";
+      $structs_text .= "The {encoded $espuki \$value} (List of CValue) {\n" . join('', map { "  $_->[0]\n" } @{ $plan->{assertions} }) . "  [\n" . join(",\n", map { "    $_" } @{ $plan->{encoded} }) . "\n  ]\n}.\n";
       # Structs whose members can all stay out have a value to start from.
       my @members = grep { $_->{name} !~ /^(?:sType)$/ } @{ $struct->{members} };
       if (!grep { my $field = $_; !defined default_of($field->[1]) } @fields and !grep { !($_->{type} eq 'VkBool32' || is_optional($_) || $_->{len}) } @members) {
-        $structs_text .= "core {no $words} $espuki {\n  $espuki [" . join(', ', map { "\$$_->[0] " . default_of($_->[1]) } @fields) . "]\n}.\n";
+        $structs_text .= "The {no $words} $espuki {\n  $espuki [" . join(', ', map { "\$$_->[0] " . default_of($_->[1]) } @fields) . "]\n}.\n";
       }
     }
   }
@@ -525,19 +525,19 @@ for my $struct (@structs) {
     my @read = @{ $plan->{decoded} };
     unshift @read, ['extensions', '[]'] if $extended{$name};
     die "$name has fields that nobody reads: @{ $plan->{reasons} }\n" if @read != @fields;
-    $structs_text .= "core {$words in Written \$written at NaturalNumber \$offset} $espuki {\n  $espuki [\n" . join(",\n", map { "    \$$_->[0] " . grouped_field($_->[1]) } @read) . "\n  ]\n}.\n";
-    $structs_text .= "core {$words size} NaturalNumber {$size}.\n";
+    $structs_text .= "The {$words in Written \$written at NaturalNumber \$offset} $espuki {\n  $espuki [\n" . join(",\n", map { "    \$$_->[0] " . grouped_field($_->[1]) } @read) . "\n  ]\n}.\n";
+    $structs_text .= "The {$words size} NaturalNumber {$size}.\n";
     if ($extended{$name}) {
       my @variants = grep { has_type_number($_) } @{ $extended{$name} };
-      $structs_text .= "core {$words extension StructureType \$type in Written \$written at NaturalNumber \$offset} ${espuki}Extension {\n"
+      $structs_text .= "The {$words extension StructureType \$type in Written \$written at NaturalNumber \$offset} ${espuki}Extension {\n"
         . "  assert ((" . "[" . join(', ', map { "structure type " . type_number_words($_) } @variants) . "]) contains type) because \"This structure type must extend $name.\".\n"
         . nested_choice($espuki, \@variants, '  ') . "}.\n"
-        . "core {$words extension size StructureType \$type} NaturalNumber {\n  size of type among [\n" . join(",\n", map { "    ExtensionSize [\$type " . type_number($_) . ", \$size " . (layout_of_type($_->{name}))[0] . ']' } @variants) . "\n  ]\n}.\n";
+        . "The {$words extension size StructureType \$type} NaturalNumber {\n  size of type among [\n" . join(",\n", map { "    ExtensionSize [\$type " . type_number($_) . ", \$size " . (layout_of_type($_->{name}))[0] . ']' } @variants) . "\n  ]\n}.\n";
     }
     # Reads one struct out of the ones that the call filled.
     for my $variant ($extended{$name} ? map { type_name($_->{name}) } @{ $extended{$name} } : ()) {
       my @arms = map { "\$" . lcfirst(type_name($_->{name})) . (type_name($_->{name}) eq $variant ? ' {[_]}' : ' {[]}') } @{ $extended{$name} };
-      $structs_text .= "core {" . words_of_name($variant) . " among (List of ${espuki}Extension) \$extensions} $variant? {\n"
+      $structs_text .= "The {" . words_of_name($variant) . " among (List of ${espuki}Extension) \$extensions} $variant? {\n"
         . "  extensions map {_ match [" . join(', ', @arms) . "]}; flattened _; first of _\n}.\n";
     }
   }
@@ -571,7 +571,7 @@ import "results" only [{succeeded with _}].
 import "structs.espuki".
 import "types.espuki".
 
-core {vulkan} CLibrary {CLibrary [$name "vulkan", $headers ["vulkan/vulkan.h"]]}.
+The {vulkan} CLibrary {CLibrary [$name "vulkan", $headers ["vulkan/vulkan.h"]]}.
 
 # The address of a command of an extension, which the driver has and the loader does not.
 input {instance command U8String $command of Instance $instance} (Result of CAddress) {
@@ -627,13 +627,13 @@ sub command_text {
           push @placed, [$field, words_of_name(type_name($type)) . ' blocks'];
         } elsif ($parameter->{len}) {
           push @signature, "$label(List of $one->{type}) \$$field";
-          push @placed, [$field, "blocks of $field", "core {blocks of (List of $one->{type}) \$values} (List of (List of CValue)) {values map {encoded _}}.\n", "(List of $one->{type})"];
+          push @placed, [$field, "blocks of $field", "The {blocks of (List of $one->{type}) \$values} (List of (List of CValue)) {values map {encoded _}}.\n", "(List of $one->{type})"];
         } elsif ($optional) {
           push @signature, "$label$one->{type}? \$$field";
-          push @placed, [$field, "blocks of $field", "core {blocks of $one->{type}? \$value} (List of (List of CValue)) {value match [\$none {[]}, \$some {[encoded _]}]}.\n", "$one->{type}?"];
+          push @placed, [$field, "blocks of $field", "The {blocks of $one->{type}? \$value} (List of (List of CValue)) {value match [\$none {[]}, \$some {[encoded _]}]}.\n", "$one->{type}?"];
         } else {
           push @signature, "$label$one->{type} \$$field";
-          push @placed, [$field, "blocks of $field", "core {blocks of $one->{type} \$value} (List of (List of CValue)) {[encoded value]}.\n", $one->{type}];
+          push @placed, [$field, "blocks of $field", "The {blocks of $one->{type} \$value} (List of (List of CValue)) {[encoded value]}.\n", $one->{type}];
         }
         push @arguments, "${field}Place";
       } else {
@@ -683,7 +683,7 @@ sub command_text {
       my $one = value_kind($command->{gives}) // die "$name gives $command->{gives}\n";
       return $text . "input {$signature} (Result of $one->{type}) {\n$setup  $call giving $one->{type} → result.\n${release}  succeeded with result\n}.\n";
     }
-    return $text . "shell {$signature} Nothing {\n$setup  $call.\n$release}.\n";
+    return $text . "To {$signature} Nothing {\n$setup  $call.\n$release}.\n";
   }
   # What the command writes for the program.
   my $one = $output->{type} eq 'void' ? undef : value_kind($output->{type});
@@ -712,8 +712,8 @@ sub command_text {
       if ($extended{ $struct->{name} }) {
         $signature .= ' with extensions (List of StructureType) $extensions';
         my $sized = "$struct_words blocks for";
-        $text .= "core {$sized (List of StructureType) \$extensions} (List of OutputBlock) {\n  [OutputBlock [\$type " . type_number($struct) . ", \$size $size, \$place 0]] followed by (extensions map {OutputBlock [\$type _, \$size ($struct_words extension size _), \$place 0]});\n  placed blocks _\n}.\n"
-          . "# The struct with the extensions that the program asked for, which are in the blocks after its own.\ncore {$struct_words in Written \$written with extensions in (List of OutputBlock) \$blocks} $one->{type} {\n  ($struct_words in written at 0) with [\$extensions ((blocks after the first of blocks) map {$struct_words extension (_ \$type) in written at (_ \$place)})]\n}.\n" unless $written_helpers{$sized}++;
+        $text .= "The {$sized (List of StructureType) \$extensions} (List of OutputBlock) {\n  [OutputBlock [\$type " . type_number($struct) . ", \$size $size, \$place 0]] followed by (extensions map {OutputBlock [\$type _, \$size ($struct_words extension size _), \$place 0]});\n  placed blocks _\n}.\n"
+          . "# The struct with the extensions that the program asked for, which are in the blocks after its own.\nThe {$struct_words in Written \$written with extensions in (List of OutputBlock) \$blocks} $one->{type} {\n  ($struct_words in written at 0) with [\$extensions ((blocks after the first of blocks) map {$struct_words extension (_ \$type) in written at (_ \$place)})]\n}.\n" unless $written_helpers{$sized}++;
         $read = "$struct_words in written with extensions in blocks";
         $prepare = "  $sized extensions → blocks.\n";
         $size = 'room of blocks blocks';
@@ -745,14 +745,14 @@ sub command_text {
   if ($read =~ /with extensions in blocks/) {
     $answer = $read =~ s/ in written / in answered /r;
   } else {
-    $text .= "core {$words answer in Written \$written} $gives {$read}.\n";
+    $text .= "The {$words answer in Written \$written} $gives {$read}.\n";
   }
-  return $text . "shell {$signature} $gives {\n$setup$prepare  $call.\n$after  $answer\n}.\n";
+  return $text . "To {$signature} $gives {\n$setup$prepare  $call.\n$after  $answer\n}.\n";
 }
 # The function that turns what a command left in memory into its answer.
 sub answer_reader {
   my ($words, $value, $name, $made, $extra) = @_;
-  return "core {$words answer from VulkanResult \$result and Written \$answered$extra} (Result of $value or VulkanProblem) {\n"
+  return "The {$words answer from VulkanResult \$result and Written \$answered$extra} (Result of $value or VulkanProblem) {\n"
     . "  $value answer \"$name\" gave result in answered with {_ → written. $made}\n}.\n";
 }
 # How many items a command writes, from the struct or from the list that says it.
@@ -794,7 +794,7 @@ sub list_command {
     return $text . answer_reader($words, $gives, $name, $read, '')
       . "input {$signature} (Result of $gives or VulkanProblem) {\n$setup  $run$release  $words answer from (list \$result) and (list \$written)\n}.\n";
   }
-  return $text . "core {$words answer in Written \$written} $gives {$read}.\nshell {$signature} $gives {\n$setup  $run$release  $words answer in (list \$written)\n}.\n";
+  return $text . "The {$words answer in Written \$written} $gives {$read}.\nTo {$signature} $gives {\n$setup  $run$release  $words answer in (list \$written)\n}.\n";
 }
 
 # ---- samples: a value of every struct, and C code that compares or writes the same value ----
@@ -919,7 +919,7 @@ for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fie
   my $part = $turn++ % $parts;
   if ($given{$name}) {
     ($counter, @sampled) = (0);
-    $samples[$part] .= "\ncore {given $words} (List of (List of CValue)) {\n  [encoded (" . sample_struct($struct, '(*given)', 0, 1) . ")]\n}.\n"
+    $samples[$part] .= "\nThe {given $words} (List of (List of CValue)) {\n  [encoded (" . sample_struct($struct, '(*given)', 0, 1) . ")]\n}.\n"
       . "input {comparison of $words} (Result of (integer32)) {\n  memory with (given $words) → place.\n  call \"compare_$name\" of (samples) with [place] giving (integer32) → line.\n  free place.\n  succeeded with line\n}.\n";
     $samples_h .= "int compare_$name(const $name *given);\n";
     $samples_c .= "int compare_$name(const $name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  CHECK(' . (($kind // '') eq 'text' ? "!strcmp($place, $value)" : "$place == " . (($kind // '') && $kind ne 'text' ? "($kind)$value" : $value)) . ");\n" } @sampled) . "  return 0;\n}\n";
@@ -928,8 +928,8 @@ for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fie
   if ($gotten{$name}) {
     ($counter, @sampled) = (0);
     my $code = sample_struct($struct, '(*given)', 1, 1);
-    $samples[$part] .= "\ncore {written $words agrees Written \$written} Boolean {\n  ($words in written at 0) equals ($code)\n}.\n"
-      . "shell {check written $words} Boolean {\n  value from (memory of ($words size) bytes) → place.\n  call \"write_$name\" of (samples) with [place].\n  value from (written ($words size) bytes at place) → written.\n  written $words agrees written\n}.\n";
+    $samples[$part] .= "\nThe {written $words agrees Written \$written} Boolean {\n  ($words in written at 0) equals ($code)\n}.\n"
+      . "To {check written $words} Boolean {\n  value from (memory of ($words size) bytes) → place.\n  call \"write_$name\" of (samples) with [place].\n  value from (written ($words size) bytes at place) → written.\n  written $words agrees written\n}.\n";
     $samples_h .= "void write_$name($name *given);\n";
     $samples_c .= "void write_$name($name *given) {\n" . join('', map { my ($place, $value, $kind) = @$_; '  ' . (($kind // '') eq 'text' ? "strcpy($place, $value)" : "$place = " . ($kind ? "($kind)$value" : $value)) . ";\n" } @sampled) . "}\n";
     push @{ $tests[$part] }, "  print (report on \"$name from C\" with (check written $words)).";
@@ -938,9 +938,9 @@ for my $struct (grep { $_->{category} eq 'struct' && @{ $plans{ $_->{name} }{fie
 
 sub sample_program {
   my ($part) = @_;
-  return $header . "# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh\n# builds tests/samples.c as the library that it calls.\nimport \"c\".\nimport \"../memory.espuki\".\nimport \"../problems.espuki\".\nimport \"results\" only [{succeeded with _}].\nimport \"../structs.espuki\".\nimport \"../types.espuki\".\n\ncore {samples} CLibrary {CLibrary [\$name \"samples\", \$headers [\"samples.h\"]]}.\n"
-    . "core {report on U8String \$name with (integer32) \$line} TerminalText {\n  (line equals 0) match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name, \" at line \", U8String of (Integer of line)] separated by \"\")}]\n}.\ncore {report on U8String \$name with Boolean \$agrees} TerminalText {\n  agrees match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name] separated by \"\")}]\n}.\n"
-    . "$samples[$part]\nshell {main} Nothing {\n" . join("\n", @{ $tests[$part] }) . "\n}.\n";
+  return $header . "# Gives a sample of every struct to C code that compares its members, and reads the samples that C code writes. tests/run.sh\n# builds tests/samples.c as the library that it calls.\nimport \"c\".\nimport \"../memory.espuki\".\nimport \"../problems.espuki\".\nimport \"results\" only [{succeeded with _}].\nimport \"../structs.espuki\".\nimport \"../types.espuki\".\n\nThe {samples} CLibrary {CLibrary [\$name \"samples\", \$headers [\"samples.h\"]]}.\n"
+    . "The {report on U8String \$name with (integer32) \$line} TerminalText {\n  (line equals 0) match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name, \" at line \", U8String of (Integer of line)] separated by \"\")}]\n}.\nThe {report on U8String \$name with Boolean \$agrees} TerminalText {\n  agrees match [\$true {TerminalText of ([\"passed \", name] separated by \"\")}, \$false {TerminalText of ([\"FAILED \", name] separated by \"\")}]\n}.\n"
+    . "$samples[$part]\nTo {main} Nothing {\n" . join("\n", @{ $tests[$part] }) . "\n}.\n";
 }
 
 # ---- files ----

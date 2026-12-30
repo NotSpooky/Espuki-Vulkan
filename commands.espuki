@@ -14,7 +14,7 @@ import "structs.espuki".
 
 import "types.espuki".
 
-core {vulkan} CLibrary {CLibrary [$name "vulkan", $headers ["vulkan/vulkan.h"]]}.
+The {vulkan} CLibrary {CLibrary [$name "vulkan", $headers ["vulkan/vulkan.h"]]}.
 
 # The address of a command of an extension, which the driver has and the loader does not.
 input {instance command U8String $command of Instance $instance} (Result of CAddress) {
@@ -26,9 +26,9 @@ input {device command U8String $command of Device $device} (Result of CAddress) 
 }.
 
 # vkCreateInstance
-core {blocks of InstanceCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of InstanceCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create instance answer from VulkanResult $result and Written $answered} (Result of Instance or VulkanProblem) {
+The {create instance answer from VulkanResult $result and Written $answered} (Result of Instance or VulkanProblem) {
   Instance answer "vkCreateInstance" gave result in answered with {
     _ → written.
     Instance of (address in written at 0)
@@ -45,10 +45,10 @@ input {create instance InstanceCreateInfo $createInfo} (Result of Instance or Vu
 }.
 
 # vkDestroyInstance
-shell {destroy instance Instance? $instance} Nothing {call "vkDestroyInstance" of (vulkan) with [instance, null pointer].}.
+To {destroy instance Instance? $instance} Nothing {call "vkDestroyInstance" of (vulkan) with [instance, null pointer].}.
 
 # vkEnumeratePhysicalDevices
-core {
+The {
   enumerate physical devices answer from VulkanResult $result and Written $answered
 } (Result of (List of PhysicalDevice) or VulkanProblem) {
   (List of PhysicalDevice) answer "vkEnumeratePhysicalDevices" gave result in answered with {
@@ -68,9 +68,9 @@ input {enumerate physical devices Instance $instance} (Result of (List of Physic
 }.
 
 # vkGetPhysicalDeviceFeatures
-core {get physical device features answer in Written $written} PhysicalDeviceFeatures {physical device features in written at 0}.
+The {get physical device features answer in Written $written} PhysicalDeviceFeatures {physical device features in written at 0}.
 
-shell {get physical device features PhysicalDevice $physicalDevice} PhysicalDeviceFeatures {
+To {get physical device features PhysicalDevice $physicalDevice} PhysicalDeviceFeatures {
   value from (memory of (NaturalNumber of 220) bytes) → output.
   call "vkGetPhysicalDeviceFeatures" of (vulkan) with [physicalDevice, output].
   value from (written (NaturalNumber of 220) bytes at output) → answered.
@@ -78,9 +78,9 @@ shell {get physical device features PhysicalDevice $physicalDevice} PhysicalDevi
 }.
 
 # vkGetPhysicalDeviceFormatProperties
-core {get physical device format properties answer in Written $written} FormatProperties {format properties in written at 0}.
+The {get physical device format properties answer in Written $written} FormatProperties {format properties in written at 0}.
 
-shell {
+To {
   get physical device format properties PhysicalDevice $physicalDevice format Format $format
 } FormatProperties {
   value from (memory of (NaturalNumber of 12) bytes) → output.
@@ -90,7 +90,7 @@ shell {
 }.
 
 # vkGetPhysicalDeviceImageFormatProperties
-core {
+The {
   get physical device image format properties answer from VulkanResult $result and Written $answered
 } (Result of ImageFormatProperties or VulkanProblem) {
   ImageFormatProperties answer "vkGetPhysicalDeviceImageFormatProperties" gave result in answered with {
@@ -117,9 +117,9 @@ input {
 }.
 
 # vkGetPhysicalDeviceProperties
-core {get physical device properties answer in Written $written} PhysicalDeviceProperties {physical device properties in written at 0}.
+The {get physical device properties answer in Written $written} PhysicalDeviceProperties {physical device properties in written at 0}.
 
-shell {get physical device properties PhysicalDevice $physicalDevice} PhysicalDeviceProperties {
+To {get physical device properties PhysicalDevice $physicalDevice} PhysicalDeviceProperties {
   value from (memory of (NaturalNumber of 824) bytes) → output.
   call "vkGetPhysicalDeviceProperties" of (vulkan) with [physicalDevice, output].
   value from (written (NaturalNumber of 824) bytes at output) → answered.
@@ -127,11 +127,11 @@ shell {get physical device properties PhysicalDevice $physicalDevice} PhysicalDe
 }.
 
 # vkGetPhysicalDeviceQueueFamilyProperties
-core {get physical device queue family properties answer in Written $written} (List of QueueFamilyProperties) {
+The {get physical device queue family properties answer in Written $written} (List of QueueFamilyProperties) {
   (places of (items in written of 24 bytes) items of 24 bytes from 0) map {queue family properties in written at _}
 }.
 
-shell {get physical device queue family properties PhysicalDevice $physicalDevice} (List of QueueFamilyProperties) {
+To {get physical device queue family properties PhysicalDevice $physicalDevice} (List of QueueFamilyProperties) {
   counted list of items of 24 bytes headed (nothing) from {
     _ → slots.
     slots $count → count.
@@ -143,9 +143,9 @@ shell {get physical device queue family properties PhysicalDevice $physicalDevic
 }.
 
 # vkGetPhysicalDeviceMemoryProperties
-core {get physical device memory properties answer in Written $written} PhysicalDeviceMemoryProperties {physical device memory properties in written at 0}.
+The {get physical device memory properties answer in Written $written} PhysicalDeviceMemoryProperties {physical device memory properties in written at 0}.
 
-shell {get physical device memory properties PhysicalDevice $physicalDevice} PhysicalDeviceMemoryProperties {
+To {get physical device memory properties PhysicalDevice $physicalDevice} PhysicalDeviceMemoryProperties {
   value from (memory of (NaturalNumber of 520) bytes) → output.
   call "vkGetPhysicalDeviceMemoryProperties" of (vulkan) with [physicalDevice, output].
   value from (written (NaturalNumber of 520) bytes at output) → answered.
@@ -153,9 +153,9 @@ shell {get physical device memory properties PhysicalDevice $physicalDevice} Phy
 }.
 
 # vkCreateDevice
-core {blocks of DeviceCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DeviceCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create device answer from VulkanResult $result and Written $answered} (Result of Device or VulkanProblem) {
+The {create device answer from VulkanResult $result and Written $answered} (Result of Device or VulkanProblem) {
   Device answer "vkCreateDevice" gave result in answered with {
     _ → written.
     Device of (address in written at 0)
@@ -174,10 +174,10 @@ input {
 }.
 
 # vkDestroyDevice
-shell {destroy device Device? $device} Nothing {call "vkDestroyDevice" of (vulkan) with [device, null pointer].}.
+To {destroy device Device? $device} Nothing {call "vkDestroyDevice" of (vulkan) with [device, null pointer].}.
 
 # vkEnumerateInstanceExtensionProperties
-core {
+The {
   enumerate instance extension properties answer from VulkanResult $result and Written $answered
 } (Result of (List of ExtensionProperties) or VulkanProblem) {
   (List of ExtensionProperties) answer "vkEnumerateInstanceExtensionProperties" gave result in answered with {
@@ -199,7 +199,7 @@ input {enumerate instance extension properties U8String? $layerName} (Result of 
 }.
 
 # vkEnumerateDeviceExtensionProperties
-core {
+The {
   enumerate device extension properties answer from VulkanResult $result and Written $answered
 } (Result of (List of ExtensionProperties) or VulkanProblem) {
   (List of ExtensionProperties) answer "vkEnumerateDeviceExtensionProperties" gave result in answered with {
@@ -223,7 +223,7 @@ input {
 }.
 
 # vkEnumerateInstanceLayerProperties
-core {
+The {
   enumerate instance layer properties answer from VulkanResult $result and Written $answered
 } (Result of (List of LayerProperties) or VulkanProblem) {
   (List of LayerProperties) answer "vkEnumerateInstanceLayerProperties" gave result in answered with {
@@ -243,7 +243,7 @@ input {enumerate instance layer properties} (Result of (List of LayerProperties)
 }.
 
 # vkEnumerateDeviceLayerProperties
-core {
+The {
   enumerate device layer properties answer from VulkanResult $result and Written $answered
 } (Result of (List of LayerProperties) or VulkanProblem) {
   (List of LayerProperties) answer "vkEnumerateDeviceLayerProperties" gave result in answered with {
@@ -263,9 +263,9 @@ input {enumerate device layer properties PhysicalDevice $physicalDevice} (Result
 }.
 
 # vkGetDeviceQueue
-core {get device queue answer in Written $written} DeviceQueue {DeviceQueue of (address in written at 0)}.
+The {get device queue answer in Written $written} DeviceQueue {DeviceQueue of (address in written at 0)}.
 
-shell {
+To {
   get device queue Device $device queue family index (natural32) $queueFamilyIndex queue index (natural32) $queueIndex
 } DeviceQueue {
   value from (memory of (NaturalNumber of 8) bytes) → output.
@@ -275,7 +275,7 @@ shell {
 }.
 
 # vkQueueSubmit
-core {blocks of (List of SubmitInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of SubmitInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
 
 input {
   queue submit DeviceQueue $queue submits (List of SubmitInfo) $submits fence Fence? $fence
@@ -299,9 +299,9 @@ input {device wait idle Device $device} (Result of VulkanResult or VulkanProblem
 }.
 
 # vkAllocateMemory
-core {blocks of MemoryAllocateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of MemoryAllocateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {allocate memory answer from VulkanResult $result and Written $answered} (Result of DeviceMemory or VulkanProblem) {
+The {allocate memory answer from VulkanResult $result and Written $answered} (Result of DeviceMemory or VulkanProblem) {
   DeviceMemory answer "vkAllocateMemory" gave result in answered with {
     _ → written.
     DeviceMemory of (address in written at 0)
@@ -318,10 +318,10 @@ input {allocate memory Device $device allocate info MemoryAllocateInfo $allocate
 }.
 
 # vkFreeMemory
-shell {free memory Device $device memory DeviceMemory? $memory} Nothing {call "vkFreeMemory" of (vulkan) with [device, memory, null pointer].}.
+To {free memory Device $device memory DeviceMemory? $memory} Nothing {call "vkFreeMemory" of (vulkan) with [device, memory, null pointer].}.
 
 # vkMapMemory
-core {map memory answer from VulkanResult $result and Written $answered} (Result of CAddress or VulkanProblem) {
+The {map memory answer from VulkanResult $result and Written $answered} (Result of CAddress or VulkanProblem) {
   CAddress answer "vkMapMemory" gave result in answered with {
     _ → written.
     address in written at 0
@@ -338,10 +338,10 @@ input {
 }.
 
 # vkUnmapMemory
-shell {unmap memory Device $device memory DeviceMemory $memory} Nothing {call "vkUnmapMemory" of (vulkan) with [device, memory].}.
+To {unmap memory Device $device memory DeviceMemory $memory} Nothing {call "vkUnmapMemory" of (vulkan) with [device, memory].}.
 
 # vkFlushMappedMemoryRanges
-core {blocks of (List of MappedMemoryRange) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of MappedMemoryRange) $values} (List of (List of CValue)) {values map {encoded _}}.
 
 input {
   flush mapped memory ranges Device $device memory ranges (List of MappedMemoryRange) $memoryRanges
@@ -363,9 +363,9 @@ input {
 }.
 
 # vkGetDeviceMemoryCommitment
-core {get device memory commitment answer in Written $written} NaturalNumber {natural64 in written at 0}.
+The {get device memory commitment answer in Written $written} NaturalNumber {natural64 in written at 0}.
 
-shell {get device memory commitment Device $device memory DeviceMemory $memory} NaturalNumber {
+To {get device memory commitment Device $device memory DeviceMemory $memory} NaturalNumber {
   value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetDeviceMemoryCommitment" of (vulkan) with [device, memory, output].
   value from (written (NaturalNumber of 8) bytes at output) → answered.
@@ -389,9 +389,9 @@ input {
 }.
 
 # vkGetBufferMemoryRequirements
-core {get buffer memory requirements answer in Written $written} MemoryRequirements {memory requirements in written at 0}.
+The {get buffer memory requirements answer in Written $written} MemoryRequirements {memory requirements in written at 0}.
 
-shell {get buffer memory requirements Device $device buffer Buffer $buffer} MemoryRequirements {
+To {get buffer memory requirements Device $device buffer Buffer $buffer} MemoryRequirements {
   value from (memory of (NaturalNumber of 24) bytes) → output.
   call "vkGetBufferMemoryRequirements" of (vulkan) with [device, buffer, output].
   value from (written (NaturalNumber of 24) bytes at output) → answered.
@@ -399,9 +399,9 @@ shell {get buffer memory requirements Device $device buffer Buffer $buffer} Memo
 }.
 
 # vkGetImageMemoryRequirements
-core {get image memory requirements answer in Written $written} MemoryRequirements {memory requirements in written at 0}.
+The {get image memory requirements answer in Written $written} MemoryRequirements {memory requirements in written at 0}.
 
-shell {get image memory requirements Device $device image Image $image} MemoryRequirements {
+To {get image memory requirements Device $device image Image $image} MemoryRequirements {
   value from (memory of (NaturalNumber of 24) bytes) → output.
   call "vkGetImageMemoryRequirements" of (vulkan) with [device, image, output].
   value from (written (NaturalNumber of 24) bytes at output) → answered.
@@ -409,11 +409,11 @@ shell {get image memory requirements Device $device image Image $image} MemoryRe
 }.
 
 # vkGetImageSparseMemoryRequirements
-core {get image sparse memory requirements answer in Written $written} (List of SparseImageMemoryRequirements) {
+The {get image sparse memory requirements answer in Written $written} (List of SparseImageMemoryRequirements) {
   (places of (items in written of 48 bytes) items of 48 bytes from 0) map {sparse image memory requirements in written at _}
 }.
 
-shell {get image sparse memory requirements Device $device image Image $image} (List of SparseImageMemoryRequirements) {
+To {get image sparse memory requirements Device $device image Image $image} (List of SparseImageMemoryRequirements) {
   counted list of items of 48 bytes headed (nothing) from {
     _ → slots.
     slots $count → count.
@@ -425,11 +425,11 @@ shell {get image sparse memory requirements Device $device image Image $image} (
 }.
 
 # vkGetPhysicalDeviceSparseImageFormatProperties
-core {get physical device sparse image format properties answer in Written $written} (List of SparseImageFormatProperties) {
+The {get physical device sparse image format properties answer in Written $written} (List of SparseImageFormatProperties) {
   (places of (items in written of 20 bytes) items of 20 bytes from 0) map {sparse image format properties in written at _}
 }.
 
-shell {
+To {
   get physical device sparse image format properties PhysicalDevice $physicalDevice format Format $format type ImageType $type samples SampleCountFlag $samples usage (List of ImageUsageFlag) $usage tiling ImageTiling $tiling
 } (List of SparseImageFormatProperties) {
   counted list of items of 20 bytes headed (nothing) from {
@@ -452,7 +452,7 @@ shell {
 }.
 
 # vkQueueBindSparse
-core {blocks of (List of BindSparseInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of BindSparseInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
 
 input {
   queue bind sparse DeviceQueue $queue bind info (List of BindSparseInfo) $bindInfo fence Fence? $fence
@@ -464,9 +464,9 @@ input {
 }.
 
 # vkCreateFence
-core {blocks of FenceCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of FenceCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create fence answer from VulkanResult $result and Written $answered} (Result of Fence or VulkanProblem) {
+The {create fence answer from VulkanResult $result and Written $answered} (Result of Fence or VulkanProblem) {
   Fence answer "vkCreateFence" gave result in answered with {
     _ → written.
     Fence of (address in written at 0)
@@ -483,7 +483,7 @@ input {create fence Device $device create info FenceCreateInfo $createInfo} (Res
 }.
 
 # vkDestroyFence
-shell {destroy fence Device $device fence Fence? $fence} Nothing {call "vkDestroyFence" of (vulkan) with [device, fence, null pointer].}.
+To {destroy fence Device $device fence Fence? $fence} Nothing {call "vkDestroyFence" of (vulkan) with [device, fence, null pointer].}.
 
 # vkResetFences
 input {reset fences Device $device fences (List of Fence) $fences} (Result of VulkanResult or VulkanProblem) {
@@ -506,9 +506,9 @@ input {
 }.
 
 # vkCreateSemaphore
-core {blocks of SemaphoreCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of SemaphoreCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create semaphore answer from VulkanResult $result and Written $answered} (Result of Semaphore or VulkanProblem) {
+The {create semaphore answer from VulkanResult $result and Written $answered} (Result of Semaphore or VulkanProblem) {
   Semaphore answer "vkCreateSemaphore" gave result in answered with {
     _ → written.
     Semaphore of (address in written at 0)
@@ -525,12 +525,12 @@ input {create semaphore Device $device create info SemaphoreCreateInfo $createIn
 }.
 
 # vkDestroySemaphore
-shell {destroy semaphore Device $device semaphore Semaphore? $semaphore} Nothing {call "vkDestroySemaphore" of (vulkan) with [device, semaphore, null pointer].}.
+To {destroy semaphore Device $device semaphore Semaphore? $semaphore} Nothing {call "vkDestroySemaphore" of (vulkan) with [device, semaphore, null pointer].}.
 
 # vkCreateEvent
-core {blocks of EventCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of EventCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create event answer from VulkanResult $result and Written $answered} (Result of Event or VulkanProblem) {
+The {create event answer from VulkanResult $result and Written $answered} (Result of Event or VulkanProblem) {
   Event answer "vkCreateEvent" gave result in answered with {
     _ → written.
     Event of (address in written at 0)
@@ -547,7 +547,7 @@ input {create event Device $device create info EventCreateInfo $createInfo} (Res
 }.
 
 # vkDestroyEvent
-shell {destroy event Device $device event Event? $event} Nothing {call "vkDestroyEvent" of (vulkan) with [device, event, null pointer].}.
+To {destroy event Device $device event Event? $event} Nothing {call "vkDestroyEvent" of (vulkan) with [device, event, null pointer].}.
 
 # vkGetEventStatus
 input {get event status Device $device event Event $event} (Result of VulkanResult or VulkanProblem) {
@@ -568,9 +568,9 @@ input {reset event Device $device event Event $event} (Result of VulkanResult or
 }.
 
 # vkCreateQueryPool
-core {blocks of QueryPoolCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of QueryPoolCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create query pool answer from VulkanResult $result and Written $answered} (Result of QueryPool or VulkanProblem) {
+The {create query pool answer from VulkanResult $result and Written $answered} (Result of QueryPool or VulkanProblem) {
   QueryPool answer "vkCreateQueryPool" gave result in answered with {
     _ → written.
     QueryPool of (address in written at 0)
@@ -587,10 +587,10 @@ input {create query pool Device $device create info QueryPoolCreateInfo $createI
 }.
 
 # vkDestroyQueryPool
-shell {destroy query pool Device $device query pool QueryPool? $queryPool} Nothing {call "vkDestroyQueryPool" of (vulkan) with [device, queryPool, null pointer].}.
+To {destroy query pool Device $device query pool QueryPool? $queryPool} Nothing {call "vkDestroyQueryPool" of (vulkan) with [device, queryPool, null pointer].}.
 
 # vkGetQueryPoolResults
-core {get query pool results answer from VulkanResult $result and Written $answered} (Result of (answer with (List of (natural8))) or VulkanProblem) {
+The {get query pool results answer from VulkanResult $result and Written $answered} (Result of (answer with (List of (natural8))) or VulkanProblem) {
   (answer with (List of (natural8))) answer "vkGetQueryPoolResults" gave result in answered with {
     _ → written.
     (answer with (List of (natural8))) [$result result, $value (written $bytes)]
@@ -616,9 +616,9 @@ input {
 }.
 
 # vkCreateBuffer
-core {blocks of BufferCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of BufferCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create buffer answer from VulkanResult $result and Written $answered} (Result of Buffer or VulkanProblem) {
+The {create buffer answer from VulkanResult $result and Written $answered} (Result of Buffer or VulkanProblem) {
   Buffer answer "vkCreateBuffer" gave result in answered with {
     _ → written.
     Buffer of (address in written at 0)
@@ -635,12 +635,12 @@ input {create buffer Device $device create info BufferCreateInfo $createInfo} (R
 }.
 
 # vkDestroyBuffer
-shell {destroy buffer Device $device buffer Buffer? $buffer} Nothing {call "vkDestroyBuffer" of (vulkan) with [device, buffer, null pointer].}.
+To {destroy buffer Device $device buffer Buffer? $buffer} Nothing {call "vkDestroyBuffer" of (vulkan) with [device, buffer, null pointer].}.
 
 # vkCreateBufferView
-core {blocks of BufferViewCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of BufferViewCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create buffer view answer from VulkanResult $result and Written $answered} (Result of BufferView or VulkanProblem) {
+The {create buffer view answer from VulkanResult $result and Written $answered} (Result of BufferView or VulkanProblem) {
   BufferView answer "vkCreateBufferView" gave result in answered with {
     _ → written.
     BufferView of (address in written at 0)
@@ -657,14 +657,14 @@ input {create buffer view Device $device create info BufferViewCreateInfo $creat
 }.
 
 # vkDestroyBufferView
-shell {destroy buffer view Device $device buffer view BufferView? $bufferView} Nothing {
+To {destroy buffer view Device $device buffer view BufferView? $bufferView} Nothing {
   call "vkDestroyBufferView" of (vulkan) with [device, bufferView, null pointer].
 }.
 
 # vkCreateImage
-core {blocks of ImageCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ImageCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create image answer from VulkanResult $result and Written $answered} (Result of Image or VulkanProblem) {
+The {create image answer from VulkanResult $result and Written $answered} (Result of Image or VulkanProblem) {
   Image answer "vkCreateImage" gave result in answered with {
     _ → written.
     Image of (address in written at 0)
@@ -681,14 +681,14 @@ input {create image Device $device create info ImageCreateInfo $createInfo} (Res
 }.
 
 # vkDestroyImage
-shell {destroy image Device $device image Image? $image} Nothing {call "vkDestroyImage" of (vulkan) with [device, image, null pointer].}.
+To {destroy image Device $device image Image? $image} Nothing {call "vkDestroyImage" of (vulkan) with [device, image, null pointer].}.
 
 # vkGetImageSubresourceLayout
-core {blocks of ImageSubresource $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ImageSubresource $value} (List of (List of CValue)) {[encoded value]}.
 
-core {get image subresource layout answer in Written $written} SubresourceLayout {subresource layout in written at 0}.
+The {get image subresource layout answer in Written $written} SubresourceLayout {subresource layout in written at 0}.
 
-shell {
+To {
   get image subresource layout Device $device image Image $image subresource ImageSubresource $subresource
 } SubresourceLayout {
   memory with (blocks of subresource) → subresourcePlace.
@@ -700,9 +700,9 @@ shell {
 }.
 
 # vkCreateImageView
-core {blocks of ImageViewCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ImageViewCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create image view answer from VulkanResult $result and Written $answered} (Result of ImageView or VulkanProblem) {
+The {create image view answer from VulkanResult $result and Written $answered} (Result of ImageView or VulkanProblem) {
   ImageView answer "vkCreateImageView" gave result in answered with {
     _ → written.
     ImageView of (address in written at 0)
@@ -719,12 +719,12 @@ input {create image view Device $device create info ImageViewCreateInfo $createI
 }.
 
 # vkDestroyImageView
-shell {destroy image view Device $device image view ImageView? $imageView} Nothing {call "vkDestroyImageView" of (vulkan) with [device, imageView, null pointer].}.
+To {destroy image view Device $device image view ImageView? $imageView} Nothing {call "vkDestroyImageView" of (vulkan) with [device, imageView, null pointer].}.
 
 # vkCreateShaderModule
-core {blocks of ShaderModuleCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ShaderModuleCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create shader module answer from VulkanResult $result and Written $answered} (Result of ShaderModule or VulkanProblem) {
+The {create shader module answer from VulkanResult $result and Written $answered} (Result of ShaderModule or VulkanProblem) {
   ShaderModule answer "vkCreateShaderModule" gave result in answered with {
     _ → written.
     ShaderModule of (address in written at 0)
@@ -743,14 +743,14 @@ input {
 }.
 
 # vkDestroyShaderModule
-shell {destroy shader module Device $device shader module ShaderModule? $shaderModule} Nothing {
+To {destroy shader module Device $device shader module ShaderModule? $shaderModule} Nothing {
   call "vkDestroyShaderModule" of (vulkan) with [device, shaderModule, null pointer].
 }.
 
 # vkCreatePipelineCache
-core {blocks of PipelineCacheCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PipelineCacheCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create pipeline cache answer from VulkanResult $result and Written $answered} (Result of PipelineCache or VulkanProblem) {
+The {create pipeline cache answer from VulkanResult $result and Written $answered} (Result of PipelineCache or VulkanProblem) {
   PipelineCache answer "vkCreatePipelineCache" gave result in answered with {
     _ → written.
     PipelineCache of (address in written at 0)
@@ -769,14 +769,14 @@ input {
 }.
 
 # vkDestroyPipelineCache
-shell {
+To {
   destroy pipeline cache Device $device pipeline cache PipelineCache? $pipelineCache
 } Nothing {
   call "vkDestroyPipelineCache" of (vulkan) with [device, pipelineCache, null pointer].
 }.
 
 # vkGetPipelineCacheData
-core {get pipeline cache data answer from VulkanResult $result and Written $answered} (Result of (List of (natural8)) or VulkanProblem) {
+The {get pipeline cache data answer from VulkanResult $result and Written $answered} (Result of (List of (natural8)) or VulkanProblem) {
   (List of (natural8)) answer "vkGetPipelineCacheData" gave result in answered with {
     _ → written.
     written $bytes
@@ -804,9 +804,9 @@ input {
 }.
 
 # vkCreateGraphicsPipelines
-core {blocks of (List of GraphicsPipelineCreateInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of GraphicsPipelineCreateInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-core {
+The {
   create graphics pipelines answer from VulkanResult $result and Written $answered
 } (Result of (answer with (List of Pipeline?)) or VulkanProblem) {
   (answer with (List of Pipeline?)) answer "vkCreateGraphicsPipelines" gave result in answered with {
@@ -837,9 +837,9 @@ input {
 }.
 
 # vkCreateComputePipelines
-core {blocks of (List of ComputePipelineCreateInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ComputePipelineCreateInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-core {
+The {
   create compute pipelines answer from VulkanResult $result and Written $answered
 } (Result of (answer with (List of Pipeline?)) or VulkanProblem) {
   (answer with (List of Pipeline?)) answer "vkCreateComputePipelines" gave result in answered with {
@@ -870,12 +870,12 @@ input {
 }.
 
 # vkDestroyPipeline
-shell {destroy pipeline Device $device pipeline Pipeline? $pipeline} Nothing {call "vkDestroyPipeline" of (vulkan) with [device, pipeline, null pointer].}.
+To {destroy pipeline Device $device pipeline Pipeline? $pipeline} Nothing {call "vkDestroyPipeline" of (vulkan) with [device, pipeline, null pointer].}.
 
 # vkCreatePipelineLayout
-core {blocks of PipelineLayoutCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PipelineLayoutCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create pipeline layout answer from VulkanResult $result and Written $answered} (Result of PipelineLayout or VulkanProblem) {
+The {create pipeline layout answer from VulkanResult $result and Written $answered} (Result of PipelineLayout or VulkanProblem) {
   PipelineLayout answer "vkCreatePipelineLayout" gave result in answered with {
     _ → written.
     PipelineLayout of (address in written at 0)
@@ -894,16 +894,16 @@ input {
 }.
 
 # vkDestroyPipelineLayout
-shell {
+To {
   destroy pipeline layout Device $device pipeline layout PipelineLayout? $pipelineLayout
 } Nothing {
   call "vkDestroyPipelineLayout" of (vulkan) with [device, pipelineLayout, null pointer].
 }.
 
 # vkCreateSampler
-core {blocks of SamplerCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of SamplerCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create sampler answer from VulkanResult $result and Written $answered} (Result of Sampler or VulkanProblem) {
+The {create sampler answer from VulkanResult $result and Written $answered} (Result of Sampler or VulkanProblem) {
   Sampler answer "vkCreateSampler" gave result in answered with {
     _ → written.
     Sampler of (address in written at 0)
@@ -920,12 +920,12 @@ input {create sampler Device $device create info SamplerCreateInfo $createInfo} 
 }.
 
 # vkDestroySampler
-shell {destroy sampler Device $device sampler Sampler? $sampler} Nothing {call "vkDestroySampler" of (vulkan) with [device, sampler, null pointer].}.
+To {destroy sampler Device $device sampler Sampler? $sampler} Nothing {call "vkDestroySampler" of (vulkan) with [device, sampler, null pointer].}.
 
 # vkCreateDescriptorSetLayout
-core {blocks of DescriptorSetLayoutCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DescriptorSetLayoutCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {
+The {
   create descriptor set layout answer from VulkanResult $result and Written $answered
 } (Result of DescriptorSetLayout or VulkanProblem) {
   DescriptorSetLayout answer "vkCreateDescriptorSetLayout" gave result in answered with {
@@ -946,16 +946,16 @@ input {
 }.
 
 # vkDestroyDescriptorSetLayout
-shell {
+To {
   destroy descriptor set layout Device $device descriptor set layout DescriptorSetLayout? $descriptorSetLayout
 } Nothing {
   call "vkDestroyDescriptorSetLayout" of (vulkan) with [device, descriptorSetLayout, null pointer].
 }.
 
 # vkCreateDescriptorPool
-core {blocks of DescriptorPoolCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DescriptorPoolCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create descriptor pool answer from VulkanResult $result and Written $answered} (Result of DescriptorPool or VulkanProblem) {
+The {create descriptor pool answer from VulkanResult $result and Written $answered} (Result of DescriptorPool or VulkanProblem) {
   DescriptorPool answer "vkCreateDescriptorPool" gave result in answered with {
     _ → written.
     DescriptorPool of (address in written at 0)
@@ -974,7 +974,7 @@ input {
 }.
 
 # vkDestroyDescriptorPool
-shell {
+To {
   destroy descriptor pool Device $device descriptor pool DescriptorPool? $descriptorPool
 } Nothing {
   call "vkDestroyDescriptorPool" of (vulkan) with [device, descriptorPool, null pointer].
@@ -989,9 +989,9 @@ input {
 }.
 
 # vkAllocateDescriptorSets
-core {blocks of DescriptorSetAllocateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DescriptorSetAllocateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {
+The {
   allocate descriptor sets answer from VulkanResult $result and Written $answered
 } (Result of (List of DescriptorSet) or VulkanProblem) {
   (List of DescriptorSet) answer "vkAllocateDescriptorSets" gave result in answered with {
@@ -1020,11 +1020,11 @@ input {
 }.
 
 # vkUpdateDescriptorSets
-core {blocks of (List of WriteDescriptorSet) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of WriteDescriptorSet) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-core {blocks of (List of CopyDescriptorSet) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of CopyDescriptorSet) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   update descriptor sets Device $device descriptor writes (List of WriteDescriptorSet) $descriptorWrites descriptor copies (List of CopyDescriptorSet) $descriptorCopies
 } Nothing {
   memory with (blocks of descriptorWrites) → descriptorWritesPlace.
@@ -1041,9 +1041,9 @@ shell {
 }.
 
 # vkCreateFramebuffer
-core {blocks of FramebufferCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of FramebufferCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create framebuffer answer from VulkanResult $result and Written $answered} (Result of Framebuffer or VulkanProblem) {
+The {create framebuffer answer from VulkanResult $result and Written $answered} (Result of Framebuffer or VulkanProblem) {
   Framebuffer answer "vkCreateFramebuffer" gave result in answered with {
     _ → written.
     Framebuffer of (address in written at 0)
@@ -1062,14 +1062,14 @@ input {
 }.
 
 # vkDestroyFramebuffer
-shell {destroy framebuffer Device $device framebuffer Framebuffer? $framebuffer} Nothing {
+To {destroy framebuffer Device $device framebuffer Framebuffer? $framebuffer} Nothing {
   call "vkDestroyFramebuffer" of (vulkan) with [device, framebuffer, null pointer].
 }.
 
 # vkCreateRenderPass
-core {blocks of RenderPassCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of RenderPassCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create render pass answer from VulkanResult $result and Written $answered} (Result of RenderPass or VulkanProblem) {
+The {create render pass answer from VulkanResult $result and Written $answered} (Result of RenderPass or VulkanProblem) {
   RenderPass answer "vkCreateRenderPass" gave result in answered with {
     _ → written.
     RenderPass of (address in written at 0)
@@ -1086,14 +1086,14 @@ input {create render pass Device $device create info RenderPassCreateInfo $creat
 }.
 
 # vkDestroyRenderPass
-shell {destroy render pass Device $device render pass RenderPass? $renderPass} Nothing {
+To {destroy render pass Device $device render pass RenderPass? $renderPass} Nothing {
   call "vkDestroyRenderPass" of (vulkan) with [device, renderPass, null pointer].
 }.
 
 # vkGetRenderAreaGranularity
-core {get render area granularity answer in Written $written} Extent2D {extent2 d in written at 0}.
+The {get render area granularity answer in Written $written} Extent2D {extent2 d in written at 0}.
 
-shell {get render area granularity Device $device render pass RenderPass $renderPass} Extent2D {
+To {get render area granularity Device $device render pass RenderPass $renderPass} Extent2D {
   value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetRenderAreaGranularity" of (vulkan) with [device, renderPass, output].
   value from (written (NaturalNumber of 8) bytes at output) → answered.
@@ -1101,9 +1101,9 @@ shell {get render area granularity Device $device render pass RenderPass $render
 }.
 
 # vkCreateCommandPool
-core {blocks of CommandPoolCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of CommandPoolCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create command pool answer from VulkanResult $result and Written $answered} (Result of CommandPool or VulkanProblem) {
+The {create command pool answer from VulkanResult $result and Written $answered} (Result of CommandPool or VulkanProblem) {
   CommandPool answer "vkCreateCommandPool" gave result in answered with {
     _ → written.
     CommandPool of (address in written at 0)
@@ -1122,7 +1122,7 @@ input {
 }.
 
 # vkDestroyCommandPool
-shell {destroy command pool Device $device command pool CommandPool? $commandPool} Nothing {
+To {destroy command pool Device $device command pool CommandPool? $commandPool} Nothing {
   call "vkDestroyCommandPool" of (vulkan) with [device, commandPool, null pointer].
 }.
 
@@ -1135,9 +1135,9 @@ input {
 }.
 
 # vkAllocateCommandBuffers
-core {blocks of CommandBufferAllocateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of CommandBufferAllocateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {
+The {
   allocate command buffers answer from VulkanResult $result and Written $answered
 } (Result of (List of CommandBuffer) or VulkanProblem) {
   (List of CommandBuffer) answer "vkAllocateCommandBuffers" gave result in answered with {
@@ -1158,14 +1158,14 @@ input {
 }.
 
 # vkFreeCommandBuffers
-shell {
+To {
   free command buffers Device $device command pool CommandPool $commandPool command buffers (List of CommandBuffer) $commandBuffers
 } Nothing {
   call "vkFreeCommandBuffers" of (vulkan) with [device, commandPool, count of commandBuffers, commandBuffers].
 }.
 
 # vkBeginCommandBuffer
-core {blocks of CommandBufferBeginInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of CommandBufferBeginInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {
   begin command buffer CommandBuffer $commandBuffer begin info CommandBufferBeginInfo $beginInfo
@@ -1191,16 +1191,16 @@ input {
 }.
 
 # vkCmdBindPipeline
-shell {
+To {
   cmd bind pipeline CommandBuffer $commandBuffer pipeline bind point PipelineBindPoint $pipelineBindPoint pipeline Pipeline $pipeline
 } Nothing {
   call "vkCmdBindPipeline" of (vulkan) with [commandBuffer, pipelineBindPoint, pipeline].
 }.
 
 # vkCmdSetViewport
-core {blocks of (List of Viewport) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of Viewport) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd set viewport CommandBuffer $commandBuffer first viewport (natural32) $firstViewport viewports (List of Viewport) $viewports
 } Nothing {
   memory with (blocks of viewports) → viewportsPlace.
@@ -1209,9 +1209,9 @@ shell {
 }.
 
 # vkCmdSetScissor
-core {blocks of (List of Rect2D) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of Rect2D) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd set scissor CommandBuffer $commandBuffer first scissor (natural32) $firstScissor scissors (List of Rect2D) $scissors
 } Nothing {
   memory with (blocks of scissors) → scissorsPlace.
@@ -1220,10 +1220,10 @@ shell {
 }.
 
 # vkCmdSetLineWidth
-shell {cmd set line width CommandBuffer $commandBuffer line width Float64 $lineWidth} Nothing {call "vkCmdSetLineWidth" of (vulkan) with [commandBuffer, single lineWidth].}.
+To {cmd set line width CommandBuffer $commandBuffer line width Float64 $lineWidth} Nothing {call "vkCmdSetLineWidth" of (vulkan) with [commandBuffer, single lineWidth].}.
 
 # vkCmdSetDepthBias
-shell {
+To {
   cmd set depth bias CommandBuffer $commandBuffer depth bias constant factor Float64 $depthBiasConstantFactor depth bias clamp Float64 $depthBiasClamp depth bias slope factor Float64 $depthBiasSlopeFactor
 } Nothing {
   call "vkCmdSetDepthBias" of (vulkan) with [
@@ -1235,42 +1235,42 @@ shell {
 }.
 
 # vkCmdSetBlendConstants
-shell {
+To {
   cmd set blend constants CommandBuffer $commandBuffer blend constants (List of Float64) $blendConstants
 } Nothing {
   call "vkCmdSetBlendConstants" of (vulkan) with [commandBuffer, 4 singles blendConstants].
 }.
 
 # vkCmdSetDepthBounds
-shell {
+To {
   cmd set depth bounds CommandBuffer $commandBuffer min depth bounds Float64 $minDepthBounds max depth bounds Float64 $maxDepthBounds
 } Nothing {
   call "vkCmdSetDepthBounds" of (vulkan) with [commandBuffer, single minDepthBounds, single maxDepthBounds].
 }.
 
 # vkCmdSetStencilCompareMask
-shell {
+To {
   cmd set stencil compare mask CommandBuffer $commandBuffer face mask (List of StencilFaceFlag) $faceMask compare mask (natural32) $compareMask
 } Nothing {
   call "vkCmdSetStencilCompareMask" of (vulkan) with [commandBuffer, combination of faceMask, compareMask].
 }.
 
 # vkCmdSetStencilWriteMask
-shell {
+To {
   cmd set stencil write mask CommandBuffer $commandBuffer face mask (List of StencilFaceFlag) $faceMask write mask (natural32) $writeMask
 } Nothing {
   call "vkCmdSetStencilWriteMask" of (vulkan) with [commandBuffer, combination of faceMask, writeMask].
 }.
 
 # vkCmdSetStencilReference
-shell {
+To {
   cmd set stencil reference CommandBuffer $commandBuffer face mask (List of StencilFaceFlag) $faceMask reference (natural32) $reference
 } Nothing {
   call "vkCmdSetStencilReference" of (vulkan) with [commandBuffer, combination of faceMask, reference].
 }.
 
 # vkCmdBindDescriptorSets
-shell {
+To {
   cmd bind descriptor sets CommandBuffer $commandBuffer pipeline bind point PipelineBindPoint $pipelineBindPoint layout PipelineLayout $layout first set (natural32) $firstSet descriptor sets (List of DescriptorSet) $descriptorSets dynamic offsets (List of (natural32)) $dynamicOffsets
 } Nothing {
   call "vkCmdBindDescriptorSets" of (vulkan) with [
@@ -1286,14 +1286,14 @@ shell {
 }.
 
 # vkCmdBindIndexBuffer
-shell {
+To {
   cmd bind index buffer CommandBuffer $commandBuffer buffer Buffer? $buffer offset NaturalNumber $offset index type IndexType $indexType
 } Nothing {
   call "vkCmdBindIndexBuffer" of (vulkan) with [commandBuffer, buffer, offset, indexType].
 }.
 
 # vkCmdBindVertexBuffers
-shell {
+To {
   cmd bind vertex buffers CommandBuffer $commandBuffer first binding (natural32) $firstBinding buffers (List of Buffer) $buffers offsets (List of NaturalNumber) $offsets
 } Nothing {
   call "vkCmdBindVertexBuffers" of (vulkan) with [
@@ -1306,14 +1306,14 @@ shell {
 }.
 
 # vkCmdDraw
-shell {
+To {
   cmd draw CommandBuffer $commandBuffer vertex count (natural32) $vertexCount instance count (natural32) $instanceCount first vertex (natural32) $firstVertex first instance (natural32) $firstInstance
 } Nothing {
   call "vkCmdDraw" of (vulkan) with [commandBuffer, vertexCount, instanceCount, firstVertex, firstInstance].
 }.
 
 # vkCmdDrawIndexed
-shell {
+To {
   cmd draw indexed CommandBuffer $commandBuffer index count (natural32) $indexCount instance count (natural32) $instanceCount first index (natural32) $firstIndex vertex offset (integer32) $vertexOffset first instance (natural32) $firstInstance
 } Nothing {
   call "vkCmdDrawIndexed" of (vulkan) with [
@@ -1327,35 +1327,35 @@ shell {
 }.
 
 # vkCmdDrawIndirect
-shell {
+To {
   cmd draw indirect CommandBuffer $commandBuffer buffer Buffer $buffer offset NaturalNumber $offset draw count (natural32) $drawCount stride (natural32) $stride
 } Nothing {
   call "vkCmdDrawIndirect" of (vulkan) with [commandBuffer, buffer, offset, drawCount, stride].
 }.
 
 # vkCmdDrawIndexedIndirect
-shell {
+To {
   cmd draw indexed indirect CommandBuffer $commandBuffer buffer Buffer $buffer offset NaturalNumber $offset draw count (natural32) $drawCount stride (natural32) $stride
 } Nothing {
   call "vkCmdDrawIndexedIndirect" of (vulkan) with [commandBuffer, buffer, offset, drawCount, stride].
 }.
 
 # vkCmdDispatch
-shell {
+To {
   cmd dispatch CommandBuffer $commandBuffer group count x (natural32) $groupCountX group count y (natural32) $groupCountY group count z (natural32) $groupCountZ
 } Nothing {
   call "vkCmdDispatch" of (vulkan) with [commandBuffer, groupCountX, groupCountY, groupCountZ].
 }.
 
 # vkCmdDispatchIndirect
-shell {
+To {
   cmd dispatch indirect CommandBuffer $commandBuffer buffer Buffer $buffer offset NaturalNumber $offset
 } Nothing {call "vkCmdDispatchIndirect" of (vulkan) with [commandBuffer, buffer, offset].}.
 
 # vkCmdCopyBuffer
-core {blocks of (List of BufferCopy) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of BufferCopy) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd copy buffer CommandBuffer $commandBuffer src buffer Buffer $srcBuffer dst buffer Buffer $dstBuffer regions (List of BufferCopy) $regions
 } Nothing {
   memory with (blocks of regions) → regionsPlace.
@@ -1364,9 +1364,9 @@ shell {
 }.
 
 # vkCmdCopyImage
-core {blocks of (List of ImageCopy) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ImageCopy) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd copy image CommandBuffer $commandBuffer src image Image $srcImage src image layout ImageLayout $srcImageLayout dst image Image $dstImage dst image layout ImageLayout $dstImageLayout regions (List of ImageCopy) $regions
 } Nothing {
   memory with (blocks of regions) → regionsPlace.
@@ -1383,9 +1383,9 @@ shell {
 }.
 
 # vkCmdBlitImage
-core {blocks of (List of ImageBlit) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ImageBlit) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd blit image CommandBuffer $commandBuffer src image Image $srcImage src image layout ImageLayout $srcImageLayout dst image Image $dstImage dst image layout ImageLayout $dstImageLayout regions (List of ImageBlit) $regions filter Filter $filter
 } Nothing {
   memory with (blocks of regions) → regionsPlace.
@@ -1403,9 +1403,9 @@ shell {
 }.
 
 # vkCmdCopyBufferToImage
-core {blocks of (List of BufferImageCopy) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of BufferImageCopy) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd copy buffer to image CommandBuffer $commandBuffer src buffer Buffer $srcBuffer dst image Image $dstImage dst image layout ImageLayout $dstImageLayout regions (List of BufferImageCopy) $regions
 } Nothing {
   memory with (blocks of regions) → regionsPlace.
@@ -1421,7 +1421,7 @@ shell {
 }.
 
 # vkCmdCopyImageToBuffer
-shell {
+To {
   cmd copy image to buffer CommandBuffer $commandBuffer src image Image $srcImage src image layout ImageLayout $srcImageLayout dst buffer Buffer $dstBuffer regions (List of BufferImageCopy) $regions
 } Nothing {
   memory with (blocks of regions) → regionsPlace.
@@ -1437,25 +1437,25 @@ shell {
 }.
 
 # vkCmdUpdateBuffer
-shell {
+To {
   cmd update buffer CommandBuffer $commandBuffer dst buffer Buffer $dstBuffer dst offset NaturalNumber $dstOffset data (List of (natural8)) $data
 } Nothing {
   call "vkCmdUpdateBuffer" of (vulkan) with [commandBuffer, dstBuffer, dstOffset, size of data, data].
 }.
 
 # vkCmdFillBuffer
-shell {
+To {
   cmd fill buffer CommandBuffer $commandBuffer dst buffer Buffer $dstBuffer dst offset NaturalNumber $dstOffset size NaturalNumber $size data (natural32) $data
 } Nothing {
   call "vkCmdFillBuffer" of (vulkan) with [commandBuffer, dstBuffer, dstOffset, size, data].
 }.
 
 # vkCmdClearColorImage
-core {blocks of ClearColorValue? $value} (List of (List of CValue)) {value match [$none {[]}, $some {[encoded _]}]}.
+The {blocks of ClearColorValue? $value} (List of (List of CValue)) {value match [$none {[]}, $some {[encoded _]}]}.
 
-core {blocks of (List of ImageSubresourceRange) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ImageSubresourceRange) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd clear color image CommandBuffer $commandBuffer image Image $image image layout ImageLayout $imageLayout color ClearColorValue? $color ranges (List of ImageSubresourceRange) $ranges
 } Nothing {
   memory with (blocks of color) → colorPlace.
@@ -1466,9 +1466,9 @@ shell {
 }.
 
 # vkCmdClearDepthStencilImage
-core {blocks of ClearDepthStencilValue $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ClearDepthStencilValue $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd clear depth stencil image CommandBuffer $commandBuffer image Image $image image layout ImageLayout $imageLayout depth stencil ClearDepthStencilValue $depthStencil ranges (List of ImageSubresourceRange) $ranges
 } Nothing {
   memory with (blocks of depthStencil) → depthStencilPlace.
@@ -1486,11 +1486,11 @@ shell {
 }.
 
 # vkCmdClearAttachments
-core {blocks of (List of ClearAttachment) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ClearAttachment) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-core {blocks of (List of ClearRect) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ClearRect) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd clear attachments CommandBuffer $commandBuffer attachments (List of ClearAttachment) $attachments rects (List of ClearRect) $rects
 } Nothing {
   memory with (blocks of attachments) → attachmentsPlace.
@@ -1507,9 +1507,9 @@ shell {
 }.
 
 # vkCmdResolveImage
-core {blocks of (List of ImageResolve) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ImageResolve) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd resolve image CommandBuffer $commandBuffer src image Image $srcImage src image layout ImageLayout $srcImageLayout dst image Image $dstImage dst image layout ImageLayout $dstImageLayout regions (List of ImageResolve) $regions
 } Nothing {
   memory with (blocks of regions) → regionsPlace.
@@ -1526,27 +1526,27 @@ shell {
 }.
 
 # vkCmdSetEvent
-shell {
+To {
   cmd set event CommandBuffer $commandBuffer event Event $event stage mask (List of PipelineStageFlag) $stageMask
 } Nothing {
   call "vkCmdSetEvent" of (vulkan) with [commandBuffer, event, combination of stageMask].
 }.
 
 # vkCmdResetEvent
-shell {
+To {
   cmd reset event CommandBuffer $commandBuffer event Event $event stage mask (List of PipelineStageFlag) $stageMask
 } Nothing {
   call "vkCmdResetEvent" of (vulkan) with [commandBuffer, event, combination of stageMask].
 }.
 
 # vkCmdWaitEvents
-core {blocks of (List of MemoryBarrier) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of MemoryBarrier) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-core {blocks of (List of BufferMemoryBarrier) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of BufferMemoryBarrier) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-core {blocks of (List of ImageMemoryBarrier) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of ImageMemoryBarrier) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd wait events CommandBuffer $commandBuffer events (List of Event) $events src stage mask (List of PipelineStageFlag) $srcStageMask dst stage mask (List of PipelineStageFlag) $dstStageMask memory barriers (List of MemoryBarrier) $memoryBarriers buffer memory barriers (List of BufferMemoryBarrier) $bufferMemoryBarriers image memory barriers (List of ImageMemoryBarrier) $imageMemoryBarriers
 } Nothing {
   memory with (blocks of memoryBarriers) → memoryBarriersPlace.
@@ -1571,7 +1571,7 @@ shell {
 }.
 
 # vkCmdPipelineBarrier
-shell {
+To {
   cmd pipeline barrier CommandBuffer $commandBuffer src stage mask (List of PipelineStageFlag) $srcStageMask dst stage mask (List of PipelineStageFlag) $dstStageMask dependency flags (List of DependencyFlag) $dependencyFlags memory barriers (List of MemoryBarrier) $memoryBarriers buffer memory barriers (List of BufferMemoryBarrier) $bufferMemoryBarriers image memory barriers (List of ImageMemoryBarrier) $imageMemoryBarriers
 } Nothing {
   memory with (blocks of memoryBarriers) → memoryBarriersPlace.
@@ -1595,33 +1595,33 @@ shell {
 }.
 
 # vkCmdBeginQuery
-shell {
+To {
   cmd begin query CommandBuffer $commandBuffer query pool QueryPool $queryPool query (natural32) $query flags (List of QueryControlFlag) $flags
 } Nothing {
   call "vkCmdBeginQuery" of (vulkan) with [commandBuffer, queryPool, query, combination of flags].
 }.
 
 # vkCmdEndQuery
-shell {
+To {
   cmd end query CommandBuffer $commandBuffer query pool QueryPool $queryPool query (natural32) $query
 } Nothing {call "vkCmdEndQuery" of (vulkan) with [commandBuffer, queryPool, query].}.
 
 # vkCmdResetQueryPool
-shell {
+To {
   cmd reset query pool CommandBuffer $commandBuffer query pool QueryPool $queryPool first query (natural32) $firstQuery query count (natural32) $queryCount
 } Nothing {
   call "vkCmdResetQueryPool" of (vulkan) with [commandBuffer, queryPool, firstQuery, queryCount].
 }.
 
 # vkCmdWriteTimestamp
-shell {
+To {
   cmd write timestamp CommandBuffer $commandBuffer pipeline stage PipelineStageFlag $pipelineStage query pool QueryPool $queryPool query (natural32) $query
 } Nothing {
   call "vkCmdWriteTimestamp" of (vulkan) with [commandBuffer, pipelineStage, queryPool, query].
 }.
 
 # vkCmdCopyQueryPoolResults
-shell {
+To {
   cmd copy query pool results CommandBuffer $commandBuffer query pool QueryPool $queryPool first query (natural32) $firstQuery query count (natural32) $queryCount dst buffer Buffer $dstBuffer dst offset NaturalNumber $dstOffset stride NaturalNumber $stride flags (List of QueryResultFlag) $flags
 } Nothing {
   call "vkCmdCopyQueryPoolResults" of (vulkan) with [
@@ -1637,7 +1637,7 @@ shell {
 }.
 
 # vkCmdPushConstants
-shell {
+To {
   cmd push constants CommandBuffer $commandBuffer layout PipelineLayout $layout stage flags (List of ShaderStageFlag) $stageFlags offset (natural32) $offset values (List of (natural8)) $values
 } Nothing {
   call "vkCmdPushConstants" of (vulkan) with [
@@ -1651,9 +1651,9 @@ shell {
 }.
 
 # vkCmdBeginRenderPass
-core {blocks of RenderPassBeginInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of RenderPassBeginInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd begin render pass CommandBuffer $commandBuffer render pass begin RenderPassBeginInfo $renderPassBegin contents SubpassContents $contents
 } Nothing {
   memory with (blocks of renderPassBegin) → renderPassBeginPlace.
@@ -1662,22 +1662,22 @@ shell {
 }.
 
 # vkCmdNextSubpass
-shell {
+To {
   cmd next subpass CommandBuffer $commandBuffer contents SubpassContents $contents
 } Nothing {call "vkCmdNextSubpass" of (vulkan) with [commandBuffer, contents].}.
 
 # vkCmdEndRenderPass
-shell {cmd end render pass CommandBuffer $commandBuffer} Nothing {call "vkCmdEndRenderPass" of (vulkan) with [commandBuffer].}.
+To {cmd end render pass CommandBuffer $commandBuffer} Nothing {call "vkCmdEndRenderPass" of (vulkan) with [commandBuffer].}.
 
 # vkCmdExecuteCommands
-shell {
+To {
   cmd execute commands CommandBuffer $commandBuffer command buffers (List of CommandBuffer) $commandBuffers
 } Nothing {
   call "vkCmdExecuteCommands" of (vulkan) with [commandBuffer, count of commandBuffers, commandBuffers].
 }.
 
 # vkEnumerateInstanceVersion
-core {
+The {
   enumerate instance version answer from VulkanResult $result and Written $answered
 } (Result of (natural32) or VulkanProblem) {
   (natural32) answer "vkEnumerateInstanceVersion" gave result in answered with {
@@ -1694,7 +1694,7 @@ input {enumerate instance version} (Result of (natural32) or VulkanProblem) {
 }.
 
 # vkBindBufferMemory2
-core {blocks of (List of BindBufferMemoryInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of BindBufferMemoryInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
 
 input {
   bind buffer memory2 Device $device bind infos (List of BindBufferMemoryInfo) $bindInfos
@@ -1706,7 +1706,7 @@ input {
 }.
 
 # vkBindImageMemory2
-core {blocks of (List of BindImageMemoryInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of BindImageMemoryInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
 
 input {
   bind image memory2 Device $device bind infos (List of BindImageMemoryInfo) $bindInfos
@@ -1718,9 +1718,9 @@ input {
 }.
 
 # vkGetDeviceGroupPeerMemoryFeatures
-core {get device group peer memory features answer in Written $written} (List of PeerMemoryFeatureFlag) {(natural32 flags in written at 0) map {PeerMemoryFeatureFlag of _}}.
+The {get device group peer memory features answer in Written $written} (List of PeerMemoryFeatureFlag) {(natural32 flags in written at 0) map {PeerMemoryFeatureFlag of _}}.
 
-shell {
+To {
   get device group peer memory features Device $device heap index (natural32) $heapIndex local device index (natural32) $localDeviceIndex remote device index (natural32) $remoteDeviceIndex
 } (List of PeerMemoryFeatureFlag) {
   value from (memory of (NaturalNumber of 4) bytes) → output.
@@ -1730,12 +1730,12 @@ shell {
 }.
 
 # vkCmdSetDeviceMask
-shell {
+To {
   cmd set device mask CommandBuffer $commandBuffer device mask (natural32) $deviceMask
 } Nothing {call "vkCmdSetDeviceMask" of (vulkan) with [commandBuffer, deviceMask].}.
 
 # vkCmdDispatchBase
-shell {
+To {
   cmd dispatch base CommandBuffer $commandBuffer base group x (natural32) $baseGroupX base group y (natural32) $baseGroupY base group z (natural32) $baseGroupZ group count x (natural32) $groupCountX group count y (natural32) $groupCountY group count z (natural32) $groupCountZ
 } Nothing {
   call "vkCmdDispatchBase" of (vulkan) with [
@@ -1750,7 +1750,7 @@ shell {
 }.
 
 # vkEnumeratePhysicalDeviceGroups
-core {
+The {
   enumerate physical device groups answer from VulkanResult $result and Written $answered
 } (Result of (List of PhysicalDeviceGroupProperties) or VulkanProblem) {
   (List of PhysicalDeviceGroupProperties) answer "vkEnumeratePhysicalDeviceGroups" gave result in answered with {
@@ -1770,14 +1770,14 @@ input {enumerate physical device groups Instance $instance} (Result of (List of 
 }.
 
 # vkGetImageMemoryRequirements2
-core {blocks of ImageMemoryRequirementsInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ImageMemoryRequirementsInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-core {memory requirements2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
+The {memory requirements2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
   [OutputBlock [$type (structure type memory requirements2), $size 40, $place 0]] followed by (extensions map {OutputBlock [$type _, $size (memory requirements2 extension size _), $place 0]}); placed blocks _
 }.
 
 # The struct with the extensions that the program asked for, which are in the blocks after its own.
-core {
+The {
   memory requirements2 in Written $written with extensions in (List of OutputBlock) $blocks
 } MemoryRequirements2 {
   (memory requirements2 in written at 0) with [
@@ -1785,7 +1785,7 @@ core {
   ]
 }.
 
-shell {
+To {
   get image memory requirements2 Device $device info ImageMemoryRequirementsInfo2 $info with extensions (List of StructureType) $extensions
 } MemoryRequirements2 {
   memory with (blocks of info) → infoPlace.
@@ -1800,9 +1800,9 @@ shell {
 }.
 
 # vkGetBufferMemoryRequirements2
-core {blocks of BufferMemoryRequirementsInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of BufferMemoryRequirementsInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   get buffer memory requirements2 Device $device info BufferMemoryRequirementsInfo2 $info with extensions (List of StructureType) $extensions
 } MemoryRequirements2 {
   memory with (blocks of info) → infoPlace.
@@ -1817,13 +1817,13 @@ shell {
 }.
 
 # vkGetImageSparseMemoryRequirements2
-core {blocks of ImageSparseMemoryRequirementsInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ImageSparseMemoryRequirementsInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-core {get image sparse memory requirements2 answer in Written $written} (List of SparseImageMemoryRequirements2) {
+The {get image sparse memory requirements2 answer in Written $written} (List of SparseImageMemoryRequirements2) {
   (places of (items in written of 64 bytes) items of 64 bytes from 0) map {sparse image memory requirements2 in written at _}
 }.
 
-shell {
+To {
   get image sparse memory requirements2 Device $device info ImageSparseMemoryRequirementsInfo2 $info
 } (List of SparseImageMemoryRequirements2) {
   memory with (blocks of info) → infoPlace.
@@ -1839,7 +1839,7 @@ shell {
 }.
 
 # vkGetPhysicalDeviceFeatures2
-core {physical device features2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
+The {physical device features2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
   [
     OutputBlock [$type (structure type physical device features2), $size 240, $place 0]
   ] followed by (extensions map {
@@ -1848,7 +1848,7 @@ core {physical device features2 blocks for (List of StructureType) $extensions} 
 }.
 
 # The struct with the extensions that the program asked for, which are in the blocks after its own.
-core {
+The {
   physical device features2 in Written $written with extensions in (List of OutputBlock) $blocks
 } PhysicalDeviceFeatures2 {
   (physical device features2 in written at 0) with [
@@ -1856,7 +1856,7 @@ core {
   ]
 }.
 
-shell {
+To {
   get physical device features2 PhysicalDevice $physicalDevice with extensions (List of StructureType) $extensions
 } PhysicalDeviceFeatures2 {
   physical device features2 blocks for extensions → blocks.
@@ -1869,7 +1869,7 @@ shell {
 }.
 
 # vkGetPhysicalDeviceProperties2
-core {physical device properties2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
+The {physical device properties2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
   [
     OutputBlock [$type (structure type physical device properties2), $size 840, $place 0]
   ] followed by (extensions map {
@@ -1878,7 +1878,7 @@ core {physical device properties2 blocks for (List of StructureType) $extensions
 }.
 
 # The struct with the extensions that the program asked for, which are in the blocks after its own.
-core {
+The {
   physical device properties2 in Written $written with extensions in (List of OutputBlock) $blocks
 } PhysicalDeviceProperties2 {
   (physical device properties2 in written at 0) with [
@@ -1886,7 +1886,7 @@ core {
   ]
 }.
 
-shell {
+To {
   get physical device properties2 PhysicalDevice $physicalDevice with extensions (List of StructureType) $extensions
 } PhysicalDeviceProperties2 {
   physical device properties2 blocks for extensions → blocks.
@@ -1899,12 +1899,12 @@ shell {
 }.
 
 # vkGetPhysicalDeviceFormatProperties2
-core {format properties2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
+The {format properties2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
   [OutputBlock [$type (structure type format properties2), $size 32, $place 0]] followed by (extensions map {OutputBlock [$type _, $size (format properties2 extension size _), $place 0]}); placed blocks _
 }.
 
 # The struct with the extensions that the program asked for, which are in the blocks after its own.
-core {
+The {
   format properties2 in Written $written with extensions in (List of OutputBlock) $blocks
 } FormatProperties2 {
   (format properties2 in written at 0) with [
@@ -1912,7 +1912,7 @@ core {
   ]
 }.
 
-shell {
+To {
   get physical device format properties2 PhysicalDevice $physicalDevice format Format $format with extensions (List of StructureType) $extensions
 } FormatProperties2 {
   format properties2 blocks for extensions → blocks.
@@ -1925,9 +1925,9 @@ shell {
 }.
 
 # vkGetPhysicalDeviceImageFormatProperties2
-core {blocks of PhysicalDeviceImageFormatInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PhysicalDeviceImageFormatInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-core {image format properties2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
+The {image format properties2 blocks for (List of StructureType) $extensions} (List of OutputBlock) {
   [
     OutputBlock [$type (structure type image format properties2), $size 48, $place 0]
   ] followed by (extensions map {
@@ -1936,7 +1936,7 @@ core {image format properties2 blocks for (List of StructureType) $extensions} (
 }.
 
 # The struct with the extensions that the program asked for, which are in the blocks after its own.
-core {
+The {
   image format properties2 in Written $written with extensions in (List of OutputBlock) $blocks
 } ImageFormatProperties2 {
   (image format properties2 in written at 0) with [
@@ -1944,7 +1944,7 @@ core {
   ]
 }.
 
-core {
+The {
   get physical device image format properties2 answer from VulkanResult $result and Written $answered and (List of OutputBlock) $blocks
 } (Result of ImageFormatProperties2 or VulkanProblem) {
   ImageFormatProperties2 answer "vkGetPhysicalDeviceImageFormatProperties2" gave result in answered with {
@@ -1968,11 +1968,11 @@ input {
 }.
 
 # vkGetPhysicalDeviceQueueFamilyProperties2
-core {get physical device queue family properties2 answer in Written $written} (List of QueueFamilyProperties2) {
+The {get physical device queue family properties2 answer in Written $written} (List of QueueFamilyProperties2) {
   (places of (items in written of 40 bytes) items of 40 bytes from 0) map {queue family properties2 in written at _}
 }.
 
-shell {get physical device queue family properties2 PhysicalDevice $physicalDevice} (List of QueueFamilyProperties2) {
+To {get physical device queue family properties2 PhysicalDevice $physicalDevice} (List of QueueFamilyProperties2) {
   counted list of items of 40 bytes headed ((StructureType?) [$some (structure type queue family properties2)]) from {
     _ → slots.
     slots $count → count.
@@ -1984,9 +1984,9 @@ shell {get physical device queue family properties2 PhysicalDevice $physicalDevi
 }.
 
 # vkGetPhysicalDeviceMemoryProperties2
-core {get physical device memory properties2 answer in Written $written} PhysicalDeviceMemoryProperties2 {physical device memory properties2 in written at 0}.
+The {get physical device memory properties2 answer in Written $written} PhysicalDeviceMemoryProperties2 {physical device memory properties2 in written at 0}.
 
-shell {get physical device memory properties2 PhysicalDevice $physicalDevice} PhysicalDeviceMemoryProperties2 {
+To {get physical device memory properties2 PhysicalDevice $physicalDevice} PhysicalDeviceMemoryProperties2 {
   output blocks for (structure type physical device memory properties2) of 536 bytes → blocks.
   value from (new memory of (room of blocks blocks) bytes) → output.
   write (natural8) (headers of blocks from output) to output.
@@ -1997,13 +1997,13 @@ shell {get physical device memory properties2 PhysicalDevice $physicalDevice} Ph
 }.
 
 # vkGetPhysicalDeviceSparseImageFormatProperties2
-core {blocks of PhysicalDeviceSparseImageFormatInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PhysicalDeviceSparseImageFormatInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-core {get physical device sparse image format properties2 answer in Written $written} (List of SparseImageFormatProperties2) {
+The {get physical device sparse image format properties2 answer in Written $written} (List of SparseImageFormatProperties2) {
   (places of (items in written of 40 bytes) items of 40 bytes from 0) map {sparse image format properties2 in written at _}
 }.
 
-shell {
+To {
   get physical device sparse image format properties2 PhysicalDevice $physicalDevice format info PhysicalDeviceSparseImageFormatInfo2 $formatInfo
 } (List of SparseImageFormatProperties2) {
   memory with (blocks of formatInfo) → formatInfoPlace.
@@ -2019,16 +2019,16 @@ shell {
 }.
 
 # vkTrimCommandPool
-shell {trim command pool Device $device command pool CommandPool $commandPool} Nothing {
+To {trim command pool Device $device command pool CommandPool $commandPool} Nothing {
   call "vkTrimCommandPool" of (vulkan) with [device, commandPool, (natural32) of 0].
 }.
 
 # vkGetDeviceQueue2
-core {blocks of DeviceQueueInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DeviceQueueInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-core {get device queue2 answer in Written $written} DeviceQueue {DeviceQueue of (address in written at 0)}.
+The {get device queue2 answer in Written $written} DeviceQueue {DeviceQueue of (address in written at 0)}.
 
-shell {get device queue2 Device $device queue info DeviceQueueInfo2 $queueInfo} DeviceQueue {
+To {get device queue2 Device $device queue info DeviceQueueInfo2 $queueInfo} DeviceQueue {
   memory with (blocks of queueInfo) → queueInfoPlace.
   value from (memory of (NaturalNumber of 8) bytes) → output.
   call "vkGetDeviceQueue2" of (vulkan) with [device, queueInfoPlace, output].
@@ -2038,9 +2038,9 @@ shell {get device queue2 Device $device queue info DeviceQueueInfo2 $queueInfo} 
 }.
 
 # vkCreateSamplerYcbcrConversion
-core {blocks of SamplerYcbcrConversionCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of SamplerYcbcrConversionCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {
+The {
   create sampler ycbcr conversion answer from VulkanResult $result and Written $answered
 } (Result of SamplerYcbcrConversion or VulkanProblem) {
   SamplerYcbcrConversion answer "vkCreateSamplerYcbcrConversion" gave result in answered with {
@@ -2061,16 +2061,16 @@ input {
 }.
 
 # vkDestroySamplerYcbcrConversion
-shell {
+To {
   destroy sampler ycbcr conversion Device $device ycbcr conversion SamplerYcbcrConversion? $ycbcrConversion
 } Nothing {
   call "vkDestroySamplerYcbcrConversion" of (vulkan) with [device, ycbcrConversion, null pointer].
 }.
 
 # vkCreateDescriptorUpdateTemplate
-core {blocks of DescriptorUpdateTemplateCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DescriptorUpdateTemplateCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {
+The {
   create descriptor update template answer from VulkanResult $result and Written $answered
 } (Result of DescriptorUpdateTemplate or VulkanProblem) {
   DescriptorUpdateTemplate answer "vkCreateDescriptorUpdateTemplate" gave result in answered with {
@@ -2091,25 +2091,25 @@ input {
 }.
 
 # vkDestroyDescriptorUpdateTemplate
-shell {
+To {
   destroy descriptor update template Device $device descriptor update template DescriptorUpdateTemplate? $descriptorUpdateTemplate
 } Nothing {
   call "vkDestroyDescriptorUpdateTemplate" of (vulkan) with [device, descriptorUpdateTemplate, null pointer].
 }.
 
 # vkUpdateDescriptorSetWithTemplate
-shell {
+To {
   update descriptor set with template Device $device descriptor set DescriptorSet $descriptorSet descriptor update template DescriptorUpdateTemplate $descriptorUpdateTemplate data CAddress $data
 } Nothing {
   call "vkUpdateDescriptorSetWithTemplate" of (vulkan) with [device, descriptorSet, descriptorUpdateTemplate, data].
 }.
 
 # vkGetPhysicalDeviceExternalBufferProperties
-core {blocks of PhysicalDeviceExternalBufferInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PhysicalDeviceExternalBufferInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {get physical device external buffer properties answer in Written $written} ExternalBufferProperties {external buffer properties in written at 0}.
+The {get physical device external buffer properties answer in Written $written} ExternalBufferProperties {external buffer properties in written at 0}.
 
-shell {
+To {
   get physical device external buffer properties PhysicalDevice $physicalDevice external buffer info PhysicalDeviceExternalBufferInfo $externalBufferInfo
 } ExternalBufferProperties {
   memory with (blocks of externalBufferInfo) → externalBufferInfoPlace.
@@ -2124,11 +2124,11 @@ shell {
 }.
 
 # vkGetPhysicalDeviceExternalFenceProperties
-core {blocks of PhysicalDeviceExternalFenceInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PhysicalDeviceExternalFenceInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {get physical device external fence properties answer in Written $written} ExternalFenceProperties {external fence properties in written at 0}.
+The {get physical device external fence properties answer in Written $written} ExternalFenceProperties {external fence properties in written at 0}.
 
-shell {
+To {
   get physical device external fence properties PhysicalDevice $physicalDevice external fence info PhysicalDeviceExternalFenceInfo $externalFenceInfo
 } ExternalFenceProperties {
   memory with (blocks of externalFenceInfo) → externalFenceInfoPlace.
@@ -2143,11 +2143,11 @@ shell {
 }.
 
 # vkGetPhysicalDeviceExternalSemaphoreProperties
-core {blocks of PhysicalDeviceExternalSemaphoreInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PhysicalDeviceExternalSemaphoreInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {get physical device external semaphore properties answer in Written $written} ExternalSemaphoreProperties {external semaphore properties in written at 0}.
+The {get physical device external semaphore properties answer in Written $written} ExternalSemaphoreProperties {external semaphore properties in written at 0}.
 
-shell {
+To {
   get physical device external semaphore properties PhysicalDevice $physicalDevice external semaphore info PhysicalDeviceExternalSemaphoreInfo $externalSemaphoreInfo
 } ExternalSemaphoreProperties {
   memory with (blocks of externalSemaphoreInfo) → externalSemaphoreInfoPlace.
@@ -2162,7 +2162,7 @@ shell {
 }.
 
 # vkGetDescriptorSetLayoutSupport
-core {descriptor set layout support blocks for (List of StructureType) $extensions} (List of OutputBlock) {
+The {descriptor set layout support blocks for (List of StructureType) $extensions} (List of OutputBlock) {
   [
     OutputBlock [$type (structure type descriptor set layout support), $size 24, $place 0]
   ] followed by (extensions map {
@@ -2171,7 +2171,7 @@ core {descriptor set layout support blocks for (List of StructureType) $extensio
 }.
 
 # The struct with the extensions that the program asked for, which are in the blocks after its own.
-core {
+The {
   descriptor set layout support in Written $written with extensions in (List of OutputBlock) $blocks
 } DescriptorSetLayoutSupport {
   (descriptor set layout support in written at 0) with [
@@ -2179,7 +2179,7 @@ core {
   ]
 }.
 
-shell {
+To {
   get descriptor set layout support Device $device create info DescriptorSetLayoutCreateInfo $createInfo with extensions (List of StructureType) $extensions
 } DescriptorSetLayoutSupport {
   memory with (blocks of createInfo) → createInfoPlace.
@@ -2194,7 +2194,7 @@ shell {
 }.
 
 # vkCmdDrawIndirectCount
-shell {
+To {
   cmd draw indirect count CommandBuffer $commandBuffer buffer Buffer $buffer offset NaturalNumber $offset count buffer Buffer $countBuffer count buffer offset NaturalNumber $countBufferOffset max draw count (natural32) $maxDrawCount stride (natural32) $stride
 } Nothing {
   call "vkCmdDrawIndirectCount" of (vulkan) with [
@@ -2209,7 +2209,7 @@ shell {
 }.
 
 # vkCmdDrawIndexedIndirectCount
-shell {
+To {
   cmd draw indexed indirect count CommandBuffer $commandBuffer buffer Buffer $buffer offset NaturalNumber $offset count buffer Buffer $countBuffer count buffer offset NaturalNumber $countBufferOffset max draw count (natural32) $maxDrawCount stride (natural32) $stride
 } Nothing {
   call "vkCmdDrawIndexedIndirectCount" of (vulkan) with [
@@ -2224,9 +2224,9 @@ shell {
 }.
 
 # vkCreateRenderPass2
-core {blocks of RenderPassCreateInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of RenderPassCreateInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create render pass2 answer from VulkanResult $result and Written $answered} (Result of RenderPass or VulkanProblem) {
+The {create render pass2 answer from VulkanResult $result and Written $answered} (Result of RenderPass or VulkanProblem) {
   RenderPass answer "vkCreateRenderPass2" gave result in answered with {
     _ → written.
     RenderPass of (address in written at 0)
@@ -2245,9 +2245,9 @@ input {
 }.
 
 # vkCmdBeginRenderPass2
-core {blocks of SubpassBeginInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of SubpassBeginInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd begin render pass2 CommandBuffer $commandBuffer render pass begin RenderPassBeginInfo $renderPassBegin subpass begin info SubpassBeginInfo $subpassBeginInfo
 } Nothing {
   memory with (blocks of renderPassBegin) → renderPassBeginPlace.
@@ -2258,7 +2258,7 @@ shell {
 }.
 
 # vkCmdNextSubpass2
-shell {
+To {
   cmd next subpass2 CommandBuffer $commandBuffer subpass begin info SubpassBeginInfo $subpassBeginInfo
 } Nothing {
   memory with (blocks of subpassBeginInfo) → subpassBeginInfoPlace.
@@ -2269,21 +2269,21 @@ shell {
 }.
 
 # vkCmdEndRenderPass2
-shell {cmd end render pass2 CommandBuffer $commandBuffer} Nothing {
+To {cmd end render pass2 CommandBuffer $commandBuffer} Nothing {
   memory with (subpass end info blocks) → subpassEndInfoPlace.
   call "vkCmdEndRenderPass2" of (vulkan) with [commandBuffer, subpassEndInfoPlace].
   free subpassEndInfoPlace.
 }.
 
 # vkResetQueryPool
-shell {
+To {
   reset query pool Device $device query pool QueryPool $queryPool first query (natural32) $firstQuery query count (natural32) $queryCount
 } Nothing {
   call "vkResetQueryPool" of (vulkan) with [device, queryPool, firstQuery, queryCount].
 }.
 
 # vkGetSemaphoreCounterValue
-core {
+The {
   get semaphore counter value answer from VulkanResult $result and Written $answered
 } (Result of NaturalNumber or VulkanProblem) {
   NaturalNumber answer "vkGetSemaphoreCounterValue" gave result in answered with {
@@ -2300,7 +2300,7 @@ input {get semaphore counter value Device $device semaphore Semaphore $semaphore
 }.
 
 # vkWaitSemaphores
-core {blocks of SemaphoreWaitInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of SemaphoreWaitInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {
   wait semaphores Device $device wait info SemaphoreWaitInfo $waitInfo timeout NaturalNumber $timeout
@@ -2312,7 +2312,7 @@ input {
 }.
 
 # vkSignalSemaphore
-core {blocks of SemaphoreSignalInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of SemaphoreSignalInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {signal semaphore Device $device signal info SemaphoreSignalInfo $signalInfo} (Result of VulkanResult or VulkanProblem) {
   memory with (blocks of signalInfo) → signalInfoPlace.
@@ -2322,7 +2322,7 @@ input {signal semaphore Device $device signal info SemaphoreSignalInfo $signalIn
 }.
 
 # vkGetBufferDeviceAddress
-core {blocks of BufferDeviceAddressInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of BufferDeviceAddressInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {get buffer device address Device $device info BufferDeviceAddressInfo $info} (Result of DeviceAddress) {
   memory with (blocks of info) → infoPlace.
@@ -2342,7 +2342,7 @@ input {
 }.
 
 # vkGetDeviceMemoryOpaqueCaptureAddress
-core {blocks of DeviceMemoryOpaqueCaptureAddressInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DeviceMemoryOpaqueCaptureAddressInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {
   get device memory opaque capture address Device $device info DeviceMemoryOpaqueCaptureAddressInfo $info
@@ -2354,7 +2354,7 @@ input {
 }.
 
 # vkGetPhysicalDeviceToolProperties
-core {
+The {
   get physical device tool properties answer from VulkanResult $result and Written $answered
 } (Result of (List of PhysicalDeviceToolProperties) or VulkanProblem) {
   (List of PhysicalDeviceToolProperties) answer "vkGetPhysicalDeviceToolProperties" gave result in answered with {
@@ -2374,7 +2374,7 @@ input {get physical device tool properties PhysicalDevice $physicalDevice} (Resu
 }.
 
 # vkCreatePrivateDataSlot
-core {
+The {
   create private data slot answer from VulkanResult $result and Written $answered
 } (Result of PrivateDataSlot or VulkanProblem) {
   PrivateDataSlot answer "vkCreatePrivateDataSlot" gave result in answered with {
@@ -2393,7 +2393,7 @@ input {create private data slot Device $device} (Result of PrivateDataSlot or Vu
 }.
 
 # vkDestroyPrivateDataSlot
-shell {
+To {
   destroy private data slot Device $device private data slot PrivateDataSlot? $privateDataSlot
 } Nothing {
   call "vkDestroyPrivateDataSlot" of (vulkan) with [device, privateDataSlot, null pointer].
@@ -2408,9 +2408,9 @@ input {
 }.
 
 # vkGetPrivateData
-core {get private data answer in Written $written} NaturalNumber {natural64 in written at 0}.
+The {get private data answer in Written $written} NaturalNumber {natural64 in written at 0}.
 
-shell {
+To {
   get private data Device $device object type ObjectType $objectType object handle NaturalNumber $objectHandle private data slot PrivateDataSlot $privateDataSlot
 } NaturalNumber {
   value from (memory of (NaturalNumber of 8) bytes) → output.
@@ -2420,9 +2420,9 @@ shell {
 }.
 
 # vkCmdSetEvent2
-core {blocks of DependencyInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DependencyInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd set event2 CommandBuffer $commandBuffer event Event $event dependency info DependencyInfo $dependencyInfo
 } Nothing {
   memory with (blocks of dependencyInfo) → dependencyInfoPlace.
@@ -2431,16 +2431,16 @@ shell {
 }.
 
 # vkCmdResetEvent2
-shell {
+To {
   cmd reset event2 CommandBuffer $commandBuffer event Event $event stage mask (List of PipelineStageFlag2) $stageMask
 } Nothing {
   call "vkCmdResetEvent2" of (vulkan) with [commandBuffer, event, long combination of stageMask].
 }.
 
 # vkCmdWaitEvents2
-core {blocks of (List of DependencyInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of DependencyInfo) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   cmd wait events2 CommandBuffer $commandBuffer events (List of Event) $events dependency infos (List of DependencyInfo) $dependencyInfos
 } Nothing {
   memory with (blocks of dependencyInfos) → dependencyInfosPlace.
@@ -2454,7 +2454,7 @@ shell {
 }.
 
 # vkCmdPipelineBarrier2
-shell {
+To {
   cmd pipeline barrier2 CommandBuffer $commandBuffer dependency info DependencyInfo $dependencyInfo
 } Nothing {
   memory with (blocks of dependencyInfo) → dependencyInfoPlace.
@@ -2463,14 +2463,14 @@ shell {
 }.
 
 # vkCmdWriteTimestamp2
-shell {
+To {
   cmd write timestamp2 CommandBuffer $commandBuffer stage (List of PipelineStageFlag2) $stage query pool QueryPool $queryPool query (natural32) $query
 } Nothing {
   call "vkCmdWriteTimestamp2" of (vulkan) with [commandBuffer, long combination of stage, queryPool, query].
 }.
 
 # vkQueueSubmit2
-core {blocks of (List of SubmitInfo2) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of SubmitInfo2) $values} (List of (List of CValue)) {values map {encoded _}}.
 
 input {
   queue submit2 DeviceQueue $queue submits (List of SubmitInfo2) $submits fence Fence? $fence
@@ -2482,9 +2482,9 @@ input {
 }.
 
 # vkCmdCopyBuffer2
-core {blocks of CopyBufferInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of CopyBufferInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd copy buffer2 CommandBuffer $commandBuffer copy buffer info CopyBufferInfo2 $copyBufferInfo
 } Nothing {
   memory with (blocks of copyBufferInfo) → copyBufferInfoPlace.
@@ -2493,9 +2493,9 @@ shell {
 }.
 
 # vkCmdCopyImage2
-core {blocks of CopyImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of CopyImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd copy image2 CommandBuffer $commandBuffer copy image info CopyImageInfo2 $copyImageInfo
 } Nothing {
   memory with (blocks of copyImageInfo) → copyImageInfoPlace.
@@ -2504,9 +2504,9 @@ shell {
 }.
 
 # vkCmdCopyBufferToImage2
-core {blocks of CopyBufferToImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of CopyBufferToImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd copy buffer to image2 CommandBuffer $commandBuffer copy buffer to image info CopyBufferToImageInfo2 $copyBufferToImageInfo
 } Nothing {
   memory with (blocks of copyBufferToImageInfo) → copyBufferToImageInfoPlace.
@@ -2515,9 +2515,9 @@ shell {
 }.
 
 # vkCmdCopyImageToBuffer2
-core {blocks of CopyImageToBufferInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of CopyImageToBufferInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd copy image to buffer2 CommandBuffer $commandBuffer copy image to buffer info CopyImageToBufferInfo2 $copyImageToBufferInfo
 } Nothing {
   memory with (blocks of copyImageToBufferInfo) → copyImageToBufferInfoPlace.
@@ -2526,9 +2526,9 @@ shell {
 }.
 
 # vkCmdBlitImage2
-core {blocks of BlitImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of BlitImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd blit image2 CommandBuffer $commandBuffer blit image info BlitImageInfo2 $blitImageInfo
 } Nothing {
   memory with (blocks of blitImageInfo) → blitImageInfoPlace.
@@ -2537,9 +2537,9 @@ shell {
 }.
 
 # vkCmdResolveImage2
-core {blocks of ResolveImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of ResolveImageInfo2 $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd resolve image2 CommandBuffer $commandBuffer resolve image info ResolveImageInfo2 $resolveImageInfo
 } Nothing {
   memory with (blocks of resolveImageInfo) → resolveImageInfoPlace.
@@ -2548,9 +2548,9 @@ shell {
 }.
 
 # vkCmdBeginRendering
-core {blocks of RenderingInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of RenderingInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   cmd begin rendering CommandBuffer $commandBuffer rendering info RenderingInfo $renderingInfo
 } Nothing {
   memory with (blocks of renderingInfo) → renderingInfoPlace.
@@ -2559,29 +2559,29 @@ shell {
 }.
 
 # vkCmdEndRendering
-shell {cmd end rendering CommandBuffer $commandBuffer} Nothing {call "vkCmdEndRendering" of (vulkan) with [commandBuffer].}.
+To {cmd end rendering CommandBuffer $commandBuffer} Nothing {call "vkCmdEndRendering" of (vulkan) with [commandBuffer].}.
 
 # vkCmdSetCullMode
-shell {
+To {
   cmd set cull mode CommandBuffer $commandBuffer cull mode (List of CullModeFlag) $cullMode
 } Nothing {
   call "vkCmdSetCullMode" of (vulkan) with [commandBuffer, combination of cullMode].
 }.
 
 # vkCmdSetFrontFace
-shell {
+To {
   cmd set front face CommandBuffer $commandBuffer front face FrontFace $frontFace
 } Nothing {call "vkCmdSetFrontFace" of (vulkan) with [commandBuffer, frontFace].}.
 
 # vkCmdSetPrimitiveTopology
-shell {
+To {
   cmd set primitive topology CommandBuffer $commandBuffer primitive topology PrimitiveTopology $primitiveTopology
 } Nothing {
   call "vkCmdSetPrimitiveTopology" of (vulkan) with [commandBuffer, primitiveTopology].
 }.
 
 # vkCmdSetViewportWithCount
-shell {
+To {
   cmd set viewport with count CommandBuffer $commandBuffer viewports (List of Viewport) $viewports
 } Nothing {
   memory with (blocks of viewports) → viewportsPlace.
@@ -2590,7 +2590,7 @@ shell {
 }.
 
 # vkCmdSetScissorWithCount
-shell {
+To {
   cmd set scissor with count CommandBuffer $commandBuffer scissors (List of Rect2D) $scissors
 } Nothing {
   memory with (blocks of scissors) → scissorsPlace.
@@ -2599,7 +2599,7 @@ shell {
 }.
 
 # vkCmdBindVertexBuffers2
-shell {
+To {
   cmd bind vertex buffers2 CommandBuffer $commandBuffer first binding (natural32) $firstBinding buffers (List of Buffer) $buffers offsets (List of NaturalNumber) $offsets sizes (List of NaturalNumber) $sizes strides (List of NaturalNumber) $strides
 } Nothing {
   call "vkCmdBindVertexBuffers2" of (vulkan) with [
@@ -2614,72 +2614,72 @@ shell {
 }.
 
 # vkCmdSetDepthTestEnable
-shell {
+To {
   cmd set depth test enable CommandBuffer $commandBuffer depth test enable Boolean $depthTestEnable
 } Nothing {
   call "vkCmdSetDepthTestEnable" of (vulkan) with [commandBuffer, number of depthTestEnable].
 }.
 
 # vkCmdSetDepthWriteEnable
-shell {
+To {
   cmd set depth write enable CommandBuffer $commandBuffer depth write enable Boolean $depthWriteEnable
 } Nothing {
   call "vkCmdSetDepthWriteEnable" of (vulkan) with [commandBuffer, number of depthWriteEnable].
 }.
 
 # vkCmdSetDepthCompareOp
-shell {
+To {
   cmd set depth compare op CommandBuffer $commandBuffer depth compare op CompareOp $depthCompareOp
 } Nothing {
   call "vkCmdSetDepthCompareOp" of (vulkan) with [commandBuffer, depthCompareOp].
 }.
 
 # vkCmdSetDepthBoundsTestEnable
-shell {
+To {
   cmd set depth bounds test enable CommandBuffer $commandBuffer depth bounds test enable Boolean $depthBoundsTestEnable
 } Nothing {
   call "vkCmdSetDepthBoundsTestEnable" of (vulkan) with [commandBuffer, number of depthBoundsTestEnable].
 }.
 
 # vkCmdSetStencilTestEnable
-shell {
+To {
   cmd set stencil test enable CommandBuffer $commandBuffer stencil test enable Boolean $stencilTestEnable
 } Nothing {
   call "vkCmdSetStencilTestEnable" of (vulkan) with [commandBuffer, number of stencilTestEnable].
 }.
 
 # vkCmdSetStencilOp
-shell {
+To {
   cmd set stencil op CommandBuffer $commandBuffer face mask (List of StencilFaceFlag) $faceMask fail op StencilOp $failOp pass op StencilOp $passOp depth fail op StencilOp $depthFailOp compare op CompareOp $compareOp
 } Nothing {
   call "vkCmdSetStencilOp" of (vulkan) with [commandBuffer, combination of faceMask, failOp, passOp, depthFailOp, compareOp].
 }.
 
 # vkCmdSetRasterizerDiscardEnable
-shell {
+To {
   cmd set rasterizer discard enable CommandBuffer $commandBuffer rasterizer discard enable Boolean $rasterizerDiscardEnable
 } Nothing {
   call "vkCmdSetRasterizerDiscardEnable" of (vulkan) with [commandBuffer, number of rasterizerDiscardEnable].
 }.
 
 # vkCmdSetDepthBiasEnable
-shell {
+To {
   cmd set depth bias enable CommandBuffer $commandBuffer depth bias enable Boolean $depthBiasEnable
 } Nothing {
   call "vkCmdSetDepthBiasEnable" of (vulkan) with [commandBuffer, number of depthBiasEnable].
 }.
 
 # vkCmdSetPrimitiveRestartEnable
-shell {
+To {
   cmd set primitive restart enable CommandBuffer $commandBuffer primitive restart enable Boolean $primitiveRestartEnable
 } Nothing {
   call "vkCmdSetPrimitiveRestartEnable" of (vulkan) with [commandBuffer, number of primitiveRestartEnable].
 }.
 
 # vkGetDeviceBufferMemoryRequirements
-core {blocks of DeviceBufferMemoryRequirements $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DeviceBufferMemoryRequirements $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   get device buffer memory requirements Device $device info DeviceBufferMemoryRequirements $info with extensions (List of StructureType) $extensions
 } MemoryRequirements2 {
   memory with (blocks of info) → infoPlace.
@@ -2694,9 +2694,9 @@ shell {
 }.
 
 # vkGetDeviceImageMemoryRequirements
-core {blocks of DeviceImageMemoryRequirements $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DeviceImageMemoryRequirements $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   get device image memory requirements Device $device info DeviceImageMemoryRequirements $info with extensions (List of StructureType) $extensions
 } MemoryRequirements2 {
   memory with (blocks of info) → infoPlace.
@@ -2711,11 +2711,11 @@ shell {
 }.
 
 # vkGetDeviceImageSparseMemoryRequirements
-core {get device image sparse memory requirements answer in Written $written} (List of SparseImageMemoryRequirements2) {
+The {get device image sparse memory requirements answer in Written $written} (List of SparseImageMemoryRequirements2) {
   (places of (items in written of 64 bytes) items of 64 bytes from 0) map {sparse image memory requirements2 in written at _}
 }.
 
-shell {
+To {
   get device image sparse memory requirements Device $device info DeviceImageMemoryRequirements $info
 } (List of SparseImageMemoryRequirements2) {
   memory with (blocks of info) → infoPlace.
@@ -2731,10 +2731,10 @@ shell {
 }.
 
 # vkDestroySurfaceKHR
-shell {destroy surface Instance $instance surface Surface? $surface} Nothing {call "vkDestroySurfaceKHR" of (vulkan) with [instance, surface, null pointer].}.
+To {destroy surface Instance $instance surface Surface? $surface} Nothing {call "vkDestroySurfaceKHR" of (vulkan) with [instance, surface, null pointer].}.
 
 # vkGetPhysicalDeviceSurfaceSupportKHR
-core {
+The {
   get physical device surface support answer from VulkanResult $result and Written $answered
 } (Result of Boolean or VulkanProblem) {
   Boolean answer "vkGetPhysicalDeviceSurfaceSupportKHR" gave result in answered with {
@@ -2753,7 +2753,7 @@ input {
 }.
 
 # vkGetPhysicalDeviceSurfaceCapabilitiesKHR
-core {
+The {
   get physical device surface capabilities answer from VulkanResult $result and Written $answered
 } (Result of SurfaceCapabilities or VulkanProblem) {
   SurfaceCapabilities answer "vkGetPhysicalDeviceSurfaceCapabilitiesKHR" gave result in answered with {
@@ -2772,7 +2772,7 @@ input {
 }.
 
 # vkGetPhysicalDeviceSurfaceFormatsKHR
-core {
+The {
   get physical device surface formats answer from VulkanResult $result and Written $answered
 } (Result of (List of SurfaceFormat) or VulkanProblem) {
   (List of SurfaceFormat) answer "vkGetPhysicalDeviceSurfaceFormatsKHR" gave result in answered with {
@@ -2794,7 +2794,7 @@ input {
 }.
 
 # vkGetPhysicalDeviceSurfacePresentModesKHR
-core {
+The {
   get physical device surface present modes answer from VulkanResult $result and Written $answered
 } (Result of (List of PresentMode) or VulkanProblem) {
   (List of PresentMode) answer "vkGetPhysicalDeviceSurfacePresentModesKHR" gave result in answered with {
@@ -2816,9 +2816,9 @@ input {
 }.
 
 # vkCreateSwapchainKHR
-core {blocks of SwapchainCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of SwapchainCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {create swapchain answer from VulkanResult $result and Written $answered} (Result of Swapchain or VulkanProblem) {
+The {create swapchain answer from VulkanResult $result and Written $answered} (Result of Swapchain or VulkanProblem) {
   Swapchain answer "vkCreateSwapchainKHR" gave result in answered with {
     _ → written.
     Swapchain of (address in written at 0)
@@ -2835,12 +2835,12 @@ input {create swapchain Device $device create info SwapchainCreateInfo $createIn
 }.
 
 # vkDestroySwapchainKHR
-shell {destroy swapchain Device $device swapchain Swapchain? $swapchain} Nothing {
+To {destroy swapchain Device $device swapchain Swapchain? $swapchain} Nothing {
   call "vkDestroySwapchainKHR" of (vulkan) with [device, swapchain, null pointer].
 }.
 
 # vkGetSwapchainImagesKHR
-core {get swapchain images answer from VulkanResult $result and Written $answered} (Result of (List of Image) or VulkanProblem) {
+The {get swapchain images answer from VulkanResult $result and Written $answered} (Result of (List of Image) or VulkanProblem) {
   (List of Image) answer "vkGetSwapchainImagesKHR" gave result in answered with {
     _ → written.
     (places of (items in written of 8 bytes) items of 8 bytes from 0) map {Image of (address in written at _)}
@@ -2858,7 +2858,7 @@ input {get swapchain images Device $device swapchain Swapchain $swapchain} (Resu
 }.
 
 # vkAcquireNextImageKHR
-core {acquire next image answer from VulkanResult $result and Written $answered} (Result of (answer with (natural32)) or VulkanProblem) {
+The {acquire next image answer from VulkanResult $result and Written $answered} (Result of (answer with (natural32)) or VulkanProblem) {
   (answer with (natural32)) answer "vkAcquireNextImageKHR" gave result in answered with {
     _ → written.
     (answer with (natural32)) [$result result, $value (natural32 in written at 0)]
@@ -2875,7 +2875,7 @@ input {
 }.
 
 # vkQueuePresentKHR
-core {blocks of PresentInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of PresentInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {queue present DeviceQueue $queue present info PresentInfo $presentInfo} (Result of VulkanResult or VulkanProblem) {
   memory with (blocks of presentInfo) → presentInfoPlace.
@@ -2885,7 +2885,7 @@ input {queue present DeviceQueue $queue present info PresentInfo $presentInfo} (
 }.
 
 # vkGetDeviceGroupPresentCapabilitiesKHR
-core {
+The {
   get device group present capabilities answer from VulkanResult $result and Written $answered
 } (Result of DeviceGroupPresentCapabilities or VulkanProblem) {
   DeviceGroupPresentCapabilities answer "vkGetDeviceGroupPresentCapabilitiesKHR" gave result in answered with {
@@ -2905,7 +2905,7 @@ input {get device group present capabilities Device $device} (Result of DeviceGr
 }.
 
 # vkGetDeviceGroupSurfacePresentModesKHR
-core {
+The {
   get device group surface present modes answer from VulkanResult $result and Written $answered
 } (Result of (List of DeviceGroupPresentModeFlag) or VulkanProblem) {
   (List of DeviceGroupPresentModeFlag) answer "vkGetDeviceGroupSurfacePresentModesKHR" gave result in answered with {
@@ -2922,7 +2922,7 @@ input {get device group surface present modes Device $device surface Surface $su
 }.
 
 # vkGetPhysicalDevicePresentRectanglesKHR
-core {
+The {
   get physical device present rectangles answer from VulkanResult $result and Written $answered
 } (Result of (List of Rect2D) or VulkanProblem) {
   (List of Rect2D) answer "vkGetPhysicalDevicePresentRectanglesKHR" gave result in answered with {
@@ -2944,9 +2944,9 @@ input {
 }.
 
 # vkAcquireNextImage2KHR
-core {blocks of AcquireNextImageInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of AcquireNextImageInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {acquire next image2 answer from VulkanResult $result and Written $answered} (Result of (answer with (natural32)) or VulkanProblem) {
+The {acquire next image2 answer from VulkanResult $result and Written $answered} (Result of (answer with (natural32)) or VulkanProblem) {
   (answer with (natural32)) answer "vkAcquireNextImage2KHR" gave result in answered with {
     _ → written.
     (answer with (natural32)) [$result result, $value (natural32 in written at 0)]
@@ -2965,9 +2965,9 @@ input {
 }.
 
 # vkSetHdrMetadataEXT
-core {blocks of (List of HdrMetadata) $values} (List of (List of CValue)) {values map {encoded _}}.
+The {blocks of (List of HdrMetadata) $values} (List of (List of CValue)) {values map {encoded _}}.
 
-shell {
+To {
   set hdr metadata Device $device swapchains (List of Swapchain) $swapchains metadata (List of HdrMetadata) $metadata
 } Nothing {
   memory with (blocks of metadata) → metadataPlace.
@@ -2982,7 +2982,7 @@ shell {
 }.
 
 # vkSetDebugUtilsObjectNameEXT
-core {blocks of DebugUtilsObjectNameInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DebugUtilsObjectNameInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {
   set debug utils object name Device $device name info DebugUtilsObjectNameInfo $nameInfo
@@ -2995,7 +2995,7 @@ input {
 }.
 
 # vkSetDebugUtilsObjectTagEXT
-core {blocks of DebugUtilsObjectTagInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DebugUtilsObjectTagInfo $value} (List of (List of CValue)) {[encoded value]}.
 
 input {
   set debug utils object tag Device $device tag info DebugUtilsObjectTagInfo $tagInfo
@@ -3008,9 +3008,9 @@ input {
 }.
 
 # vkQueueBeginDebugUtilsLabelEXT
-core {blocks of DebugUtilsLabel $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DebugUtilsLabel $value} (List of (List of CValue)) {[encoded value]}.
 
-shell {
+To {
   queue begin debug utils label DeviceQueue $queue label info DebugUtilsLabel $labelInfo of device Device $device
 } Nothing {
   memory with (blocks of labelInfo) → labelInfoPlace.
@@ -3020,13 +3020,13 @@ shell {
 }.
 
 # vkQueueEndDebugUtilsLabelEXT
-shell {queue end debug utils label DeviceQueue $queue of device Device $device} Nothing {
+To {queue end debug utils label DeviceQueue $queue of device Device $device} Nothing {
   value from (device command "vkQueueEndDebugUtilsLabelEXT" of device) → command.
   call "PFN_vkQueueEndDebugUtilsLabelEXT" of (vulkan) at command with [queue].
 }.
 
 # vkQueueInsertDebugUtilsLabelEXT
-shell {
+To {
   queue insert debug utils label DeviceQueue $queue label info DebugUtilsLabel $labelInfo of device Device $device
 } Nothing {
   memory with (blocks of labelInfo) → labelInfoPlace.
@@ -3036,7 +3036,7 @@ shell {
 }.
 
 # vkCmdBeginDebugUtilsLabelEXT
-shell {
+To {
   cmd begin debug utils label CommandBuffer $commandBuffer label info DebugUtilsLabel $labelInfo of device Device $device
 } Nothing {
   memory with (blocks of labelInfo) → labelInfoPlace.
@@ -3046,7 +3046,7 @@ shell {
 }.
 
 # vkCmdEndDebugUtilsLabelEXT
-shell {
+To {
   cmd end debug utils label CommandBuffer $commandBuffer of device Device $device
 } Nothing {
   value from (device command "vkCmdEndDebugUtilsLabelEXT" of device) → command.
@@ -3054,7 +3054,7 @@ shell {
 }.
 
 # vkCmdInsertDebugUtilsLabelEXT
-shell {
+To {
   cmd insert debug utils label CommandBuffer $commandBuffer label info DebugUtilsLabel $labelInfo of device Device $device
 } Nothing {
   memory with (blocks of labelInfo) → labelInfoPlace.
@@ -3064,9 +3064,9 @@ shell {
 }.
 
 # vkCreateDebugUtilsMessengerEXT
-core {blocks of DebugUtilsMessengerCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
+The {blocks of DebugUtilsMessengerCreateInfo $value} (List of (List of CValue)) {[encoded value]}.
 
-core {
+The {
   create debug utils messenger answer from VulkanResult $result and Written $answered
 } (Result of DebugUtilsMessenger or VulkanProblem) {
   DebugUtilsMessenger answer "vkCreateDebugUtilsMessengerEXT" gave result in answered with {
@@ -3088,7 +3088,7 @@ input {
 }.
 
 # vkDestroyDebugUtilsMessengerEXT
-shell {
+To {
   destroy debug utils messenger Instance $instance messenger DebugUtilsMessenger? $messenger
 } Nothing {
   value from (instance command "vkDestroyDebugUtilsMessengerEXT" of instance) → command.

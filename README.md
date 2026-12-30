@@ -22,7 +22,7 @@ import "vulkan:problems.espuki".
 import "vulkan:structs.espuki".
 import "vulkan:types.espuki".
 
-core {storage for NaturalNumber $size bytes} BufferCreateInfo {
+The {storage for NaturalNumber $size bytes} BufferCreateInfo {
   BufferCreateInfo [
     $extensions [],
     $flags [],
@@ -33,7 +33,7 @@ core {storage for NaturalNumber $size bytes} BufferCreateInfo {
   ]
 }.
 
-shell {make storage on Device $device} Buffer {
+To {make storage on Device $device} Buffer {
   Buffer from (create buffer device create info (storage for 1024 bytes))
 }.
 ```

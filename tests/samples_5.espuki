@@ -8,35 +8,35 @@ import "results" only [{succeeded with _}].
 import "../structs.espuki".
 import "../types.espuki".
 
-core {samples} CLibrary {CLibrary [$name "samples", $headers ["samples.h"]]}.
-core {report on U8String $name with (integer32) $line} TerminalText {
+The {samples} CLibrary {CLibrary [$name "samples", $headers ["samples.h"]]}.
+The {report on U8String $name with (integer32) $line} TerminalText {
   (line equals 0) match [$true {TerminalText of (["passed ", name] separated by "")}, $false {TerminalText of (["FAILED ", name, " at line ", U8String of (Integer of line)] separated by "")}]
 }.
-core {report on U8String $name with Boolean $agrees} TerminalText {
+The {report on U8String $name with Boolean $agrees} TerminalText {
   agrees match [$true {TerminalText of (["passed ", name] separated by "")}, $false {TerminalText of (["FAILED ", name] separated by "")}]
 }.
 
-core {written image format properties agrees Written $written} Boolean {
+The {written image format properties agrees Written $written} Boolean {
   (image format properties in written at 0) equals (ImageFormatProperties [$maxExtent (Extent3D [$width (2), $height (3), $depth (4)]), $maxMipLevels (5), $maxArrayLayers (6), $sampleCounts ([(sample count1), (sample count2)]), $maxResourceSize (8000000000)])
 }.
-shell {check written image format properties} Boolean {
+To {check written image format properties} Boolean {
   value from (memory of (image format properties size) bytes) → place.
   call "write_VkImageFormatProperties" of (samples) with [place].
   value from (written (image format properties size) bytes at place) → written.
   written image format properties agrees written
 }.
 
-core {written extension properties agrees Written $written} Boolean {
+The {written extension properties agrees Written $written} Boolean {
   (extension properties in written at 0) equals (ExtensionProperties [$extensionName ("text 1"), $specVersion (2)])
 }.
-shell {check written extension properties} Boolean {
+To {check written extension properties} Boolean {
   value from (memory of (extension properties size) bytes) → place.
   call "write_VkExtensionProperties" of (samples) with [place].
   value from (written (extension properties size) bytes at place) → written.
   written extension properties agrees written
 }.
 
-core {given sparse image opaque memory bind info} (List of (List of CValue)) {
+The {given sparse image opaque memory bind info} (List of (List of CValue)) {
   [encoded (SparseImageOpaqueMemoryBindInfo [$image (Image of (CAddress of (NaturalNumber of 16))), $binds ([(SparseMemoryBind [$resourceOffset (3000000000), $size (4000000000), $memory ((DeviceMemory?) [$some (DeviceMemory of (CAddress of (NaturalNumber of 80)))]), $memoryOffset (6000000000), $flags ([(sparse memory bind metadata)])]), (SparseMemoryBind [$resourceOffset (9000000000), $size (10000000000), $memory ((DeviceMemory?) [$some (DeviceMemory of (CAddress of (NaturalNumber of 176)))]), $memoryOffset (12000000000), $flags ([(sparse memory bind metadata)])])])])]
 }.
 input {comparison of sparse image opaque memory bind info} (Result of (integer32)) {
@@ -46,7 +46,7 @@ input {comparison of sparse image opaque memory bind info} (Result of (integer32
   succeeded with line
 }.
 
-core {given buffer create info} (List of (List of CValue)) {
+The {given buffer create info} (List of (List of CValue)) {
   [encoded (BufferCreateInfo [$extensions ([(BufferCreateInfoExtension [$externalMemoryBufferCreateInfo (ExternalMemoryBufferCreateInfo [$handleTypes ([(external memory handle type opaque win32), (external memory handle type opaque win32 kmt)])])]), (BufferCreateInfoExtension [$bufferOpaqueCaptureAddressCreateInfo (BufferOpaqueCaptureAddressCreateInfo [$opaqueCaptureAddress (2000000000)])])]), $flags ([(buffer create protected), (buffer create device address capture replay)]), $size (4000000000), $usage ([(buffer usage storage buffer), (buffer usage index buffer)]), $sharingMode (sharing mode exclusive), $queueFamilyIndices ([(7), (8)])])]
 }.
 input {comparison of buffer create info} (Result of (integer32)) {
@@ -56,7 +56,7 @@ input {comparison of buffer create info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given specialization info} (List of (List of CValue)) {
+The {given specialization info} (List of (List of CValue)) {
   [encoded (SpecializationInfo [$mapEntries ([(SpecializationMapEntry [$constantID (2), $offset (3), $size (4000000000)]), (SpecializationMapEntry [$constantID (6), $offset (7), $size (8000000000)])]), $data ([9, 10])])]
 }.
 input {comparison of specialization info} (Result of (integer32)) {
@@ -66,7 +66,7 @@ input {comparison of specialization info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given rect2 d} (List of (List of CValue)) {
+The {given rect2 d} (List of (List of CValue)) {
   [encoded (Rect2D [$offset (Offset2D [$x (-2), $y (-3)]), $extent (Extent2D [$width (5), $height (6)])])]
 }.
 input {comparison of rect2 d} (Result of (integer32)) {
@@ -76,17 +76,17 @@ input {comparison of rect2 d} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {written rect2 d agrees Written $written} Boolean {
+The {written rect2 d agrees Written $written} Boolean {
   (rect2 d in written at 0) equals (Rect2D [$offset (Offset2D [$x (-2), $y (-3)]), $extent (Extent2D [$width (5), $height (6)])])
 }.
-shell {check written rect2 d} Boolean {
+To {check written rect2 d} Boolean {
   value from (memory of (rect2 d size) bytes) → place.
   call "write_VkRect2D" of (samples) with [place].
   value from (written (rect2 d size) bytes at place) → written.
   written rect2 d agrees written
 }.
 
-core {given compute pipeline create info} (List of (List of CValue)) {
+The {given compute pipeline create info} (List of (List of CValue)) {
   [encoded (ComputePipelineCreateInfo [$flags ([(pipeline create allow derivatives), (pipeline create derivative)]), $stage (PipelineShaderStageCreateInfo [$extensions ([]), $flags ([(pipeline shader stage create allow varying subgroup size), (pipeline shader stage create require full subgroups)]), $stage (shader stage fragment), $module ((ShaderModule?) [$some (ShaderModule of (CAddress of (NaturalNumber of 80)))]), $name ("text 6"), $specializationInfo (SpecializationInfo? [$some (SpecializationInfo [$mapEntries ([(SpecializationMapEntry [$constantID (9), $offset (10), $size (11000000000)]), (SpecializationMapEntry [$constantID (13), $offset (14), $size (15000000000)])]), $data ([16, 17])])])]), $layout (PipelineLayout of (CAddress of (NaturalNumber of 272))), $basePipelineHandle ((Pipeline?) [$some (Pipeline of (CAddress of (NaturalNumber of 288)))]), $basePipelineIndex (-19)])]
 }.
 input {comparison of compute pipeline create info} (Result of (integer32)) {
@@ -96,7 +96,7 @@ input {comparison of compute pipeline create info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given descriptor buffer info} (List of (List of CValue)) {
+The {given descriptor buffer info} (List of (List of CValue)) {
   [encoded (DescriptorBufferInfo [$buffer ((Buffer?) [$some (Buffer of (CAddress of (NaturalNumber of 16)))]), $offset (2000000000), $range (3000000000)])]
 }.
 input {comparison of descriptor buffer info} (Result of (integer32)) {
@@ -106,7 +106,7 @@ input {comparison of descriptor buffer info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given command buffer allocate info} (List of (List of CValue)) {
+The {given command buffer allocate info} (List of (List of CValue)) {
   [encoded (CommandBufferAllocateInfo [$commandPool (CommandPool of (CAddress of (NaturalNumber of 16))), $level (command buffer level primary), $commandBufferCount (3)])]
 }.
 input {comparison of command buffer allocate info} (Result of (integer32)) {
@@ -116,7 +116,7 @@ input {comparison of command buffer allocate info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given clear rect} (List of (List of CValue)) {
+The {given clear rect} (List of (List of CValue)) {
   [encoded (ClearRect [$rect (Rect2D [$offset (Offset2D [$x (-3), $y (-4)]), $extent (Extent2D [$width (6), $height (7)])]), $baseArrayLayer (8), $layerCount (9)])]
 }.
 input {comparison of clear rect} (Result of (integer32)) {
@@ -126,27 +126,27 @@ input {comparison of clear rect} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {written memory requirements2 agrees Written $written} Boolean {
+The {written memory requirements2 agrees Written $written} Boolean {
   (memory requirements2 in written at 0) equals (MemoryRequirements2 [$extensions ([]), $memoryRequirements (MemoryRequirements [$size (2000000000), $alignment (3000000000), $memoryTypeBits (4)])])
 }.
-shell {check written memory requirements2} Boolean {
+To {check written memory requirements2} Boolean {
   value from (memory of (memory requirements2 size) bytes) → place.
   call "write_VkMemoryRequirements2" of (samples) with [place].
   value from (written (memory requirements2 size) bytes at place) → written.
   written memory requirements2 agrees written
 }.
 
-core {written physical device memory properties2 agrees Written $written} Boolean {
+The {written physical device memory properties2 agrees Written $written} Boolean {
   (physical device memory properties2 in written at 0) equals (PhysicalDeviceMemoryProperties2 [$memoryProperties (PhysicalDeviceMemoryProperties [$memoryTypes ([(MemoryType [$propertyFlags ([(memory property host cached), (memory property lazily allocated)]), $heapIndex (4)]), (MemoryType [$propertyFlags ([(memory property device local), (memory property host visible)]), $heapIndex (7)])]), $memoryHeaps ([(MemoryHeap [$size (9000000000), $flags ([(memory heap device local), (memory heap multi instance)])]), (MemoryHeap [$size (12000000000), $flags ([(memory heap device local), (memory heap multi instance)])])])])])
 }.
-shell {check written physical device memory properties2} Boolean {
+To {check written physical device memory properties2} Boolean {
   value from (memory of (physical device memory properties2 size) bytes) → place.
   call "write_VkPhysicalDeviceMemoryProperties2" of (samples) with [place].
   value from (written (physical device memory properties2 size) bytes at place) → written.
   written physical device memory properties2 agrees written
 }.
 
-core {given physical device external fence info} (List of (List of CValue)) {
+The {given physical device external fence info} (List of (List of CValue)) {
   [encoded (PhysicalDeviceExternalFenceInfo [$handleType (external fence handle type opaque win32)])]
 }.
 input {comparison of physical device external fence info} (Result of (integer32)) {
@@ -156,7 +156,7 @@ input {comparison of physical device external fence info} (Result of (integer32)
   succeeded with line
 }.
 
-core {given subpass begin info} (List of (List of CValue)) {
+The {given subpass begin info} (List of (List of CValue)) {
   [encoded (SubpassBeginInfo [$contents (subpass contents secondary command buffers)])]
 }.
 input {comparison of subpass begin info} (Result of (integer32)) {
@@ -166,7 +166,7 @@ input {comparison of subpass begin info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given semaphore submit info} (List of (List of CValue)) {
+The {given semaphore submit info} (List of (List of CValue)) {
   [encoded (SemaphoreSubmitInfo [$semaphore (Semaphore of (CAddress of (NaturalNumber of 16))), $value (2000000000), $stageMask ([(pipeline stage2 vertex shader), (pipeline stage2 tessellation control shader)]), $deviceIndex (4)])]
 }.
 input {comparison of semaphore submit info} (Result of (integer32)) {
@@ -176,7 +176,7 @@ input {comparison of semaphore submit info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given image blit2} (List of (List of CValue)) {
+The {given image blit2} (List of (List of CValue)) {
   [encoded (ImageBlit2 [$srcSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect stencil), (image aspect metadata)]), $mipLevel (3), $baseArrayLayer (4), $layerCount (5)]), $srcOffsets ([(Offset3D [$x (-7), $y (-8), $z (-9)]), (Offset3D [$x (-11), $y (-12), $z (-13)])]), $dstSubresource (ImageSubresourceLayers [$aspectMask ([(image aspect depth), (image aspect stencil)]), $mipLevel (16), $baseArrayLayer (17), $layerCount (18)]), $dstOffsets ([(Offset3D [$x (-20), $y (-21), $z (-22)]), (Offset3D [$x (-24), $y (-25), $z (-26)])])])]
 }.
 input {comparison of image blit2} (Result of (integer32)) {
@@ -186,7 +186,7 @@ input {comparison of image blit2} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given swapchain create info} (List of (List of CValue)) {
+The {given swapchain create info} (List of (List of CValue)) {
   [encoded (SwapchainCreateInfo [$extensions ([(SwapchainCreateInfoExtension [$imageFormatListCreateInfo (ImageFormatListCreateInfo [$viewFormats ([(format r4g4 unorm pack8), (format r4g4b4a4 unorm pack16)])])]), (SwapchainCreateInfoExtension [$deviceGroupSwapchainCreateInfo (DeviceGroupSwapchainCreateInfo [$modes ([(device group present mode local), (device group present mode local multi device)])])])]), $flags ([(swapchain create split instance bind regions), (swapchain create protected)]), $surface (Surface of (CAddress of (NaturalNumber of 80))), $minImageCount (6), $imageFormat (format b5g5r5a1 unorm pack16), $imageColorSpace (color space hdr10 st2084), $imageExtent (Extent2D [$width (10), $height (11)]), $imageArrayLayers (12), $imageUsage ([(image usage depth stencil attachment), (image usage transient attachment)]), $imageSharingMode (sharing mode exclusive), $queueFamilyIndices ([(15), (16)]), $preTransform (surface transform inherit), $compositeAlpha (composite alpha post multiplied), $presentMode (present mode fifo relaxed), $clipped (false), $oldSwapchain ((Swapchain?) [$some (Swapchain of (CAddress of (NaturalNumber of 336)))])])]
 }.
 input {comparison of swapchain create info} (Result of (integer32)) {
@@ -196,7 +196,7 @@ input {comparison of swapchain create info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given device group submit info} (List of (List of CValue)) {
+The {given device group submit info} (List of (List of CValue)) {
   [encoded (DeviceGroupSubmitInfo [$waitSemaphoreDeviceIndices ([(1), (2)]), $commandBufferDeviceMasks ([(3), (4)]), $signalSemaphoreDeviceIndices ([(5), (6)])])]
 }.
 input {comparison of device group submit info} (Result of (integer32)) {
@@ -206,7 +206,7 @@ input {comparison of device group submit info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given render pass multiview create info} (List of (List of CValue)) {
+The {given render pass multiview create info} (List of (List of CValue)) {
   [encoded (RenderPassMultiviewCreateInfo [$viewMasks ([(1), (2)]), $viewOffsets ([(-3), (-4)]), $correlationMasks ([(5), (6)])])]
 }.
 input {comparison of render pass multiview create info} (Result of (integer32)) {
@@ -216,7 +216,7 @@ input {comparison of render pass multiview create info} (Result of (integer32)) 
   succeeded with line
 }.
 
-core {given physical device sampler ycbcr conversion features} (List of (List of CValue)) {
+The {given physical device sampler ycbcr conversion features} (List of (List of CValue)) {
   [encoded (PhysicalDeviceSamplerYcbcrConversionFeatures [$samplerYcbcrConversion (true)])]
 }.
 input {comparison of physical device sampler ycbcr conversion features} (Result of (integer32)) {
@@ -226,27 +226,27 @@ input {comparison of physical device sampler ycbcr conversion features} (Result 
   succeeded with line
 }.
 
-core {written physical device sampler ycbcr conversion features agrees Written $written} Boolean {
+The {written physical device sampler ycbcr conversion features agrees Written $written} Boolean {
   (physical device sampler ycbcr conversion features in written at 0) equals (PhysicalDeviceSamplerYcbcrConversionFeatures [$samplerYcbcrConversion (true)])
 }.
-shell {check written physical device sampler ycbcr conversion features} Boolean {
+To {check written physical device sampler ycbcr conversion features} Boolean {
   value from (memory of (physical device sampler ycbcr conversion features size) bytes) → place.
   call "write_VkPhysicalDeviceSamplerYcbcrConversionFeatures" of (samples) with [place].
   value from (written (physical device sampler ycbcr conversion features size) bytes at place) → written.
   written physical device sampler ycbcr conversion features agrees written
 }.
 
-core {written physical device maintenance3 properties agrees Written $written} Boolean {
+The {written physical device maintenance3 properties agrees Written $written} Boolean {
   (physical device maintenance3 properties in written at 0) equals (PhysicalDeviceMaintenance3Properties [$maxPerSetDescriptors (1), $maxMemoryAllocationSize (2000000000)])
 }.
-shell {check written physical device maintenance3 properties} Boolean {
+To {check written physical device maintenance3 properties} Boolean {
   value from (memory of (physical device maintenance3 properties size) bytes) → place.
   call "write_VkPhysicalDeviceMaintenance3Properties" of (samples) with [place].
   value from (written (physical device maintenance3 properties size) bytes at place) → written.
   written physical device maintenance3 properties agrees written
 }.
 
-core {given physical device shader atomic int64 features} (List of (List of CValue)) {
+The {given physical device shader atomic int64 features} (List of (List of CValue)) {
   [encoded (PhysicalDeviceShaderAtomicInt64Features [$shaderBufferInt64Atomics (true), $shaderSharedInt64Atomics (false)])]
 }.
 input {comparison of physical device shader atomic int64 features} (Result of (integer32)) {
@@ -256,17 +256,17 @@ input {comparison of physical device shader atomic int64 features} (Result of (i
   succeeded with line
 }.
 
-core {written physical device shader atomic int64 features agrees Written $written} Boolean {
+The {written physical device shader atomic int64 features agrees Written $written} Boolean {
   (physical device shader atomic int64 features in written at 0) equals (PhysicalDeviceShaderAtomicInt64Features [$shaderBufferInt64Atomics (true), $shaderSharedInt64Atomics (false)])
 }.
-shell {check written physical device shader atomic int64 features} Boolean {
+To {check written physical device shader atomic int64 features} Boolean {
   value from (memory of (physical device shader atomic int64 features size) bytes) → place.
   call "write_VkPhysicalDeviceShaderAtomicInt64Features" of (samples) with [place].
   value from (written (physical device shader atomic int64 features size) bytes at place) → written.
   written physical device shader atomic int64 features agrees written
 }.
 
-core {given image stencil usage create info} (List of (List of CValue)) {
+The {given image stencil usage create info} (List of (List of CValue)) {
   [encoded (ImageStencilUsageCreateInfo [$stencilUsage ([(image usage transfer dst), (image usage sampled)])])]
 }.
 input {comparison of image stencil usage create info} (Result of (integer32)) {
@@ -276,7 +276,7 @@ input {comparison of image stencil usage create info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given physical device separate depth stencil layouts features} (List of (List of CValue)) {
+The {given physical device separate depth stencil layouts features} (List of (List of CValue)) {
   [encoded (PhysicalDeviceSeparateDepthStencilLayoutsFeatures [$separateDepthStencilLayouts (true)])]
 }.
 input {comparison of physical device separate depth stencil layouts features} (Result of (integer32)) {
@@ -286,17 +286,17 @@ input {comparison of physical device separate depth stencil layouts features} (R
   succeeded with line
 }.
 
-core {written physical device separate depth stencil layouts features agrees Written $written} Boolean {
+The {written physical device separate depth stencil layouts features agrees Written $written} Boolean {
   (physical device separate depth stencil layouts features in written at 0) equals (PhysicalDeviceSeparateDepthStencilLayoutsFeatures [$separateDepthStencilLayouts (true)])
 }.
-shell {check written physical device separate depth stencil layouts features} Boolean {
+To {check written physical device separate depth stencil layouts features} Boolean {
   value from (memory of (physical device separate depth stencil layouts features size) bytes) → place.
   call "write_VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures" of (samples) with [place].
   value from (written (physical device separate depth stencil layouts features size) bytes at place) → written.
   written physical device separate depth stencil layouts features agrees written
 }.
 
-core {given memory opaque capture address allocate info} (List of (List of CValue)) {
+The {given memory opaque capture address allocate info} (List of (List of CValue)) {
   [encoded (MemoryOpaqueCaptureAddressAllocateInfo [$opaqueCaptureAddress (1000000000)])]
 }.
 input {comparison of memory opaque capture address allocate info} (Result of (integer32)) {
@@ -306,7 +306,7 @@ input {comparison of memory opaque capture address allocate info} (Result of (in
   succeeded with line
 }.
 
-core {given physical device zero initialize workgroup memory features} (List of (List of CValue)) {
+The {given physical device zero initialize workgroup memory features} (List of (List of CValue)) {
   [encoded (PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures [$shaderZeroInitializeWorkgroupMemory (true)])]
 }.
 input {comparison of physical device zero initialize workgroup memory features} (Result of (integer32)) {
@@ -316,17 +316,17 @@ input {comparison of physical device zero initialize workgroup memory features} 
   succeeded with line
 }.
 
-core {written physical device zero initialize workgroup memory features agrees Written $written} Boolean {
+The {written physical device zero initialize workgroup memory features agrees Written $written} Boolean {
   (physical device zero initialize workgroup memory features in written at 0) equals (PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures [$shaderZeroInitializeWorkgroupMemory (true)])
 }.
-shell {check written physical device zero initialize workgroup memory features} Boolean {
+To {check written physical device zero initialize workgroup memory features} Boolean {
   value from (memory of (physical device zero initialize workgroup memory features size) bytes) → place.
   call "write_VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures" of (samples) with [place].
   value from (written (physical device zero initialize workgroup memory features size) bytes at place) → written.
   written physical device zero initialize workgroup memory features agrees written
 }.
 
-core {given pipeline rendering create info} (List of (List of CValue)) {
+The {given pipeline rendering create info} (List of (List of CValue)) {
   [encoded (PipelineRenderingCreateInfo [$viewMask (1), $colorAttachmentFormats ([(format r4g4b4a4 unorm pack16), (format b4g4r4a4 unorm pack16)]), $depthAttachmentFormat (format r5g6b5 unorm pack16), $stencilAttachmentFormat (format b5g6r5 unorm pack16)])]
 }.
 input {comparison of pipeline rendering create info} (Result of (integer32)) {
@@ -336,7 +336,7 @@ input {comparison of pipeline rendering create info} (Result of (integer32)) {
   succeeded with line
 }.
 
-core {given bind image memory swapchain info} (List of (List of CValue)) {
+The {given bind image memory swapchain info} (List of (List of CValue)) {
   [encoded (BindImageMemorySwapchainInfo [$swapchain (Swapchain of (CAddress of (NaturalNumber of 16))), $imageIndex (2)])]
 }.
 input {comparison of bind image memory swapchain info} (Result of (integer32)) {
@@ -346,7 +346,7 @@ input {comparison of bind image memory swapchain info} (Result of (integer32)) {
   succeeded with line
 }.
 
-shell {main} Nothing {
+To {main} Nothing {
   print (report on "VkImageFormatProperties from C" with (check written image format properties)).
   print (report on "VkExtensionProperties from C" with (check written extension properties)).
   print (report on "VkSparseImageOpaqueMemoryBindInfo in C" with (value from (comparison of sparse image opaque memory bind info))).

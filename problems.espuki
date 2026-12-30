@@ -11,19 +11,19 @@ import "results" only [{succeeded with _}].
 # A command that failed. `(_ $result) equals (result error out of date)` tells one problem from another.
 Struct [$command U8String, $result VulkanResult] → VulkanProblem.
 
-core {text of VulkanProblem $problem} U8String {[problem $command, " failed with ", name of (problem $result)] separated by ""}.
+The {text of VulkanProblem $problem} U8String {[problem $command, " failed with ", name of (problem $result)] separated by ""}.
 
 # The value of a command, or an exception with the command and its result.
-shell {Type $value from (Result of value or VulkanProblem) $given} value {given match [$succeeded {_}, $failed {throw (text of _)}]}.
+To {Type $value from (Result of value or VulkanProblem) $given} value {given match [$succeeded {_}, $failed {throw (text of _)}]}.
 
 # The answer of a command that can succeed in more than one way, such as a swapchain that still works but no longer
 # fits its window (`result suboptimal`): its result and its value.
-core {answer with Type $value} Type {Struct [$result VulkanResult, $value value]}.
+The {answer with Type $value} Type {Struct [$result VulkanResult, $value value]}.
 
 # Vulkan gives the numbers below zero to the results that are errors.
-core {VulkanResult $result is a success} Boolean {(Integer of result) at least 0}.
+The {VulkanResult $result is a success} Boolean {(Integer of result) at least 0}.
 
-core {answer U8String $command gave VulkanResult $result} (Result of VulkanResult or VulkanProblem) {
+The {answer U8String $command gave VulkanResult $result} (Result of VulkanResult or VulkanProblem) {
   (result is a success) match [
     $true {[$succeeded result]},
     $false {
@@ -32,7 +32,7 @@ core {answer U8String $command gave VulkanResult $result} (Result of VulkanResul
   ]
 }.
 
-core {
+The {
   Type $value answer U8String $command gave VulkanResult $result in Written $written with (Block [$input Written, $result value]) $read
 } (Result of value or VulkanProblem) {
   (result is a success) match [
@@ -47,7 +47,7 @@ core {
 # A function of the driver.
 CAddress ended by nothing because "the driver keeps its functions until the program ends" → DriverCommand.
 
-core {address of U8String $command or DriverCommand? $found} (Result of CAddress) {
+The {address of U8String $command or DriverCommand? $found} (Result of CAddress) {
   found match [
     $some {[$succeeded (CAddress of _)]},
     $none {
@@ -67,32 +67,32 @@ Struct [$type StructureType, $size NaturalNumber, $place NaturalNumber] → Outp
 
 Struct [$type StructureType, $size NaturalNumber] → ExtensionSize.
 
-core {size of StructureType $type among (List of ExtensionSize) $known} NaturalNumber {
+The {size of StructureType $type among (List of ExtensionSize) $known} NaturalNumber {
   first of known where {(_ $type) equals type} → found.
   assert (found has a value) because "This structure type cannot extend the struct that the command fills.".
   found! $size
 }.
 
-core {output blocks for StructureType $type of NaturalNumber $size bytes} (List of OutputBlock) {[OutputBlock [$type type, $size size, $place 0]]}.
+The {output blocks for StructureType $type of NaturalNumber $size bytes} (List of OutputBlock) {[OutputBlock [$type type, $size size, $place 0]]}.
 
 # The blocks one after another, each one at a multiple of 16.
-core {placed blocks (List of OutputBlock) $blocks} (List of OutputBlock) {
+The {placed blocks (List of OutputBlock) $blocks} (List of OutputBlock) {
   blocks fold from ((List of OutputBlock) of []) {
     _ → step.
     (step $accumulated) followed by [((step $item) with [$place (room of blocks (step $accumulated))])]
   }
 }.
 
-core {room of blocks (List of OutputBlock) $blocks} NaturalNumber {
+The {room of blocks (List of OutputBlock) $blocks} NaturalNumber {
   (last of blocks) match [$none {0}, $some {((_ $place) plus (padded size (_ $size)))!}]
 }.
 
-core {padded size NaturalNumber $size} NaturalNumber {(((size plus 15)! divided by 16) times 16)!}.
+The {padded size NaturalNumber $size} NaturalNumber {(((size plus 15)! divided by 16) times 16)!}.
 
-core {blocks after the first of (List of OutputBlock) $blocks} (List of OutputBlock) {blocks without first 1}.
+The {blocks after the first of (List of OutputBlock) $blocks} (List of OutputBlock) {blocks without first 1}.
 
 # The bytes of the blocks with the number of each type and the address of the next block, and zeros for the rest.
-core {headers of (List of OutputBlock) $blocks from CAddress $start} (List of natural8) {
+The {headers of (List of OutputBlock) $blocks from CAddress $start} (List of natural8) {
   (blocks numbered) map {
     _ → block.
     ((block $index) plus 1)! → next.
@@ -104,7 +104,7 @@ core {headers of (List of OutputBlock) $blocks from CAddress $start} (List of na
   }; flattened _
 }.
 
-core {header of OutputBlock $block before CAddress? $following} (List of natural8) {
+The {header of OutputBlock $block before CAddress? $following} (List of natural8) {
   struct bytes of [
     CMember [$natural32 (natural32 of (block $type))],
     CMember [$address following]
@@ -121,7 +121,7 @@ Struct [$result VulkanResult, $written Written] → CountedList.
 
 # Runs a command once for the count and once for the items, and again when there are more items by then. `$type` is
 # the number of the type of the items that have one.
-shell {
+To {
   counted list of items of NaturalNumber $size bytes headed StructureType? $type from (ShellBlock [$input ListSlots, $result VulkanResult]) $fill
 } CountedList {
   value from (new memory of 16 bytes) → count.
@@ -140,14 +140,14 @@ shell {
   ]
 }.
 
-core {counted Written $written with VulkanResult $result} CountedList {CountedList [$result result, $written written]}.
+The {counted Written $written with VulkanResult $result} CountedList {CountedList [$result result, $written written]}.
 
-core {slots for CAddress $count alone} ListSlots {ListSlots [$count count, $items nothing]}.
+The {slots for CAddress $count alone} ListSlots {ListSlots [$count count, $items nothing]}.
 
-core {slots for CAddress $count and CAddress $items} ListSlots {ListSlots [$count count, $items (pointer to items)]}.
+The {slots for CAddress $count and CAddress $items} ListSlots {ListSlots [$count count, $items (pointer to items)]}.
 
 # The bytes of items with the number of their type at the start of each one, for the items that have one.
-core {
+The {
   headers of NaturalNumber $count items of NaturalNumber $size bytes headed StructureType? $type
 } (List of natural8) {
   type match [
@@ -160,20 +160,20 @@ core {
   ]
 }.
 
-core {zeros NaturalNumber $count} (List of natural8) {(0 until count) map {natural8 of 0}}.
+The {zeros NaturalNumber $count} (List of natural8) {(0 until count) map {natural8 of 0}}.
 
-shell {
+To {
   filled (ShellBlock [$input ListSlots, $result VulkanResult]) $fill at CAddress $count and CAddress $items unless VulkanResult $first or nothing in NaturalNumber $expected
 } VulkanResult {
   (first allows expected items) match [$true {fill of (slots for count and items)}, $false {first}]
 }.
 
-core {VulkanResult $first allows NaturalNumber $expected items} Boolean {(first is a success) and (expected greater than 0)}.
+The {VulkanResult $first allows NaturalNumber $expected items} Boolean {(first is a success) and (expected greater than 0)}.
 
-core {VulkanResult $result is incomplete} Boolean {result equals (result incomplete)}.
+The {VulkanResult $result is incomplete} Boolean {result equals (result incomplete)}.
 
-shell {item count at CAddress $place} NaturalNumber {value from (number at place)}.
+To {item count at CAddress $place} NaturalNumber {value from (number at place)}.
 
 input {number at CAddress $place} (Result of NaturalNumber) {succeeded with (only number in (read 1 of NaturalNumber at place))}.
 
-core {only number in (List of NaturalNumber) $numbers} NaturalNumber {numbers at 0}.
+The {only number in (List of NaturalNumber) $numbers} NaturalNumber {numbers at 0}.
